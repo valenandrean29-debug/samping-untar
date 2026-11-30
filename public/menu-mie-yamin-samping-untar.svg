@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1980" viewBox="0 0 1200 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Mie Yamin Samping Untar</title>
+  <desc id="desc">Ilustrasi menu mie ayam yamin, bihun, kwetiaw, pangsit, dan bakso.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .pixel{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:22px;font-weight:700;fill:#57272a;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1200" height="1980" fill="#fff2d8"/>
+  <rect x="25" y="25" width="1150" height="1930" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1116" height="14" fill="url(#checker)"/><rect x="42" y="1924" width="1116" height="14" fill="url(#checker)"/>
+  <g fill="#e9a839"><rect x="100" y="106" width="22" height="22"/><rect x="144" y="106" width="22" height="22"/><rect x="122" y="84" width="22" height="22"/><rect x="122" y="128" width="22" height="22"/></g>
+  <g fill="#9c2031"><rect x="100" y="158" width="66" height="22"/><rect x="89" y="180" width="88" height="22"/><rect x="100" y="202" width="66" height="22"/><rect x="111" y="224" width="44" height="22"/></g>
+  <text x="600" y="115" text-anchor="middle" class="pixel" font-size="22" fill="#9c2031">MENU KIOS • SAMPING UNTAR</text>
+  <text x="600" y="181" text-anchor="middle" class="pixel" font-size="50" fill="#57272a">MIE YAMIN</text>
+  <text x="600" y="240" text-anchor="middle" class="pixel" font-size="34" fill="#9c2031">SAMPING UNTAR</text>
+  <text x="600" y="279" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="20" font-weight="700" fill="#57272a">PILIHAN MIE • BIHUN • KWETIAW</text>
+  <rect x="80" y="302" width="1040" height="6" fill="#e9a839"/>
+
+  <!-- Section: Mie -->
+  <rect x="80" y="330" width="1040" height="48" fill="#57272a"/><rect x="80" y="330" width="14" height="48" fill="#e9a839"/>
+  <text x="112" y="363" class="pixel" font-size="27" fill="#fff2d8">MIE AYAM / YAMIN</text>
+  <text x="1080" y="361" text-anchor="end" font-family="Trebuchet MS,Arial,sans-serif" font-size="17" font-weight="700" fill="#e9a839">PORSI FAVORIT</text>
+  <g class="item" transform="translate(488 0)">
+    <text x="112" y="419">Mie Ayam / Yamin Biasa</text>
+    <text x="112" y="461">Mie Ayam / Yamin Pangsit Biasa</text>
+    <text x="112" y="503">Mie Ayam / Yamin Bakso Biasa</text>
+    <text x="112" y="545">Mie Ayam / Yamin Komplit Biasa</text>
+    <text x="112" y="587">Mie Ayam Yamin 1½ Biasa</text>
+    <text x="112" y="629">Mie Ayam Yamin 1½ Pangsit</text>
+    <text x="112" y="671">Mie Ayam Yamin 1½ Bakso</text>
+    <text x="112" y="713">Mie Ayam Yamin 1½ Komplit</text>
+    <text x="112" y="755">Mie Ayam Double</text>
+  </g>
+  <path d="M108 432H1090M108 474H1090M108 516H1090M108 558H1090M108 600H1090M108 642H1090M108 684H1090M108 726H1090" stroke="#d8c49f" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- Section: Bihun -->
+  <rect x="80" y="782" width="1040" height="48" fill="#57272a"/><rect x="80" y="782" width="14" height="48" fill="#e9a839"/>
+  <text x="112" y="815" class="pixel" font-size="27" fill="#fff2d8">BIHUN AYAM / YAMIN</text>
+  <g class="item" transform="translate(488 0)">
+    <text x="112" y="871">Bihun Ayam / Yamin Biasa</text>
+    <text x="112" y="913">Bihun Ayam / Yamin Pangsit</text>
+    <text x="112" y="955">Bihun Ayam / Yamin Bakso</text>
+    <text x="112" y="997">Bihun Ayam / Yamin Komplit</text>
+    <text x="112" y="1039">Bihun Ayam / Yamin 1½ Biasa</text>
+    <text x="112" y="1081">Bihun Ayam / Yamin 1½ Pangsit</text>
+    <text x="112" y="1123">Bihun Ayam / Yamin 1½ Bakso</text>
+    <text x="112" y="1165">Bihun Ayam / Yamin 1½ Komplit</text>
+    <text x="112" y="1207">Bihun Ayam / Yamin Double</text>
+  </g>
+  <path d="M108 884H1090M108 926H1090M108 968H1090M108 1010H1090M108 1052H1090M108 1094H1090M108 1136H1090M108 1178H1090" stroke="#d8c49f" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- Section: Kwetiaw -->
+  <rect x="80" y="1234" width="1040" height="48" fill="#57272a"/><rect x="80" y="1234" width="14" height="48" fill="#e9a839"/>
+  <text x="112" y="1267" class="pixel" font-size="27" fill="#fff2d8">KWETIAW AYAM / YAMIN</text>
+  <g class="item" transform="translate(488 0)">
+    <text x="112" y="1323">Kwetiaw Ayam / Yamin Biasa</text>
+    <text x="112" y="1365">Kwetiaw Ayam / Yamin Pangsit</text>
+    <text x="112" y="1407">Kwetiaw Ayam / Yamin Bakso</text>
+    <text x="112" y="1449">Kwetiaw Ayam / Yamin Komplit</text>
+    <text x="112" y="1491">Kwetiaw Ayam / Yamin 1½ Bakso</text>
+    <text x="112" y="1533">Kwetiaw Ayam / Yamin 1½ Pangsit</text>
+    <text x="112" y="1575">Kwetiaw Ayam / Yamin 1½ Bakso</text>
+    <text x="112" y="1617">Kwetiaw Ayam / Yamin 1½ Komplit</text>
+    <text x="112" y="1659">Kwetiaw Ayam Double</text>
+  </g>
+  <path d="M108 1336H1090M108 1378H1090M108 1420H1090M108 1462H1090M108 1504H1090M108 1546H1090M108 1588H1090M108 1630H1090" stroke="#d8c49f" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- Add-ons -->
+  <rect x="80" y="1686" width="1040" height="48" fill="#9c2031"/><rect x="80" y="1686" width="14" height="48" fill="#e9a839"/>
+  <text x="112" y="1719" class="pixel" font-size="26" fill="#fff2d8">TAMBAHAN</text>
+  <text x="600" y="1778" class="item">Pangsit isi 6</text>
+  <text x="600" y="1824" class="item">Bakso isi 5</text>
+  <path d="M108 1792H1090" stroke="#d8c49f" stroke-width="2" stroke-dasharray="4 8"/>
+  <text x="600" y="1882" text-anchor="middle" class="pixel" font-size="18" fill="#57272a">HANGAT • KENYANG • DEKAT KAMPUS</text>
+  <text x="600" y="1910" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="17" fill="#9c2031">Samping Untar · Jakarta Barat</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1320" viewBox="0 0 1400 1320" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Bakso &amp; Soto Larissa Bahari</title>
+  <desc id="desc">Menu soto, nasi goreng, mie, kwetiau, dan aneka bakso. Harga tidak dicantumkan.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:25px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:22px;font-weight:700;fill:#57272a}
+    </style>
+  </defs>
+  <rect width="1400" height="1320" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1352" height="1272" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1316" height="14" fill="url(#checker)"/><rect x="42" y="1258" width="1316" height="14" fill="url(#checker)"/>
+  <!-- Pixel meatball bowl -->
+  <g fill="#e9a839"><rect x="658" y="88" width="24" height="24"/><rect x="706" y="88" width="24" height="24"/><rect x="682" y="64" width="24" height="24"/><rect x="682" y="112" width="24" height="24"/></g>
+  <g fill="#9c2031"><rect x="658" y="150" width="72" height="24"/><rect x="646" y="174" width="96" height="24"/><rect x="658" y="198" width="72" height="24"/><rect x="670" y="222" width="48" height="24"/></g>
+  <text x="700" y="286" text-anchor="middle" class="display" font-size="20" fill="#9c2031">MENU KIOS • SAMPING UNTAR</text>
+  <text x="700" y="344" text-anchor="middle" class="display" font-size="38" fill="#57272a">BAKSO &amp; SOTO</text>
+  <text x="700" y="390" text-anchor="middle" class="display" font-size="34" fill="#9c2031">LARISSA BAHARI</text>
+  <text x="700" y="425" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="18" font-weight="700" fill="#57272a">Hangat, gurih, dan dekat kampus</text>
+  <rect x="72" y="448" width="1256" height="6" fill="#e9a839"/>
+
+  <!-- Soto -->
+  <rect x="72" y="480" width="610" height="46" fill="#57272a"/><rect x="72" y="480" width="12" height="46" fill="#e9a839"/><text x="100" y="511" class="section" fill="#fff2d8">SOTO</text>
+  <g class="item">
+    <text x="104" y="584">Nasi Soto Ayam</text><text x="104" y="634">Nasi Soto Babat</text>
+    <text x="104" y="684">Mie Soto Campur</text><text x="104" y="734">Nasi Soto Daging</text>
+    <text x="104" y="784">Nasi Soto Kikil</text><text x="104" y="834">Nasi Soto Bakso</text>
+  </g>
+  <path d="M96 598H656M96 648H656M96 698H656M96 748H656M96 798H656" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Rice, noodles -->
+  <rect x="72" y="880" width="610" height="46" fill="#9c2031"/><rect x="72" y="880" width="12" height="46" fill="#e9a839"/><text x="100" y="911" class="section" fill="#fff2d8">NASI GORENG</text>
+  <g class="item"><text x="104" y="982">Nasi Goreng Special</text><text x="104" y="1032">Nasi Goreng Ayam</text></g>
+  <rect x="72" y="1070" width="610" height="46" fill="#57272a"/><rect x="72" y="1070" width="12" height="46" fill="#e9a839"/><text x="100" y="1101" class="section" fill="#fff2d8">MIE &amp; KWETIAU</text>
+  <g class="item"><text x="104" y="1172">Mie Goreng Bakso</text><text x="104" y="1222">Kwetiau Goreng Bakso</text></g>
+
+  <!-- Bakso -->
+  <rect x="718" y="480" width="610" height="46" fill="#9c2031"/><rect x="718" y="480" width="12" height="46" fill="#e9a839"/><text x="746" y="511" class="section" fill="#fff2d8">ANEKA BAKSO</text>
+  <g class="item"><text x="752" y="584">Bakso Alus</text><text x="752" y="654">Bakso Urat</text><text x="752" y="724">Bakso Tahu</text><text x="752" y="794">Bakso Telor</text><text x="752" y="864">Bakso Jumbo</text><text x="752" y="934">Bakso Special</text></g>
+  <!-- Pixel broth bowl accents -->
+  <g fill="#e9a839"><rect x="934" y="1020" width="26" height="26"/><rect x="986" y="1020" width="26" height="26"/><rect x="1038" y="1020" width="26" height="26"/><rect x="1090" y="1020" width="26" height="26"/><rect x="1142" y="1020" width="26" height="26"/></g>
+  <g fill="#9c2031"><rect x="912" y="1080" width="276" height="24"/><rect x="894" y="1104" width="312" height="24"/><rect x="924" y="1128" width="252" height="24"/><rect x="978" y="1152" width="144" height="24"/></g>
+  <text x="1050" y="1210" text-anchor="middle" class="display" font-size="17" fill="#57272a">SAMPING UNTAR · JAKARTA BARAT</text>
+</svg>

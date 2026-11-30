@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2340" viewBox="0 0 1500 2340" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Nasi Goreng Namura</title>
+  <desc id="desc">Daftar makanan Nasi Goreng Namura yang dikelompokkan menjadi nasi goreng, mie, bihun, kwetiau, nasi ayam, nasi cumi, nasi sapi, dan nasi sayur.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:24px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:20px;font-weight:650;fill:#57272a}
+    </style>
+  </defs>
+  <rect width="1500" height="2300" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1452" height="2292" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1416" height="14" fill="url(#checker)"/><rect x="42" y="2284" width="1416" height="14" fill="url(#checker)"/>
+  <g fill="#e9a839"><rect x="672" y="93" width="24" height="24"/><rect x="720" y="93" width="24" height="24"/><rect x="696" y="69" width="24" height="24"/></g>
+  <g fill="#9c2031"><rect x="672" y="141" width="72" height="24"/><rect x="660" y="165" width="96" height="24"/><rect x="672" y="189" width="72" height="24"/><rect x="684" y="213" width="48" height="24"/></g>
+  <text x="750" y="286" text-anchor="middle" class="display" font-size="21" fill="#9c2031">MENU KIOS • SAMPING UNTAR</text>
+  <text x="750" y="350" text-anchor="middle" class="display" font-size="44" fill="#57272a">NASI GORENG NAMURA</text>
+  <text x="750" y="393" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="20" font-weight="700" fill="#57272a">Pilihan menu favorit dekat kampus</text>
+  <rect x="70" y="420" width="1360" height="6" fill="#e9a839"/>
+
+  <!-- Left column -->
+  <rect x="70" y="450" width="650" height="44" fill="#57272a"/><rect x="70" y="450" width="12" height="44" fill="#e9a839"/><text x="98" y="480" class="section" fill="#fff2d8">NASI GORENG</text>
+  <g class="item">
+    <text x="104" y="542">Nasi Goreng Katsu</text>
+    <text x="104" y="578">Nasi Goreng Seafood</text>
+    <text x="104" y="614">Nasi Goreng Special</text>
+    <text x="104" y="650">Nasi Goreng Singapore</text>
+    <text x="104" y="686">Nasi Goreng Ayam</text>
+    <text x="104" y="722">Nasi Goreng Sosis</text>
+    <text x="104" y="758">Nasi Goreng Bakso</text>
+    <text x="104" y="794">Nasi Goreng Mawut</text>
+    <text x="104" y="830">Nasi Goreng Sapi</text>
+    <text x="104" y="866">Nasi Goreng Teri Medan</text>
+  </g>
+  <path d="M96 554H694M96 590H694M96 626H694M96 662H694M96 698H694M96 734H694M96 770H694M96 806H694M96 842H694" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <rect x="70" y="900" width="650" height="44" fill="#57272a"/><rect x="70" y="900" width="12" height="44" fill="#e9a839"/><text x="98" y="930" class="section" fill="#fff2d8">MIE</text>
+  <g class="item">
+    <text x="104" y="992">Mie Goreng Sapi</text><text x="104" y="1028">Mie Goreng Seafood</text><text x="104" y="1064">Mie Goreng Ayam</text>
+    <text x="104" y="1100">Mie Goreng Sosis</text><text x="104" y="1136">Mie Goreng Bakso</text><text x="104" y="1172">Mie Siram Sapi</text>
+    <text x="104" y="1208">Mie Siram Ayam</text><text x="104" y="1244">Mie Siram Sosis</text><text x="104" y="1280">Mie Siram Bakso</text>
+    <text x="104" y="1316">Mie Siram Seafood</text>
+  </g>
+  <path d="M96 1004H694M96 1040H694M96 1076H694M96 1112H694M96 1148H694M96 1184H694M96 1220H694M96 1256H694M96 1292H694" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <rect x="70" y="1350" width="650" height="44" fill="#57272a"/><rect x="70" y="1350" width="12" height="44" fill="#e9a839"/><text x="98" y="1380" class="section" fill="#fff2d8">BIHUN</text>
+  <g class="item">
+    <text x="104" y="1442">Bihun Goreng Sapi</text><text x="104" y="1478">Bihun Goreng Seafood</text><text x="104" y="1514">Bihun Goreng Ayam</text>
+    <text x="104" y="1550">Bihun Goreng Sosis</text><text x="104" y="1586">Bihun Goreng Bakso</text><text x="104" y="1622">Bihun Siram Sapi</text>
+    <text x="104" y="1658">Bihun Siram Seafood</text><text x="104" y="1694">Bihun Siram Ayam</text><text x="104" y="1730">Bihun Siram Sosis</text>
+    <text x="104" y="1766">Bihun Siram Bakso</text>
+  </g>
+  <path d="M96 1454H694M96 1490H694M96 1526H694M96 1562H694M96 1598H694M96 1634H694M96 1670H694M96 1706H694M96 1742H694" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <rect x="70" y="1800" width="650" height="44" fill="#57272a"/><rect x="70" y="1800" width="12" height="44" fill="#e9a839"/><text x="98" y="1830" class="section" fill="#fff2d8">KWETIAU</text>
+  <g class="item">
+    <text x="104" y="1892">Kwetiau Goreng Ayam</text><text x="104" y="1928">Kwetiau Goreng Sapi</text><text x="104" y="1964">Kwetiau Goreng Seafood</text>
+    <text x="104" y="2000">Kwetiau Goreng Sosis</text><text x="104" y="2036">Kwetiau Goreng Bakso</text><text x="104" y="2072">Kwetiau Siram Sapi</text>
+    <text x="104" y="2108">Kwetiau Siram Ayam</text><text x="104" y="2144">Kwetiau Siram Sosis</text><text x="104" y="2180">Kwetiau Siram Bakso</text>
+    <text x="104" y="2216">Kwetiau Siram Seafood</text>
+  </g>
+
+  <!-- Right column -->
+  <rect x="780" y="450" width="650" height="44" fill="#9c2031"/><rect x="780" y="450" width="12" height="44" fill="#e9a839"/><text x="808" y="480" class="section" fill="#fff2d8">NASI + AYAM</text>
+  <g class="item">
+    <text x="814" y="542">Nasi + Ayam Goreng Mentega</text><text x="814" y="578">Nasi + Ayam Goreng BBQ</text>
+    <text x="814" y="614">Nasi + Ayam Goreng Asam Manis</text><text x="814" y="650">Nasi + Ayam Goreng Kuluyuk</text>
+    <text x="814" y="686">Nasi + Ayam Goreng Katsu</text><text x="814" y="722">Nasi + Ayam Goreng Sambal Bawang</text>
+    <text x="814" y="758">Nasi + Ayam Keju Meleleh</text><text x="814" y="794">Nasi + Ayam Goreng Lada Hitam</text>
+    <text x="814" y="830">Nasi + Ayam Goreng Nanking</text><text x="814" y="866">Nasi + Ayam Goreng Rica-rica</text>
+    <text x="814" y="902">Nasi + Ayam Goreng Tempura</text><text x="814" y="938">Nasi + Ayam Saus Padang</text>
+    <text x="814" y="974">Nasi + Ayam Goreng Bistik</text>
+  </g>
+
+  <rect x="780" y="1010" width="650" height="44" fill="#57272a"/><rect x="780" y="1010" width="12" height="44" fill="#e9a839"/><text x="808" y="1040" class="section" fill="#fff2d8">NASI + CUMI</text>
+  <g class="item">
+    <text x="814" y="1102">Nasi + Cumi Goreng Mentega</text><text x="814" y="1138">Nasi + Cumi BBQ</text>
+    <text x="814" y="1174">Nasi + Cumi Tempura</text><text x="814" y="1210">Nasi + Cumi Asam Manis</text>
+    <text x="814" y="1246">Nasi + Cumi Kuluyuk</text><text x="814" y="1282">Nasi + Cumi Lada Hitam</text>
+    <text x="814" y="1318">Nasi + Cumi Nanking</text><text x="814" y="1354">Nasi + Cumi Rica-rica</text>
+    <text x="814" y="1390">Nasi + Cumi Saus Padang</text>
+  </g>
+
+  <rect x="780" y="1425" width="650" height="44" fill="#57272a"/><rect x="780" y="1425" width="12" height="44" fill="#e9a839"/><text x="808" y="1455" class="section" fill="#fff2d8">NASI + SAPI</text>
+  <g class="item">
+    <text x="814" y="1517">Nasi + Sapi Goreng Mentega</text><text x="814" y="1553">Nasi + Sapi BBQ</text>
+    <text x="814" y="1589">Nasi + Sapi Goreng Tempura</text><text x="814" y="1625">Nasi + Sapi Goreng Kuluyuk</text>
+    <text x="814" y="1661">Nasi + Sapi Goreng Asam Manis</text><text x="814" y="1697">Nasi + Sapi Goreng Lada Hitam</text>
+    <text x="814" y="1733">Nasi + Sapi Goreng Rica-rica</text><text x="814" y="1769">Nasi + Sapi Goreng Nanking</text>
+    <text x="814" y="1805">Nasi + Sapi Saus Padang</text>
+  </g>
+
+  <rect x="780" y="1840" width="650" height="44" fill="#57272a"/><rect x="780" y="1840" width="12" height="44" fill="#e9a839"/><text x="808" y="1870" class="section" fill="#fff2d8">NASI + SAYUR</text>
+  <g class="item">
+    <text x="814" y="1932">Cap Cay Kuah</text><text x="814" y="1968">Cap Cay Goreng</text><text x="814" y="2004">Sapo Tahu</text>
+    <text x="814" y="2040">Mun Tahu</text><text x="814" y="2076">Sop Ayam</text>
+  </g>
+
+  <text x="750" y="2255" text-anchor="middle" class="display" font-size="16" fill="#57272a">SAMPING UNTAR  ·  JAKARTA BARAT</text>
+</svg>

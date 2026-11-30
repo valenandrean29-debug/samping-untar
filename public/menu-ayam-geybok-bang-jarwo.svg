@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1510" viewBox="0 0 1600 1510" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Ayam Geybok Bang Jarwo</title>
+  <desc id="desc">Menu paket promo, paket ayam dan empal, lauk, pelengkap, dan minuman. Harga tidak dicantumkan.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:23px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:19px;font-weight:700;fill:#57272a}
+      .tag{font-family:'Trebuchet MS',Arial,sans-serif;font-size:14px;font-weight:700;fill:#9c2031}
+    </style>
+  </defs>
+  <rect width="1600" height="1510" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1552" height="1462" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1516" height="14" fill="url(#checker)"/><rect x="42" y="1454" width="1516" height="14" fill="url(#checker)"/>
+  <!-- Pixel chicken crest -->
+  <g fill="#9c2031"><rect x="734" y="84" width="28" height="28"/><rect x="790" y="84" width="28" height="28"/><rect x="762" y="56" width="28" height="28"/><rect x="734" y="140" width="84" height="28"/><rect x="720" y="168" width="112" height="28"/><rect x="748" y="196" width="56" height="28"/><rect x="832" y="140" width="28" height="28"/></g>
+  <g fill="#e9a839"><rect x="706" y="112" width="28" height="28"/><rect x="818" y="112" width="28" height="28"/><rect x="762" y="28" width="28" height="28"/></g>
+  <text x="800" y="268" text-anchor="middle" class="display" font-size="20" fill="#9c2031">MENU KIOS • SAMPING UNTAR</text>
+  <text x="800" y="326" text-anchor="middle" class="display" font-size="42" fill="#57272a">AYAM GEYBOK</text>
+  <text x="800" y="368" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="21" font-weight="800" fill="#9c2031">BANG JARWO</text>
+  <text x="800" y="402" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="17" font-weight="700" fill="#57272a">Pedasnya bikin ketagihan</text>
+  <rect x="72" y="425" width="1456" height="6" fill="#e9a839"/>
+
+  <!-- Left column: promotions -->
+  <rect x="72" y="456" width="700" height="42" fill="#57272a"/><rect x="72" y="456" width="12" height="42" fill="#e9a839"/><text x="100" y="485" class="section" fill="#fff2d8">PAKET PROMO</text>
+  <g class="item">
+    <text x="104" y="542">Paket Promo Happy 1</text><text x="104" y="574">Paket Promo Happy 2</text><text x="104" y="606">Paket Promo Happy 3</text>
+    <text x="104" y="638">Paket Promo Semua Kenyang</text><text x="104" y="670">Paket Promo Ber-2 Puas</text><text x="104" y="702">Paket Promo Ber-2 Nikmat</text>
+    <text x="104" y="734">Paket Promo Ceria 1</text><text x="104" y="766">Paket Promo Ceria 2</text>
+  </g>
+  <path d="M96 552H748M96 584H748M96 616H748M96 648H748M96 680H748M96 712H748M96 744H748" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <rect x="72" y="800" width="700" height="42" fill="#9c2031"/><rect x="72" y="800" width="12" height="42" fill="#e9a839"/><text x="100" y="829" class="section" fill="#fff2d8">PAKET AYAM &amp; EMPAL</text>
+  <g class="item">
+    <text x="104" y="886">Paket Ayam Geybok 1</text><text x="104" y="918">Paket Ayam Geybok 2</text>
+    <text x="104" y="950">Paket Empal Geybok 3</text><text x="104" y="982">Paket Empal Geybok 4</text>
+    <text x="104" y="1014">Paket Ayam Blonde</text><text x="104" y="1046">Paket Ayam Blonkrik</text><text x="104" y="1078">Paket Ayam Kriuk</text>
+  </g>
+  <path d="M96 896H748M96 928H748M96 960H748M96 992H748M96 1024H748M96 1056H748" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <rect x="72" y="1110" width="700" height="42" fill="#57272a"/><rect x="72" y="1110" width="12" height="42" fill="#e9a839"/><text x="100" y="1139" class="section" fill="#fff2d8">AYAM &amp; EMPAL</text>
+  <g class="item"><text x="104" y="1196">Ayam Geybok</text><text x="104" y="1228">Empal Geybok</text><text x="104" y="1260">Ayam Blonde</text><text x="104" y="1292">Ayam Blonkrik</text><text x="104" y="1324">Ayam Kriuk</text></g>
+
+  <!-- Right column: sides and drinks -->
+  <rect x="828" y="456" width="700" height="42" fill="#57272a"/><rect x="828" y="456" width="12" height="42" fill="#e9a839"/><text x="856" y="485" class="section" fill="#fff2d8">PELENGKAP &amp; LAUK</text>
+  <g class="item">
+    <text x="860" y="542">Nasi Putih</text><text x="860" y="574">Nasi Uduk</text><text x="860" y="606">Sayur Asem</text>
+    <text x="860" y="638">Tempe</text><text x="860" y="670">Tahu</text><text x="860" y="702">Telur Dadar</text>
+    <text x="860" y="734">Sate Kulit</text><text x="860" y="766">Sate Ati Ampela</text><text x="860" y="798">Sate Usus</text>
+    <text x="860" y="830">Ikan Piyik Geybok</text><text x="860" y="862">Jengkol Goreng</text><text x="860" y="894">Jengkol Semur</text>
+    <text x="860" y="926">Pete</text><text x="860" y="958">Terong Goreng</text><text x="860" y="990">Kol Goreng</text>
+    <text x="860" y="1022">Keju</text><text x="860" y="1054">Kerupuk</text>
+  </g>
+  <text x="860" y="1080" class="tag">Ikan piyik: ikan bilis, sambal, dan lalapan</text>
+  <path d="M852 552H1504M852 584H1504M852 616H1504M852 648H1504M852 680H1504M852 712H1504M852 744H1504M852 776H1504M852 808H1504M852 840H1504M852 872H1504M852 904H1504M852 936H1504M852 968H1504M852 1000H1504M852 1032H1504" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <rect x="828" y="1110" width="700" height="42" fill="#9c2031"/><rect x="828" y="1110" width="12" height="42" fill="#e9a839"/><text x="856" y="1139" class="section" fill="#fff2d8">MINUMAN</text>
+  <g class="item"><text x="860" y="1196">Es Tekit (Teh Jeruk Sonkit)</text><text x="860" y="1228">Cincau Madu</text><text x="860" y="1260">Teh Tawar</text><text x="860" y="1292">Es Teh Tawar</text><text x="860" y="1324">Air Mineral Botol</text><text x="860" y="1356">Teh Botol / S-Tee</text><text x="860" y="1388">Teh Pucuk</text></g>
+  <text x="800" y="1430" text-anchor="middle" class="display" font-size="16" fill="#57272a">SAMPING UNTAR  ·  JAKARTA BARAT</text>
+</svg>

@@ -110,9 +110,22 @@ const kiosks = [
     alt: 'Ilustrasi pixel-art kios Kedai Ayam 23 dengan tenda putih-marun dan aksen kuning',
     description: 'Kedai Ayam 23 menyajikan hidangan ayam dengan nasi dan aneka pelengkap. Foto menu menampilkan ayam goreng, tahu, tempe, sambal, dan lalapan.',
   },
+  {
+    name: 'Kedai Nurlela',
+    whatsappNumber: '+62 895-3914-51895',
+    image: '/kedai-nurlela-pixel.png',
+    foodImage: '/kedai-nurlela-pixel.png',
+    foodAlt: 'Ilustrasi pixel kios Kedai Nurlela dengan papan nama dan potret pemilik di dalam logo',
+    alt: 'Ilustrasi pixel kios Kedai Nurlela berwarna merah marun dan kuning dengan pemiliknya',
+    description: 'Menu Kedai Nurlela menyediakan ayam penyet atau goreng serundeng, ayam bakar di madu, soto ayam, iga, ikan bakar atau goreng, serta nasi goreng, mie, bihun, dan kwetiau khas Sibolga. Ada aneka tambahan dan minuman. Foto menu mencantumkan free refill teh tawar.',
+  },
 ]
 
 const SUGGEST_KIOSK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScdN2MCeoCFSAfDLh-d1kMgvz98qISw34AxtEjxwfLvWgx0JA/viewform?usp=publish-editor'
+
+function normalizeSearchText(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+}
 
 function getWhatsAppUrl(kiosk) {
   const digits = kiosk.whatsappNumber.replace(/\D/g, '')
@@ -123,18 +136,62 @@ function getWhatsAppUrl(kiosk) {
   return `https://wa.me/${internationalNumber}?text=${message}`
 }
 
-function KiosCard({ kiosk, onAbout }) {
+function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
   const whatsappUrl = getWhatsAppUrl(kiosk)
 
   return (
-    <article className="kios-card">
+    <article id={cardId} className={`kios-card ${cardClassName}`.trim()}>
       <div className="kios-card__image-frame">
-        <img className="kios-card__image" src={kiosk.image} alt={kiosk.alt} />
+        <img className="kios-card__image" src={kiosk.image} alt={kiosk.alt} draggable="false" />
       </div>
       <div className="kios-card__body">
         <h3 className="kios-card__name">{kiosk.name}</h3>
         <div className="kios-card__actions">
-          {whatsappUrl ? (
+          {kiosk.name === 'Ayam Bakar Ojo Lali Tomang' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/ojolali">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Ayam Geybok' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/ayam-geybok">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Bakso & Soto Larissa Bahari' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/larissa-bahari">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Mie Yamin Samping Untar' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/mie-yamin">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Kantin Sahera Pak Kirno' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/sahera">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Nasi Goreng Namura' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/namura">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Sate Bang Dopir' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/sate-bang-dopir">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Ayam Dedy Jaya Bang Bestie' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/ayam-dedy-jaya">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Crisbar Ayam Crispy Bakar' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/crisbar">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Kedai Ayam 23' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/kedai-ayam-23">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Kedai Nurlela' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/kedai-nurlela">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : whatsappUrl ? (
             <a className="kios-card__button kios-card__button--primary" href={whatsappUrl}>
               Pesan Sekarang <span aria-hidden="true">↗</span>
             </a>
@@ -154,7 +211,103 @@ function KiosCard({ kiosk, onAbout }) {
 
 function KiosSection() {
   const [selectedKiosk, setSelectedKiosk] = useState(null)
+  const [viewMode, setViewMode] = useState('grid')
+  const [activeKioskIndex, setActiveKioskIndex] = useState(0)
+  const [dragX, setDragX] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const [carouselWidth, setCarouselWidth] = useState(1024)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0)
   const closeButtonRef = useRef(null)
+  const pointerDrag = useRef(null)
+  const carouselRef = useRef(null)
+  const searchInputRef = useRef(null)
+
+  const normalizedSearchTerm = normalizeSearchText(searchTerm)
+  const suggestions = normalizedSearchTerm
+    ? kiosks.map((kiosk, index) => ({ kiosk, index }))
+      .filter(({ kiosk }) => normalizeSearchText(`${kiosk.name} ${kiosk.description}`).includes(normalizedSearchTerm))
+      .slice(0, 6)
+    : []
+
+  const chooseKioskSuggestion = (index) => {
+    setActiveKioskIndex(index)
+    setSearchTerm('')
+    setSearchOpen(false)
+    searchInputRef.current?.blur()
+    if (viewMode === 'grid') {
+      requestAnimationFrame(() => document.getElementById(`kios-card-${index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+    }
+  }
+
+  const handleSearchKeyDown = (event) => {
+    if (event.key === 'ArrowDown' && suggestions.length) {
+      event.preventDefault()
+      setSearchOpen(true)
+      setActiveSuggestionIndex((index) => (index + 1) % suggestions.length)
+    } else if (event.key === 'ArrowUp' && suggestions.length) {
+      event.preventDefault()
+      setSearchOpen(true)
+      setActiveSuggestionIndex((index) => (index - 1 + suggestions.length) % suggestions.length)
+    } else if (event.key === 'Enter' && searchOpen && suggestions.length) {
+      event.preventDefault()
+      chooseKioskSuggestion(suggestions[activeSuggestionIndex]?.index ?? suggestions[0].index)
+    } else if (event.key === 'Escape') {
+      setSearchOpen(false)
+    }
+  }
+
+  useEffect(() => {
+    if (viewMode !== 'carousel' || !carouselRef.current) return undefined
+    const carousel = carouselRef.current
+    const measure = () => setCarouselWidth(carousel.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(carousel)
+    return () => observer.disconnect()
+  }, [viewMode])
+
+  const carouselStepAngle = 360 / kiosks.length
+  const carouselCardWidth = Math.min(carouselWidth * 0.76, 430)
+  const carouselRadius = carouselCardWidth / (2 * Math.tan(Math.PI / kiosks.length))
+  const swipeDistance = Math.max(70, carouselWidth * 0.14)
+  const ringAngle = -activeKioskIndex * carouselStepAngle + dragX / swipeDistance * carouselStepAngle
+
+  const showPreviousKiosk = () => setActiveKioskIndex((index) => (index - 1 + kiosks.length) % kiosks.length)
+  const showNextKiosk = () => setActiveKioskIndex((index) => (index + 1) % kiosks.length)
+  const handleCarouselKeyDown = (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      showPreviousKiosk()
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      showNextKiosk()
+    }
+  }
+  const handleCarouselPointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (event.target.closest('a, button, input, select, textarea')) return
+    pointerDrag.current = { pointerId: event.pointerId, startX: event.clientX }
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setIsDragging(true)
+  }
+  const handleCarouselPointerMove = (event) => {
+    if (pointerDrag.current?.pointerId !== event.pointerId) return
+    setDragX(event.clientX - pointerDrag.current.startX)
+  }
+  const finishCarouselDrag = (event) => {
+    if (pointerDrag.current?.pointerId !== event.pointerId) return
+    const distance = event.clientX - pointerDrag.current.startX
+    if (Math.abs(distance) > 55) {
+      const requestedSteps = Math.round(-distance / swipeDistance)
+      const steps = Math.max(-4, Math.min(4, requestedSteps || (distance < 0 ? 1 : -1)))
+      setActiveKioskIndex((index) => (index + steps + kiosks.length) % kiosks.length)
+    }
+    pointerDrag.current = null
+    setDragX(0)
+    setIsDragging(false)
+  }
 
   useEffect(() => {
     if (!selectedKiosk) return undefined
@@ -178,24 +331,115 @@ function KiosSection() {
           <h2 className="kios-section__title" id="kios-heading">Pilih Kios Favoritmu</h2>
           <p className="kios-section__description">Lihat kios langganan anak Untar, lalu pesan langsung ke penjual.</p>
         </header>
-        <div className="kios-grid">
-          {kiosks.map((kiosk) => <KiosCard key={kiosk.name} kiosk={kiosk} onAbout={setSelectedKiosk} />)}
-          <article className="kios-card kios-card--coming-soon" aria-label="Kios lainnya segera hadir">
-            <div className="kios-card__image-frame kios-card__image-frame--coming-soon" aria-hidden="true">
-              <span className="coming-soon__spark coming-soon__spark--one">✦</span>
-              <span className="coming-soon__tile coming-soon__tile--one">?</span>
-              <span className="coming-soon__tile coming-soon__tile--two">+</span>
-              <span className="coming-soon__spark coming-soon__spark--two">✧</span>
+        <div className="kios-search" onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setSearchOpen(false)
+        }}>
+          <label className="kios-search__label" htmlFor="kios-search-input">Cari kios favoritmu</label>
+          <div className="kios-search__field-wrap">
+            <span className="kios-search__icon" aria-hidden="true">⌕</span>
+            <input
+              ref={searchInputRef}
+              className="kios-search__input"
+              id="kios-search-input"
+              type="search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={searchOpen && normalizedSearchTerm.length > 0}
+              aria-controls="kios-search-suggestions"
+              aria-activedescendant={searchOpen && suggestions.length ? `kios-suggestion-${activeSuggestionIndex}` : undefined}
+              placeholder="Contoh: mie yamin, soto, ayam..."
+              value={searchTerm}
+              onFocus={() => { if (normalizedSearchTerm) setSearchOpen(true) }}
+              onChange={(event) => {
+                setSearchTerm(event.target.value)
+                setActiveSuggestionIndex(0)
+                setSearchOpen(Boolean(event.target.value.trim()))
+              }}
+              onKeyDown={handleSearchKeyDown}
+            />
+            {searchTerm && (
+              <button className="kios-search__clear" type="button" aria-label="Hapus pencarian" onClick={() => {
+                setSearchTerm('')
+                setSearchOpen(false)
+                searchInputRef.current?.focus()
+              }}>×</button>
+            )}
+          </div>
+          {searchOpen && normalizedSearchTerm && (
+            <div className="kios-search__suggestions" id="kios-search-suggestions" role="listbox" aria-label="Saran kios">
+              {suggestions.length ? suggestions.map(({ kiosk, index }, suggestionIndex) => (
+                <button
+                  className={`kios-search__suggestion ${suggestionIndex === activeSuggestionIndex ? 'is-active' : ''}`}
+                  id={`kios-suggestion-${suggestionIndex}`}
+                  key={kiosk.name}
+                  type="button"
+                  role="option"
+                  aria-selected={suggestionIndex === activeSuggestionIndex}
+                  onPointerDown={(event) => event.preventDefault()}
+                  onMouseEnter={() => setActiveSuggestionIndex(suggestionIndex)}
+                  onClick={() => chooseKioskSuggestion(index)}
+                >
+                  <span className="kios-search__suggestion-icon" aria-hidden="true">✦</span>
+                  <span>{kiosk.name}</span>
+                  <span className="kios-search__suggestion-enter" aria-hidden="true">↵</span>
+                </button>
+              )) : (
+                <p className="kios-search__empty">Belum ada kios yang cocok. Coba kata kunci lain.</p>
+              )}
             </div>
-            <div className="kios-card__body kios-card__body--coming-soon">
-              <h3 className="kios-card__name">Kios lainnya segera hadir</h3>
-              <p className="coming-soon__caption">COMING SOON</p>
-              <a className="coming-soon__button" href={SUGGEST_KIOSK_FORM_URL} target="_blank" rel="noreferrer">
-                Bagikan Kios <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
+          )}
         </div>
+        <div className="kios-view-switch" role="tablist" aria-label="Pilih tampilan daftar kios" onKeyDown={(event) => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault()
+            const nextMode = viewMode === 'grid' ? 'carousel' : 'grid'
+            setViewMode(nextMode)
+            document.getElementById(`kios-${nextMode}-tab`)?.focus()
+          }
+        }}>
+          <button className={`kios-view-switch__tab ${viewMode === 'grid' ? 'is-active' : ''}`} id="kios-grid-tab" type="button" role="tab" tabIndex={viewMode === 'grid' ? 0 : -1} aria-selected={viewMode === 'grid'} onClick={() => setViewMode('grid')}>
+            ▦ Tampilan Grid
+          </button>
+          <button className={`kios-view-switch__tab ${viewMode === 'carousel' ? 'is-active' : ''}`} id="kios-carousel-tab" type="button" role="tab" tabIndex={viewMode === 'carousel' ? 0 : -1} aria-selected={viewMode === 'carousel'} onClick={() => setViewMode('carousel')}>
+            ◈ Tampilan Carousel
+          </button>
+        </div>
+        {viewMode === 'grid' ? (
+          <div className="kios-grid" id="kios-grid-panel" role="tabpanel" aria-labelledby="kios-grid-tab">
+            {kiosks.map((kiosk, index) => <KiosCard key={kiosk.name} kiosk={kiosk} onAbout={setSelectedKiosk} cardId={`kios-card-${index}`} />)}
+            <article className="kios-card kios-card--coming-soon" aria-label="Kios lainnya segera hadir">
+              <div className="kios-card__image-frame kios-card__image-frame--coming-soon" aria-hidden="true">
+                <span className="coming-soon__spark coming-soon__spark--one">✦</span>
+                <span className="coming-soon__tile coming-soon__tile--one">?</span>
+                <span className="coming-soon__tile coming-soon__tile--two">+</span>
+                <span className="coming-soon__spark coming-soon__spark--two">✧</span>
+              </div>
+              <div className="kios-card__body kios-card__body--coming-soon">
+                <h3 className="kios-card__name">Kios lainnya segera hadir</h3>
+                <p className="coming-soon__caption">COMING SOON</p>
+                <a className="coming-soon__button" href={SUGGEST_KIOSK_FORM_URL} target="_blank" rel="noreferrer">
+                  Bagikan Kios <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        ) : (
+          <div className="kios-carousel-panel" id="kios-carousel-panel" role="tabpanel" aria-labelledby="kios-carousel-tab">
+            <div ref={carouselRef} className={`kios-carousel ${isDragging ? 'is-dragging' : ''}`} role="region" aria-roledescription="carousel" tabIndex={0} aria-label="Carousel kios. Klik dan tahan kartu lalu geser untuk memutar." style={{ '--carousel-back': `${-carouselRadius}px`, '--carousel-card-width': `${carouselCardWidth}px`, '--ring-angle': `${ringAngle}deg` }} onKeyDown={handleCarouselKeyDown} onPointerDown={handleCarouselPointerDown} onPointerMove={handleCarouselPointerMove} onPointerUp={finishCarouselDrag} onPointerCancel={finishCarouselDrag}>
+              <div className="kios-carousel__ring">
+                {kiosks.map((kiosk, index) => (
+                  <div className={`kios-carousel__slide ${index === activeKioskIndex ? 'is-active' : ''}`} key={kiosk.name} role="group" aria-roledescription="slide" aria-label={`${kiosk.name}${index === activeKioskIndex ? ', di tengah' : ''}`} style={{ '--card-angle': `${index * carouselStepAngle}deg`, '--carousel-radius': `${carouselRadius}px` }}>
+                    <KiosCard kiosk={kiosk} onAbout={setSelectedKiosk} cardClassName="kios-card--carousel" />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="kios-carousel__controls">
+              <p aria-live="polite"><strong>{activeKioskIndex + 1}</strong> / {kiosks.length} · {kiosks[activeKioskIndex].name}</p>
+            </div>
+            <p className="kios-carousel__hint">Klik dan tahan kartu, lalu geser ke kanan atau kiri. Di layar sentuh, cukup swipe kartunya.</p>
+          </div>
+        )}
       </div>
       {selectedKiosk && (
         <div className="kios-about-backdrop" onMouseDown={(event) => {

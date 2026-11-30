@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1700" viewBox="0 0 1600 1700" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Ayam Dedy Jaya Bang Bestie</title>
+  <desc id="desc">Menu paket ayam, ayam selimut, ayam bumbu Bali, sambal, pelengkap, dan kriuk. Harga tidak dicantumkan.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:22px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:19px;font-weight:700;fill:#57272a}
+      .detail{font-family:'Trebuchet MS',Arial,sans-serif;font-size:15px;font-weight:600;fill:#9c2031}
+    </style>
+  </defs>
+  <rect width="1600" height="1700" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1552" height="1652" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1516" height="14" fill="url(#checker)"/><rect x="42" y="1644" width="1516" height="14" fill="url(#checker)"/>
+  <!-- Pixel chicken emblem -->
+  <g fill="#9c2031"><rect x="744" y="92" width="26" height="26"/><rect x="796" y="92" width="26" height="26"/><rect x="770" y="66" width="26" height="26"/><rect x="744" y="144" width="78" height="26"/><rect x="730" y="170" width="106" height="26"/><rect x="758" y="196" width="54" height="26"/><rect x="836" y="144" width="26" height="26"/></g>
+  <g fill="#e9a839"><rect x="718" y="118" width="26" height="26"/><rect x="822" y="118" width="26" height="26"/><rect x="770" y="40" width="26" height="26"/></g>
+  <text x="800" y="276" text-anchor="middle" class="display" font-size="20" fill="#9c2031">MENU KIOS • SAMPING UNTAR</text>
+  <text x="800" y="334" text-anchor="middle" class="display" font-size="39" fill="#57272a">AYAM DEDY JAYA</text>
+  <text x="800" y="380" text-anchor="middle" class="display" font-size="33" fill="#9c2031">BANG BESTIE</text>
+  <text x="800" y="414" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="18" font-weight="700" fill="#57272a">Ayam, sambal, kremes, dan lauk kriuk</text>
+  <rect x="72" y="438" width="1456" height="6" fill="#e9a839"/>
+
+  <!-- Left side: packages and chicken -->
+  <rect x="72" y="468" width="700" height="40" fill="#57272a"/><rect x="72" y="468" width="12" height="40" fill="#e9a839"/><text x="100" y="496" class="section" fill="#fff2d8">PAKET KOMPLIT</text>
+  <text x="104" y="554" class="item">Ayam Goreng Komplit + Nasi</text><text x="104" y="579" class="detail">Nasi, ayam goreng, kremes, tahu/tempe, sambal, lalapan</text>
+  <text x="104" y="626" class="item">Ayam Bakar Komplit + Nasi</text><text x="104" y="651" class="detail">Nasi, ayam bakar, kremes, tahu/tempe, sambal, lalapan</text>
+
+  <rect x="72" y="680" width="700" height="40" fill="#9c2031"/><rect x="72" y="680" width="12" height="40" fill="#e9a839"/><text x="100" y="708" class="section" fill="#fff2d8">PAKET NASI + AYAM</text>
+  <text x="104" y="766" class="item">Ayam Goreng Kremes + Nasi</text><text x="104" y="791" class="detail">Nasi, ayam goreng, kremes, sambal, lalapan</text>
+  <text x="104" y="838" class="item">Ayam Bakar Kremes + Nasi</text><text x="104" y="863" class="detail">Nasi, ayam bakar, kremes, sambal, lalapan</text>
+
+  <rect x="72" y="892" width="700" height="40" fill="#57272a"/><rect x="72" y="892" width="12" height="40" fill="#e9a839"/><text x="100" y="920" class="section" fill="#fff2d8">AYAM SELIMUT &amp; SUIR</text>
+  <text x="104" y="978" class="item">Ayam Goreng Selimut Telur + Nasi</text><text x="104" y="1003" class="detail">Nasi, ayam selimut telur, kremes, sambal, lalapan</text>
+  <text x="104" y="1050" class="item">Ayam Suir Selimut Telur + Nasi</text><text x="104" y="1075" class="detail">Ayam suir, telur, nasi, lalapan, sambal</text>
+
+  <rect x="72" y="1104" width="700" height="40" fill="#57272a"/><rect x="72" y="1104" width="12" height="40" fill="#e9a839"/><text x="100" y="1132" class="section" fill="#fff2d8">AYAM BUMBU BALI</text>
+  <text x="104" y="1190" class="item">Ayam Bumbu Bali + Nasi + Kremes</text><text x="104" y="1215" class="detail">Nasi, ayam, sambal, lalapan</text>
+
+  <rect x="72" y="1244" width="700" height="40" fill="#9c2031"/><rect x="72" y="1244" width="12" height="40" fill="#e9a839"/><text x="100" y="1272" class="section" fill="#fff2d8">MENU AYAM</text>
+  <text x="104" y="1330" class="item">Ayam Bakar (Kremes)</text><text x="104" y="1355" class="detail">Ayam bakar, lemu, kremes</text>
+  <text x="104" y="1402" class="item">Ayam Goreng (Kremes)</text><text x="104" y="1427" class="detail">Ayam goreng, lemu, kremes</text>
+  <text x="104" y="1474" class="item">Ayam Goreng Selimut Telur (Kremes)</text><text x="104" y="1499" class="detail">Ayam selimut telur, kremes, sambal, lalapan</text>
+
+  <!-- Right side: sides and special chicken -->
+  <rect x="828" y="468" width="700" height="40" fill="#9c2031"/><rect x="828" y="468" width="12" height="40" fill="#e9a839"/><text x="856" y="496" class="section" fill="#fff2d8">PELENGKAP &amp; SAMBAL</text>
+  <text x="860" y="554" class="item">Nasi Putih</text><text x="860" y="579" class="detail">Pulen</text>
+  <text x="860" y="626" class="item">Sambal Abang</text><text x="860" y="651" class="detail">Sambal dadakan pedas</text>
+  <text x="860" y="698" class="item">Sambal Nyai</text><text x="860" y="723" class="detail">Sambal uleg terasi</text>
+  <text x="860" y="770" class="item">Extra Kremes</text><text x="860" y="795" class="detail">Renyah</text>
+
+  <rect x="828" y="910" width="700" height="40" fill="#57272a"/><rect x="828" y="910" width="12" height="40" fill="#e9a839"/><text x="856" y="938" class="section" fill="#fff2d8">DAFTAR KRIUK</text>
+  <text x="860" y="996" class="item">Tahu Kikuk</text><text x="860" y="1021" class="detail">Tahu crispy</text>
+  <text x="860" y="1068" class="item">Tempe Kikuk</text><text x="860" y="1093" class="detail">Tempe crispy</text>
+
+  <rect x="828" y="1132" width="700" height="40" fill="#57272a"/><rect x="828" y="1132" width="12" height="40" fill="#e9a839"/><text x="856" y="1160" class="section" fill="#fff2d8">MENU SPESIAL</text>
+  <text x="860" y="1218" class="item">Chicken Saos Keju</text><text x="860" y="1243" class="detail">Chicken, nasi, saos keju, sambal, lalapan</text>
+
+  <!-- Pixel plate accent -->
+  <g fill="#e9a839"><rect x="1010" y="1320" width="24" height="24"/><rect x="1058" y="1320" width="24" height="24"/><rect x="1106" y="1320" width="24" height="24"/><rect x="1154" y="1320" width="24" height="24"/><rect x="1202" y="1320" width="24" height="24"/></g>
+  <g fill="#9c2031"><rect x="982" y="1370" width="270" height="22"/><rect x="964" y="1392" width="306" height="22"/><rect x="994" y="1414" width="246" height="22"/><rect x="1046" y="1436" width="142" height="22"/></g>
+  <text x="1117" y="1496" text-anchor="middle" class="display" font-size="15" fill="#57272a">SAMPING UNTAR · JAKARTA BARAT</text>
+</svg>

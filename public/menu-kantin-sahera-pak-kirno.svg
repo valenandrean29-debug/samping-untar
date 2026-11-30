@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1840" viewBox="0 0 1600 1840" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Kantin Sahera Pak Kirno</title>
+  <desc id="desc">Menu makanan, soto, ikan, sate, pelengkap, dan minuman Kantin Sahera Pak Kirno.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:24px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:18px;font-weight:600;fill:#57272a;text-anchor:middle}
+      .sub{font-family:'Trebuchet MS',Arial,sans-serif;font-size:15px;font-weight:700;fill:#9c2031}
+    </style>
+  </defs>
+  <rect width="1600" height="1840" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1552" height="1792" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1516" height="14" fill="url(#checker)"/><rect x="42" y="1784" width="1516" height="14" fill="url(#checker)"/>
+  <!-- Pixel bowl emblem -->
+  <g fill="#9c2031"><rect x="124" y="104" width="24" height="24"/><rect x="172" y="104" width="24" height="24"/><rect x="148" y="80" width="24" height="24"/><rect x="124" y="152" width="72" height="24"/><rect x="112" y="176" width="96" height="24"/><rect x="136" y="200" width="48" height="24"/></g>
+  <g fill="#e9a839"><rect x="100" y="128" width="24" height="24"/><rect x="196" y="128" width="24" height="24"/><rect x="148" y="56" width="24" height="24"/></g>
+  <text x="800" y="104" text-anchor="middle" class="display" font-size="21" fill="#9c2031">MENU KIOS • SAMPING UNTAR</text>
+  <text x="800" y="167" text-anchor="middle" class="display" font-size="42" fill="#57272a">KANTIN SAHERA PAK KIRNO</text>
+  <text x="800" y="209" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="20" font-weight="700" fill="#57272a">Jl. Tanjung S. Parman Blok A · Perguruan Kampus Untar 1</text>
+  <rect x="80" y="240" width="1440" height="6" fill="#e9a839"/>
+
+  <!-- Left column: Ayam -->
+  <rect x="80" y="270" width="700" height="44" fill="#57272a"/><rect x="80" y="270" width="12" height="44" fill="#e9a839"/>
+  <text x="108" y="300" class="section" fill="#fff2d8">AYAM GORENG KREMESAN</text>
+  <text x="108" y="336" class="sub">Dengan nasi</text>
+  <g class="item" transform="translate(332 0)" text-anchor="middle">
+    <text x="108" y="370">Ayam Gepuk Sambal Kacang Mete</text>
+    <text x="108" y="402">Ayam Penyet Sambal Bawang</text>
+    <text x="108" y="434">Ayam Penyet Sambal Balado Terasi</text>
+    <text x="108" y="466">Ayam Penyet Sambal Kemangi</text>
+    <text x="108" y="498">Ayam Penyet Sambal Ijo</text>
+    <text x="108" y="530">Ayam Penyet Sambal Matah</text>
+  </g>
+  <path d="M104 380H752M104 412H752M104 444H752M104 476H752M104 508H752" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Left column: Soto -->
+  <rect x="80" y="562" width="700" height="44" fill="#57272a"/><rect x="80" y="562" width="12" height="44" fill="#e9a839"/>
+  <text x="108" y="592" class="section" fill="#fff2d8">SOTO</text><text x="750" y="590" text-anchor="end" class="sub">Tanpa nasi</text>
+  <g class="item" transform="translate(332 0)" text-anchor="middle">
+    <text x="108" y="644">Soto Mie</text>
+    <text x="108" y="680">Soto Daging Bening/Santan</text>
+    <text x="108" y="716">Soto Ayam Bening/Santan</text>
+    <text x="108" y="752">Soto Campur Bening/Santan</text>
+    <text x="108" y="788">Soto Babat Bening/Santan</text>
+    <text x="108" y="824">Soto Kikil Bening/Santan</text>
+    <text x="108" y="860">Soto Paru Bening/Santan</text>
+    <text x="108" y="896">Soto Rawal (Tanpa Daging) Bening/Santan</text>
+    <text x="108" y="932">Soto Tangkar</text>
+    <text x="108" y="968">Soto Betawi</text>
+  </g>
+  <path d="M104 656H752M104 692H752M104 728H752M104 764H752M104 800H752M104 836H752M104 872H752M104 908H752M104 944H752" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Left column: basic drinks -->
+  <rect x="80" y="1000" width="700" height="44" fill="#57272a"/><rect x="80" y="1000" width="12" height="44" fill="#e9a839"/>
+  <text x="108" y="1030" class="section" fill="#fff2d8">MINUMAN</text>
+  <g class="item" transform="translate(332 0)" text-anchor="middle">
+    <text x="108" y="1080">Es Jeruk Peres</text>
+    <text x="108" y="1118">Es Jeruk Nipis</text>
+    <text x="108" y="1156">Lemon Tea</text>
+    <text x="108" y="1194">Teh Tarik</text>
+    <text x="108" y="1232">Es Teh Susu</text>
+    <text x="108" y="1270">Nutrisari Mix Susu</text>
+    <text x="108" y="1308">Indocafe</text>
+    <text x="108" y="1346">Milo</text>
+    <text x="108" y="1384">Es Susu Putih</text>
+    <text x="108" y="1422">Es Susu Coklat</text>
+    <text x="108" y="1460">Es Teh Manis</text>
+    <text x="108" y="1498">Es Teh Tawar</text>
+  </g>
+  <path d="M104 1092H752M104 1130H752M104 1168H752M104 1206H752M104 1244H752M104 1282H752M104 1320H752M104 1358H752M104 1396H752M104 1434H752M104 1472H752" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Right column: new menu, sate, complements -->
+  <rect x="820" y="270" width="700" height="44" fill="#57272a"/><rect x="820" y="270" width="12" height="44" fill="#e9a839"/>
+  <text x="848" y="300" class="section" fill="#fff2d8">MENU BARU · IKAN</text>
+  <g class="item" transform="translate(332 0)" text-anchor="middle"><text x="848" y="350">Nasi, Ikan Lele Crispy</text><text x="848" y="382">Nasi, Ikan Nila</text></g>
+  <rect x="820" y="410" width="700" height="40" fill="#f1dfbc"/><text x="848" y="437" class="section" font-size="22" fill="#9c2031">SATE</text>
+  <g class="item" transform="translate(332 0)" text-anchor="middle"><text x="848" y="478">Sate Kulit</text><text x="848" y="510">Sate Usus</text></g>
+  <rect x="820" y="538" width="700" height="44" fill="#57272a"/><rect x="820" y="538" width="12" height="44" fill="#e9a839"/>
+  <text x="848" y="568" class="section" fill="#fff2d8">MENU PELENGKAP</text>
+  <g class="item" transform="translate(332 0)" text-anchor="middle">
+    <text x="848" y="620">Nasi Putih</text>
+    <text x="848" y="652">Risol 1 Porsi</text>
+    <text x="848" y="684">Kremesan</text>
+    <text x="848" y="716">Tahu</text>
+    <text x="848" y="748">Tempe</text>
+    <text x="848" y="780">Kerupuk Putih</text>
+    <text x="848" y="812">Kerupuk Coklat</text>
+    <text x="848" y="844">Emping</text>
+    <text x="848" y="876">Kol Goreng (1 Porsi)</text>
+    <text x="848" y="908">Terong Goreng</text>
+  </g>
+  <path d="M844 632H1492M844 664H1492M844 696H1492M844 728H1492M844 760H1492M844 792H1492M844 824H1492M844 856H1492M844 888H1492" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Right column: Nutrisari -->
+  <rect x="820" y="950" width="700" height="44" fill="#57272a"/><rect x="820" y="950" width="12" height="44" fill="#e9a839"/>
+  <text x="848" y="980" class="section" fill="#fff2d8">NUTRISARI</text>
+  <g class="item" transform="translate(332 0)" text-anchor="middle">
+    <text x="848" y="1032">Nutrisari Jeruk Peres</text>
+    <text x="848" y="1068">Nutrisari Jeruk Nipis</text>
+    <text x="848" y="1104">Nutrisari Sweet Orange</text>
+    <text x="848" y="1140">Nutrisari Blewah</text>
+    <text x="848" y="1176">Nutrisari Jambu</text>
+    <text x="848" y="1212">Nutrisari Mangga</text>
+    <text x="848" y="1248">Nutrisari Leci</text>
+    <text x="848" y="1284">Nutrisari Cincau</text>
+    <text x="848" y="1320">Nutrisari Anggur</text>
+    <text x="848" y="1356">Nutrisari Semangka</text>
+    <text x="848" y="1392">Nutrisari Sirsak</text>
+    <text x="848" y="1428">Nutrisari Kelapa</text>
+    <text x="848" y="1464">Nutrisari Milky Orange</text>
+    <text x="848" y="1500">Nutrisari Lemon Tea</text>
+  </g>
+  <path d="M844 1044H1492M844 1080H1492M844 1116H1492M844 1152H1492M844 1188H1492M844 1224H1492M844 1260H1492M844 1296H1492M844 1332H1492M844 1368H1492M844 1404H1492M844 1440H1492M844 1476H1492" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <rect x="80" y="1580" width="1440" height="150" fill="#f4e3bd" stroke="#57272a" stroke-width="3"/>
+  <text x="112" y="1624" class="display" font-size="22" fill="#9c2031">DELIVERY ORDER</text>
+  <text x="112" y="1664" font-family="Trebuchet MS,Arial,sans-serif" font-size="20" font-weight="700" fill="#57272a">Pesan via WhatsApp · 0812 1846 5155 · 0813 8557 7228</text>
+  <text x="1488" y="1626" text-anchor="end" class="display" font-size="18" fill="#57272a">HANGAT • ENAK • DEKAT KAMPUS</text>
+  <text x="800" y="1760" text-anchor="middle" class="display" font-size="17" fill="#57272a">SAMPING UNTAR  ·  JAKARTA BARAT</text>
+</svg>

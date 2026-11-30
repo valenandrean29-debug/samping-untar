@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1780" viewBox="0 0 1500 1780" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Crisbar Ayam Crispy Bakar</title>
+  <desc id="desc">Ilustrasi menu pixel Crisbar: aneka ayam, minuman, side dish, dessert, dan pilihan upgrade. Harga tidak dicantumkan.</desc>
+  <defs>
+    <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f2c500"/><rect x="20" y="20" width="20" height="20" fill="#f2c500"/></pattern>
+    <style>
+      .pixel{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .head{font-family:'Courier New',monospace;font-size:23px;font-weight:900;letter-spacing:1px}
+      .name{font-family:Arial,sans-serif;font-size:20px;font-weight:800;fill:#191713}
+      .detail{font-family:Arial,sans-serif;font-size:16px;font-weight:600;fill:#655719}
+    </style>
+  </defs>
+  <rect width="1500" height="1780" fill="#fff8a8"/>
+  <rect x="20" y="20" width="1460" height="1740" fill="none" stroke="#191713" stroke-width="12"/>
+  <rect x="36" y="36" width="1428" height="18" fill="url(#tiles)"/><rect x="36" y="1726" width="1428" height="18" fill="url(#tiles)"/>
+  <rect x="95" y="88" width="1310" height="210" fill="#ffe900" stroke="#191713" stroke-width="8"/>
+  <g fill="#191713"><rect x="174" y="145" width="30" height="30"/><rect x="204" y="115" width="30" height="30"/><rect x="234" y="145" width="30" height="30"/><rect x="174" y="175" width="90" height="30"/><rect x="144" y="205" width="150" height="30"/></g>
+  <text x="840" y="168" text-anchor="middle" class="pixel" font-size="55" fill="#191713">CRISBAR</text>
+  <text x="840" y="222" text-anchor="middle" class="pixel" font-size="27" fill="#191713">AYAM CRISPY BAKAR</text>
+  <text x="840" y="264" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#514500">Menu pilihan · harga dapat ditanyakan ke kios</text>
+
+  <!-- Left column: main dishes -->
+  <rect x="75" y="340" width="650" height="46" fill="#191713"/><rect x="75" y="340" width="14" height="46" fill="#f2c500"/><text x="108" y="372" class="head" fill="#fff8a8">NIKMAT CRISBAR</text>
+  <text x="110" y="430" class="name">Nikmat Crisbar</text><text x="110" y="456" class="detail">Pilihan: Spesial · Regular · Ala Carte</text>
+  <text x="110" y="510" class="name">Nikmat Crisbee</text><text x="110" y="536" class="detail">Pilihan: Spesial · Regular · Ala Carte</text>
+  <text x="110" y="590" class="name">Nikmat Crisbar Madah</text><text x="110" y="616" class="detail">Pilihan: Spesial · Regular · Crispy Madah</text>
+  <text x="110" y="670" class="name">Nikmat Spicy</text><text x="110" y="696" class="detail">Pilihan: Spesial · Regular · Ala Carte</text>
+  <text x="110" y="750" class="name">Nikmat Crispy Bumbu Hitam Madura</text><text x="110" y="776" class="detail">Pilihan: Spesial · Regular</text>
+
+  <rect x="75" y="820" width="650" height="46" fill="#191713"/><rect x="75" y="820" width="14" height="46" fill="#f2c500"/><text x="108" y="852" class="head" fill="#fff8a8">GENERASI GEPREK</text>
+  <text x="110" y="910" class="name">Geprek Crisbar</text>
+  <text x="110" y="960" class="name">Geprek Manis</text>
+  <text x="110" y="1010" class="name">Geprek Crispy</text>
+
+  <rect x="75" y="1060" width="650" height="46" fill="#191713"/><rect x="75" y="1060" width="14" height="46" fill="#f2c500"/><text x="108" y="1092" class="head" fill="#fff8a8">UPGRADE &amp; TAMBAHAN</text>
+  <text x="110" y="1150" class="name">Upgrade Fries</text>
+  <text x="110" y="1200" class="name">Upgrade Butter Rice</text>
+  <text x="110" y="1250" class="name">Upgrade Nasi Daun Jeruk</text>
+
+  <rect x="75" y="1300" width="650" height="46" fill="#191713"/><rect x="75" y="1300" width="14" height="46" fill="#f2c500"/><text x="108" y="1332" class="head" fill="#fff8a8">SIDE DISH</text>
+  <text x="110" y="1390" class="name">Cireng Salju Saus Keju · Cireng Salju</text>
+  <text x="110" y="1440" class="name">Fries Daun Jeruk · Swicy Fries</text>
+  <text x="110" y="1490" class="name">Jamur Crispy · Chicken Skin Crisbar</text>
+  <text x="110" y="1540" class="name">Chicken Skin Crispy · Scrambled Egg</text>
+  <text x="110" y="1590" class="name">Kol Crispy · Spicy Cake</text>
+  <text x="110" y="1660" class="detail">Pilih favoritmu dan konfirmasi harga langsung ke kios.</text>
+
+  <!-- Right column: drinks and dessert -->
+  <rect x="775" y="340" width="650" height="46" fill="#191713"/><rect x="775" y="340" width="14" height="46" fill="#f2c500"/><text x="808" y="372" class="head" fill="#fff8a8">MOODBOOSTER</text>
+  <text x="810" y="430" class="name">Strawberry Soda Float</text><text x="810" y="472" class="name">Strawberry Yakult</text>
+  <text x="810" y="514" class="name">Es Kopi Susu Crisbar</text><text x="810" y="556" class="name">Ice Choco Fondue</text>
+  <text x="810" y="598" class="name">Ice Lychee Yakult</text><text x="810" y="640" class="name">Lemon Squash</text>
+  <text x="810" y="682" class="name">Ice Lemon Tea</text><text x="810" y="724" class="name">Ice Lychee Tea</text>
+  <text x="810" y="766" class="name">Sweet Iced Tea</text><text x="810" y="808" class="name">Mineral Water</text>
+
+  <rect x="775" y="865" width="650" height="46" fill="#191713"/><rect x="775" y="865" width="14" height="46" fill="#f2c500"/><text x="808" y="897" class="head" fill="#fff8a8">DESSERT</text>
+  <text x="810" y="955" class="name">Vanilla Ice Cream</text>
+  <text x="810" y="1005" class="name">Silky Pudding Sigulmer</text>
+  <g fill="#f2c500" stroke="#191713" stroke-width="5"><rect x="865" y="1110" width="42" height="42"/><rect x="917" y="1110" width="42" height="42"/><rect x="969" y="1110" width="42" height="42"/><rect x="1021" y="1110" width="42" height="42"/></g>
+  <g fill="#191713"><rect x="850" y="1190" width="220" height="28"/><rect x="828" y="1218" width="264" height="28"/><rect x="858" y="1246" width="204" height="28"/><rect x="910" y="1274" width="100" height="28"/></g>
+  <text x="1100" y="1208" class="pixel" font-size="18" fill="#191713">CRISPY!</text>
+  <text x="1100" y="1245" class="pixel" font-size="15" fill="#655719">PIXEL MENU</text>
+  <text x="1100" y="1280" class="pixel" font-size="15" fill="#655719">SAMPING UNTAR</text>
+</svg>

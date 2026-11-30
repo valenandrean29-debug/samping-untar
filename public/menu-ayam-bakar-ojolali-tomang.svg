@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2100" viewBox="0 0 1400 2100" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Ayam Bakar Ojolali Tomang</title>
+  <desc id="desc">Daftar makanan dan minuman dalam gaya pixel hangat Samping Untar.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .body{font-family:'Trebuchet MS',Arial,sans-serif;font-weight:600}
+      .section{font-family:'Courier New',monospace;font-size:36px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:25px;font-weight:600;fill:#57272a}
+    </style>
+  </defs>
+  <rect width="1400" height="2100" fill="#fff2d8"/>
+  <rect x="28" y="28" width="1344" height="2044" rx="8" fill="none" stroke="#57272a" stroke-width="12"/>
+  <rect x="44" y="44" width="1312" height="16" fill="url(#checker)"/>
+  <rect x="44" y="2040" width="1312" height="16" fill="url(#checker)"/>
+  <!-- pixel sun and pixel chicken mark -->
+  <g fill="#e9a839"><rect x="1190" y="94" width="24" height="24"/><rect x="1238" y="94" width="24" height="24"/><rect x="1214" y="70" width="24" height="24"/><rect x="1214" y="118" width="24" height="24"/></g>
+  <g fill="#9c2031"><rect x="1190" y="142" width="72" height="24"/><rect x="1178" y="166" width="96" height="24"/><rect x="1190" y="190" width="72" height="24"/><rect x="1202" y="214" width="48" height="24"/><rect x="1274" y="166" width="24" height="24"/></g>
+  <text x="700" y="116" text-anchor="middle" class="display" font-size="24" fill="#9c2031">MENU KIOS • TOMANG</text>
+  <text x="700" y="182" text-anchor="middle" class="display" font-size="48" fill="#57272a">AYAM BAKAR</text>
+  <text x="700" y="242" text-anchor="middle" class="display" font-size="58" fill="#9c2031">OJO LALI</text>
+  <text x="700" y="286" text-anchor="middle" class="body" font-size="24" fill="#57272a">TOMANG  ·  SAMPING UNTAR</text>
+  <rect x="84" y="316" width="1232" height="8" fill="#e9a839"/>
+
+  <!-- Makanan -->
+  <rect x="84" y="354" width="1232" height="58" fill="#57272a"/>
+  <rect x="84" y="354" width="16" height="58" fill="#e9a839"/>
+  <text x="118" y="394" class="section" fill="#fff2d8">ANEKA MAKANAN</text>
+  <text x="1280" y="392" class="body" font-size="20" text-anchor="end" fill="#e9a839">NASI • LAUK • TAMBAHAN</text>
+  <g class="item">
+    <text x="112" y="460">Nasi Ayam Bakar</text>
+    <text x="112" y="508">Nasi Ayam Goreng Kremes</text>
+    <text x="112" y="556">Nasi Ayam Bakar Goreng (ABG)</text>
+    <text x="112" y="604">Nasi Ayam Penyet</text>
+    <text x="112" y="652">Nasi Ikan Gurame Bakar/Goreng</text>
+    <text x="112" y="700">Nasi Ikan Bawal/Kue Bakar</text>
+    <text x="112" y="748">Nasi Ikan Bawal/Kue Goreng</text>
+    <text x="112" y="796">Nasi Iga Bakar Sapi</text>
+    <text x="112" y="844">Nasi Sop Iga Sapi</text>
+
+    <text x="742" y="460">Ayam Bakar</text>
+    <text x="742" y="508">Ayam Goreng Kremes</text>
+    <text x="742" y="556">Ayam Bakar Goreng (ABG)</text>
+    <text x="742" y="604">Ayam Penyet</text>
+    <text x="742" y="652">Ikan Gurame Bakar/Goreng</text>
+    <text x="742" y="700">Ikan Bawal/Kue Bakar</text>
+    <text x="742" y="748">Ikan Bawal/Kue Goreng</text>
+    <text x="742" y="796">Iga Bakar Sapi</text>
+    <text x="742" y="844">Sop Iga Sapi</text>
+  </g>
+  <g stroke="#d8c49f" stroke-width="2" stroke-dasharray="4 8"><path d="M108 475H680M108 523H680M108 571H680M108 619H680M108 667H680M108 715H680M108 763H680M108 811H680"/><path d="M738 475H1290M738 523H1290M738 571H1290M738 619H1290M738 667H1290M738 715H1290M738 763H1290M738 811H1290"/></g>
+  <rect x="84" y="870" width="1232" height="2" fill="#d8c49f"/>
+  <text x="112" y="922" class="item">Tahu</text>
+  <text x="112" y="970" class="item">Tempe</text>
+  <text x="112" y="1018" class="item">Kremes</text>
+  <text x="112" y="1066" class="item">Kuah</text>
+  <text x="742" y="910" class="display" font-size="20" fill="#9c2031">BUNGKUS</text>
+  <text x="742" y="958" class="item">Dus</text>
+  <text x="742" y="1006" class="item">Sterofoam</text>
+
+  <!-- Side dishes -->
+  <rect x="84" y="1100" width="1232" height="58" fill="#57272a"/>
+  <rect x="84" y="1100" width="16" height="58" fill="#e9a839"/>
+  <text x="118" y="1140" class="section" fill="#fff2d8">OPSIONAL / TAMBAHAN</text>
+  <text x="112" y="1208" class="item">Nasi Putih</text>
+  <text x="112" y="1260" class="item">Nasi Merah</text>
+  <text x="112" y="1312" class="item">Nasi Uduk</text>
+  <text x="742" y="1208" class="item">Sayur Asam</text>
+  <text x="742" y="1260" class="item">Cah Kangkung</text>
+
+  <!-- Drinks -->
+  <rect x="84" y="1360" width="1232" height="58" fill="#57272a"/>
+  <rect x="84" y="1360" width="16" height="58" fill="#e9a839"/>
+  <text x="118" y="1400" class="section" fill="#fff2d8">ANEKA MINUMAN</text>
+  <text x="112" y="1470" class="item">Es Teh Manis</text>
+  <text x="112" y="1522" class="item">Es Teh Tawar</text>
+  <text x="112" y="1574" class="item">Teh Tawar</text>
+  <text x="742" y="1470" class="item">Es Jeruk</text>
+  <text x="742" y="1522" class="item">Jeruk Panas</text>
+  <text x="742" y="1574" class="item">Aqua</text>
+  <rect x="84" y="1615" width="1232" height="3" fill="#d8c49f"/>
+
+  <!-- delivery footer -->
+  <rect x="84" y="1652" width="1232" height="248" fill="#f4e3bd" stroke="#57272a" stroke-width="4"/>
+  <text x="112" y="1704" class="display" font-size="24" fill="#9c2031">DELIVERY ORDER</text>
+  <text x="112" y="1748" class="body" font-size="24" fill="#57272a">Senin–Sabtu  ·  08.00–18.00</text>
+  <text x="112" y="1810" class="display" font-size="20" fill="#9c2031">PESAN VIA CALL / WHATSAPP</text>
+  <text x="112" y="1852" class="body" font-size="25" fill="#57272a">0817 4807 745  ·  0813 1990 1068</text>
+  <g transform="translate(1060 1690)"><rect width="24" height="24" fill="#9c2031"/><rect x="24" y="24" width="24" height="24" fill="#9c2031"/><rect x="48" y="48" width="24" height="24" fill="#9c2031"/><rect x="72" y="72" width="24" height="24" fill="#9c2031"/><rect x="96" y="96" width="24" height="24" fill="#9c2031"/><rect x="0" y="96" width="24" height="24" fill="#9c2031"/><rect x="96" y="0" width="24" height="24" fill="#9c2031"/><rect x="48" y="0" width="24" height="24" fill="#e9a839"/><rect x="0" y="48" width="24" height="24" fill="#e9a839"/><rect x="72" y="24" width="24" height="24" fill="#57272a"/><rect x="24" y="72" width="24" height="24" fill="#57272a"/></g>
+  <text x="700" y="1950" text-anchor="middle" class="display" font-size="20" fill="#57272a">MAKAN ENAK, HATI OJO LALI</text>
+  <text x="700" y="1990" text-anchor="middle" class="body" font-size="18" fill="#9c2031">Samping Untar  •  Jakarta Barat</text>
+</svg>
