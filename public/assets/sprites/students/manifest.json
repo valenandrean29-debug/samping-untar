@@ -1,0 +1,48 @@
+{
+  "frameWidth": 40,
+  "frameHeight": 40,
+  "framesPerDirection": 4,
+  "directions": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "students": [
+    {
+      "file": "student-male-short-part.png",
+      "label": "Cowok — rambut pendek berdiri",
+      "gender": "male"
+    },
+    {
+      "file": "student-male-wavy.png",
+      "label": "Cowok — rambut bergelombang",
+      "gender": "male"
+    },
+    {
+      "file": "student-female-ponytail.png",
+      "label": "Cewek — rambut dikuncir",
+      "gender": "female"
+    },
+    {
+      "file": "student-female-bob.png",
+      "label": "Cewek — rambut panjang bergelombang",
+      "gender": "female"
+    }
+  ],
+  "phaserFrameIndex": "directionRow * 4 + walkFrame",
+  "sourceDirectionOrder": [
+    "down",
+    "left",
+    "up",
+    "right"
+  ],
+  "resamplingMethod": "nearest-neighbor",
+  "walkLoop": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "idleFrame": 0
+}

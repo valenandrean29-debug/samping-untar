@@ -1,0 +1,28 @@
+{
+  "frameWidth": 40,
+  "frameHeight": 40,
+  "framesPerDirection": 4,
+  "directions": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "frameIndex": "directionRow * 4 + walkFrame",
+  "walkFrames": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cats": [
+    {
+      "file": "black-cat.png",
+      "name": "Kucing Hitam"
+    },
+    {
+      "file": "orange-cat.png",
+      "name": "Kucing Oren"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './KiosSection.css'
+
+const KiosAnimation = lazy(() => import('./KiosAnimation'))
 
 const kiosks = [
   // Isi whatsappNumber tiap kios dengan nomor pemiliknya (format 08... atau +62...).
@@ -136,6 +138,23 @@ function getWhatsAppUrl(kiosk) {
   return `https://wa.me/${internationalNumber}?text=${message}`
 }
 
+function getOrderHref(kiosk) {
+  const formPages = {
+    'Ayam Bakar Ojo Lali Tomang': '/ojolali',
+    'Mie Yamin Samping Untar': '/mie-yamin',
+    'Kantin Sahera Pak Kirno': '/sahera',
+    'Nasi Goreng Namura': '/namura',
+    'Sate Bang Dopir': '/sate-bang-dopir',
+    'Ayam Geybok': '/ayam-geybok',
+    'Bakso & Soto Larissa Bahari': '/larissa-bahari',
+    'Ayam Dedy Jaya Bang Bestie': '/ayam-dedy-jaya',
+    'Crisbar Ayam Crispy Bakar': '/crisbar',
+    'Kedai Ayam 23': '/kedai-ayam-23',
+    'Kedai Nurlela': '/kedai-nurlela',
+  }
+  return formPages[kiosk.name] || getWhatsAppUrl(kiosk)
+}
+
 function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
   const whatsappUrl = getWhatsAppUrl(kiosk)
 
@@ -238,6 +257,8 @@ function KiosSection() {
     searchInputRef.current?.blur()
     if (viewMode === 'grid') {
       requestAnimationFrame(() => document.getElementById(`kios-card-${index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+    } else if (viewMode === 'animation') {
+      setSelectedKiosk(kiosks[index])
     }
   }
 
@@ -392,7 +413,10 @@ function KiosSection() {
         <div className="kios-view-switch" role="tablist" aria-label="Pilih tampilan daftar kios" onKeyDown={(event) => {
           if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
             event.preventDefault()
-            const nextMode = viewMode === 'grid' ? 'carousel' : 'grid'
+            const modes = ['grid', 'carousel', 'animation']
+            const currentIndex = modes.indexOf(viewMode)
+            const step = event.key === 'ArrowRight' ? 1 : -1
+            const nextMode = modes[(currentIndex + step + modes.length) % modes.length]
             setViewMode(nextMode)
             document.getElementById(`kios-${nextMode}-tab`)?.focus()
           }
@@ -402,6 +426,9 @@ function KiosSection() {
           </button>
           <button className={`kios-view-switch__tab ${viewMode === 'carousel' ? 'is-active' : ''}`} id="kios-carousel-tab" type="button" role="tab" tabIndex={viewMode === 'carousel' ? 0 : -1} aria-selected={viewMode === 'carousel'} onClick={() => setViewMode('carousel')}>
             ◈ Tampilan Carousel
+          </button>
+          <button className={`kios-view-switch__tab ${viewMode === 'animation' ? 'is-active' : ''}`} id="kios-animation-tab" type="button" role="tab" tabIndex={viewMode === 'animation' ? 0 : -1} aria-selected={viewMode === 'animation'} onClick={() => setViewMode('animation')}>
+            ✦ Tampilan Animasi
           </button>
         </div>
         {viewMode === 'grid' ? (
@@ -423,7 +450,7 @@ function KiosSection() {
               </div>
             </article>
           </div>
-        ) : (
+        ) : viewMode === 'carousel' ? (
           <div className="kios-carousel-panel" id="kios-carousel-panel" role="tabpanel" aria-labelledby="kios-carousel-tab">
             <div ref={carouselRef} className={`kios-carousel ${isDragging ? 'is-dragging' : ''}`} role="region" aria-roledescription="carousel" tabIndex={0} aria-label="Carousel kios. Klik dan tahan kartu lalu geser untuk memutar." style={{ '--carousel-back': `${-carouselRadius}px`, '--carousel-card-width': `${carouselCardWidth}px`, '--ring-angle': `${ringAngle}deg` }} onKeyDown={handleCarouselKeyDown} onPointerDown={handleCarouselPointerDown} onPointerMove={handleCarouselPointerMove} onPointerUp={finishCarouselDrag} onPointerCancel={finishCarouselDrag}>
               <div className="kios-carousel__ring">
@@ -439,6 +466,10 @@ function KiosSection() {
             </div>
             <p className="kios-carousel__hint">Klik dan tahan kartu, lalu geser ke kanan atau kiri. Di layar sentuh, cukup swipe kartunya.</p>
           </div>
+        ) : (
+          <Suspense fallback={<div className="kios-animation-loading" role="status">Memuat suasana kios...</div>}>
+            <KiosAnimation kiosks={kiosks} onKioskSelect={setSelectedKiosk} />
+          </Suspense>
         )}
       </div>
       {selectedKiosk && (
@@ -461,6 +492,9 @@ function KiosSection() {
               )}
             </div>
             <p className="kios-about__description">{selectedKiosk.description}</p>
+            <a className="kios-card__button kios-card__button--primary kios-about__order" href={getOrderHref(selectedKiosk)}>
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
             {selectedKiosk.sourceUrl && (
               <a className="kios-about__source" href={selectedKiosk.sourceUrl} target="_blank" rel="noreferrer">
                 Sumber info: {selectedKiosk.source} <span aria-hidden="true">↗</span>

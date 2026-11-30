@@ -35,6 +35,7 @@
 
 .kios-view-switch { display: flex; width: fit-content; max-width: 100%; justify-content: center; gap: .35rem; margin: 0 auto 2rem; padding: .4rem; border: 3px solid var(--kios-ink); background: var(--kios-paper); box-shadow: 4px 4px 0 var(--kios-ink); }
 .kios-view-switch__tab { min-height: 2.8rem; padding: .55rem .85rem; border: 2px solid transparent; background: transparent; color: var(--kios-ink); font-family: 'Press Start 2P', 'Courier New', monospace; font-size: clamp(.5rem, 1.2vw, .65rem); cursor: pointer; }
+.kios-view-switch__tab { white-space: nowrap; }
 .kios-view-switch__tab.is-active { border-color: var(--kios-ink); background: var(--kios-red); box-shadow: 2px 2px 0 var(--kios-ink); color: #fff4df; }
 .kios-view-switch__tab:focus-visible { outline: 3px solid var(--kios-gold); outline-offset: 3px; }
 .kios-carousel-panel { width: 100%; }
@@ -116,7 +117,7 @@
   .kios-card__actions { gap: .55rem; }
   .kios-card__button { min-height: 3rem; padding: .5rem .4rem; font-size: clamp(.48rem, 2.5vw, .62rem); }
   .kios-view-switch { width: 100%; gap: .25rem; margin-bottom: 1.7rem; }
-  .kios-view-switch__tab { flex: 1 1 0; padding-inline: .35rem; font-size: clamp(.45rem, 2.4vw, .58rem); }
+  .kios-view-switch__tab { flex: 1 1 0; padding-inline: .2rem; font-size: clamp(.38rem, 2vw, .55rem); }
   .kios-carousel { min-height: 450px; }
   .kios-carousel { perspective: 850px; }
   .kios-carousel__slide { top: .4rem; width: min(76%, 390px); }
