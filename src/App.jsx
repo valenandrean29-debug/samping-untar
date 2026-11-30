@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import Hero from './Hero'
 import KiosSection from './KiosSection'
 import SiteNavigation from './SiteNavigation'
@@ -13,6 +14,22 @@ import AyamDedyJayaOrderPage from './AyamDedyJayaOrderPage'
 import CrisbarOrderPage from './CrisbarOrderPage'
 import KedaiAyam23OrderPage from './KedaiAyam23OrderPage'
 import KedaiNurlelaOrderPage from './KedaiNurlelaOrderPage'
+
+function AdSenseLoader() {
+  const anchorRef = useRef(null)
+
+  useEffect(() => {
+    if (!anchorRef.current || document.querySelector('script[data-adsense-loader]')) return
+    const script = document.createElement('script')
+    script.async = true
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5703998158051263'
+    script.crossOrigin = 'anonymous'
+    script.dataset.adsenseLoader = 'true'
+    anchorRef.current.appendChild(script)
+  }, [])
+
+  return <div ref={anchorRef} hidden aria-hidden="true" />
+}
 
 function App() {
   if (window.location.pathname.replace(/\/$/, '') === '/ojolali') {
@@ -53,6 +70,7 @@ function App() {
     <>
       <SiteNavigation />
       <Hero />
+      <AdSenseLoader />
       <KiosSection />
       <SiteFooter />
     </>
