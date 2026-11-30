@@ -124,65 +124,23 @@ function createKiosScene(kiosks, onKioskSelect, onLoadProgress, onLoadComplete) 
 
 function KiosAnimation({ kiosks, onKioskSelect }) {
   const mountRef = useRef(null)
-  const stageRef = useRef(null)
   const selectRef = useRef(onKioskSelect)
-  const [isFullscreen, setIsFullscreen] = useState(false)
-  const [isExpanded, setIsExpanded] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [loadProgress, setLoadProgress] = useState(0)
   useEffect(() => { selectRef.current = onKioskSelect }, [onKioskSelect])
-  useEffect(() => {
-    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === stageRef.current)
-    document.addEventListener('fullscreenchange', syncFullscreen)
-    return () => document.removeEventListener('fullscreenchange', syncFullscreen)
-  }, [])
-  useEffect(() => {
-    if (!isExpanded) return undefined
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = previousOverflow }
-  }, [isExpanded])
   useEffect(() => {
     if (!mountRef.current) return undefined
     const game = new Phaser.Game({ type: Phaser.AUTO, parent: mountRef.current, width: MAP_WIDTH, height: MAP_HEIGHT, backgroundColor: '#6f392d', pixelArt: true, roundPixels: true, render: { antialias: false, pixelArt: true, roundPixels: true }, scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: MAP_WIDTH, height: MAP_HEIGHT }, scene: createKiosScene(kiosks, (kiosk) => selectRef.current?.(kiosk), setLoadProgress, () => { setLoadProgress(100); setIsLoading(false) }), input: { activePointers: 3 } })
     return () => game.destroy(true)
   }, [kiosks])
-  const isLarge = isFullscreen || isExpanded
-  const toggleFullscreen = async () => {
-    if (isExpanded) {
-      setIsExpanded(false)
-      return
-    }
-    if (document.fullscreenElement === stageRef.current) {
-      await document.exitFullscreen()
-      return
-    }
-    try {
-      if (!stageRef.current?.requestFullscreen) throw new Error('Fullscreen tidak tersedia')
-      await stageRef.current.requestFullscreen()
-    } catch {
-      setIsExpanded(true)
-    }
-  }
   return (
     <div className="kios-animation-panel" id="kios-animation-panel" role="tabpanel" aria-labelledby="kios-animation-tab">
-      <div ref={stageRef} className={`kios-animation__stage${isExpanded ? ' is-expanded' : ''}`}>
+      <div className="kios-animation__stage">
         <div className="kios-animation__toolbar">
           <div className="kios-animation__notice" role="note">
             <span className="kios-animation__notice-icon" aria-hidden="true">i</span>
             <span>Klik gambar kios untuk melihat informasinya.</span>
           </div>
-          <button
-            className="kios-animation__fullscreen"
-            type="button"
-            aria-label={isLarge ? 'Kecilkan tampilan animasi' : 'Perbesar tampilan animasi'}
-            aria-pressed={isLarge}
-            title={isLarge ? 'Kecilkan' : 'Perbesar layar'}
-            onClick={toggleFullscreen}
-          >
-            <span aria-hidden="true">⛶</span>
-            <span>{isLarge ? 'Kecilkan' : 'Perbesar'}</span>
-          </button>
         </div>
         <div className={`kios-animation__frame${isLoading ? ' is-loading' : ''}`}>
           <div className="kios-animation__canvas" ref={mountRef} aria-label="Jalan kios pixel. Klik area kios untuk membuka kartu kios." />

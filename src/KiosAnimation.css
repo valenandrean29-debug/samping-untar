@@ -13,26 +13,11 @@
 .kios-animation__progress { width: min(100%, 14rem); height: .85rem; overflow: hidden; border: 2px solid #57272a; background: repeating-linear-gradient(90deg, #f2c264 0 8px, #ffedc9 8px 12px); }
 .kios-animation__progress span { display: block; height: 100%; background: #9c2031; transition: width 160ms steps(4, end); }
 .kios-animation__loading-percent { font-size: 1rem; }
-.kios-animation__fullscreen { display: inline-flex; min-height: 2.6rem; flex: 0 0 auto; align-items: center; justify-content: center; gap: .45rem; padding: .45rem .7rem; border: 2px solid #57272a; border-radius: .25rem; background: #fff4df; box-shadow: 3px 3px 0 #57272a; color: #57272a; font-family: 'VT323', monospace; font-size: 1.3rem; line-height: 1; cursor: pointer; }
-.kios-animation__fullscreen span:first-child { font-family: Arial, sans-serif; font-size: 1.1rem; }
-.kios-animation__fullscreen:focus-visible { outline: 3px solid #f2c264; outline-offset: 3px; }
-.kios-animation__stage.is-expanded { position: fixed; z-index: 1000; inset: 0; }
-.kios-animation__stage:fullscreen,
-.kios-animation__stage.is-expanded { display: flex; width: 100vw; height: 100vh; height: 100dvh; flex-direction: column; gap: .75rem; padding: .75rem; overflow: hidden; background: #f4d69f; }
-.kios-animation__stage:fullscreen .kios-animation__toolbar,
-.kios-animation__stage.is-expanded .kios-animation__toolbar { flex: 0 0 auto; margin: 0; }
-.kios-animation__stage:fullscreen .kios-animation__frame,
-.kios-animation__stage.is-expanded .kios-animation__frame { display: grid; min-height: 0; flex: 1 1 auto; place-items: center; border-width: 2px; box-shadow: none; }
-.kios-animation__stage:fullscreen .kios-animation__canvas,
-.kios-animation__stage.is-expanded .kios-animation__canvas { width: min(100%, 177.78dvh); max-height: 100%; aspect-ratio: 16 / 9; }
-.kios-animation__stage:fullscreen .kios-animation__canvas canvas,
-.kios-animation__stage.is-expanded .kios-animation__canvas canvas { width: 100% !important; height: 100% !important; }
 
 @media (max-width: 650px) {
   .kios-animation__frame { border-width: 3px; box-shadow: 5px 5px 0 rgb(87 39 42 / 88%); }
   .kios-animation__toolbar { gap: .55rem; margin-bottom: .6rem; }
   .kios-animation__notice { gap: .35rem; padding: .35rem .45rem; font-size: 1.05rem; overflow-wrap: anywhere; }
-  .kios-animation__fullscreen { min-height: 2.4rem; padding: .4rem .55rem; font-size: 1.2rem; }
 }
 
 @keyframes kios-pixel-pulse {
