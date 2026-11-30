@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Phaser from 'phaser'
 import './KiosAnimation.css'
 
@@ -19,11 +19,12 @@ const ROAD_Y_RANGE = {
   cat: { top: 348, bottom: 618 },
 }
 
-function createKiosScene(kiosks, onKioskSelect) {
+function createKiosScene(kiosks, onKioskSelect, onLoadProgress, onLoadComplete) {
   return class KiosRoadScene extends Phaser.Scene {
     constructor() { super('kios-road'); this.walkers = [] }
 
     preload() {
+      this.load.on('progress', (progress) => onLoadProgress(Math.round(progress * 100)))
       this.load.image('kios-road', '/kios-samping-untar-12.png')
       STUDENTS.forEach((path, index) => this.load.spritesheet(`student-${index}`, path, { frameWidth: 40, frameHeight: 40 }))
       this.load.spritesheet('black-cat', '/assets/sprites/cats/black-cat.png', { frameWidth: 40, frameHeight: 40 })
@@ -36,6 +37,7 @@ function createKiosScene(kiosks, onKioskSelect) {
       this.createAnimations()
       this.createWalkers()
       this.input.setDefaultCursor('default')
+      this.time.delayedCall(100, onLoadComplete)
     }
 
     createHotspots() {
@@ -122,17 +124,77 @@ function createKiosScene(kiosks, onKioskSelect) {
 
 function KiosAnimation({ kiosks, onKioskSelect }) {
   const mountRef = useRef(null)
+  const frameRef = useRef(null)
   const selectRef = useRef(onKioskSelect)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [isExpanded, setIsExpanded] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadProgress, setLoadProgress] = useState(0)
   useEffect(() => { selectRef.current = onKioskSelect }, [onKioskSelect])
   useEffect(() => {
+    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === frameRef.current)
+    document.addEventListener('fullscreenchange', syncFullscreen)
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen)
+  }, [])
+  useEffect(() => {
+    if (!isExpanded) return undefined
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previousOverflow }
+  }, [isExpanded])
+  useEffect(() => {
     if (!mountRef.current) return undefined
-    const game = new Phaser.Game({ type: Phaser.AUTO, parent: mountRef.current, width: MAP_WIDTH, height: MAP_HEIGHT, backgroundColor: '#6f392d', pixelArt: true, roundPixels: true, render: { antialias: false, pixelArt: true, roundPixels: true }, scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: MAP_WIDTH, height: MAP_HEIGHT }, scene: createKiosScene(kiosks, (kiosk) => selectRef.current?.(kiosk)), input: { activePointers: 3 } })
+    const game = new Phaser.Game({ type: Phaser.AUTO, parent: mountRef.current, width: MAP_WIDTH, height: MAP_HEIGHT, backgroundColor: '#6f392d', pixelArt: true, roundPixels: true, render: { antialias: false, pixelArt: true, roundPixels: true }, scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: MAP_WIDTH, height: MAP_HEIGHT }, scene: createKiosScene(kiosks, (kiosk) => selectRef.current?.(kiosk), setLoadProgress, () => { setLoadProgress(100); setIsLoading(false) }), input: { activePointers: 3 } })
     return () => game.destroy(true)
   }, [kiosks])
+  const isLarge = isFullscreen || isExpanded
+  const toggleFullscreen = async () => {
+    if (isExpanded) {
+      setIsExpanded(false)
+      return
+    }
+    if (document.fullscreenElement === frameRef.current) {
+      await document.exitFullscreen()
+      return
+    }
+    try {
+      if (!frameRef.current?.requestFullscreen) throw new Error('Fullscreen tidak tersedia')
+      await frameRef.current.requestFullscreen()
+    } catch {
+      setIsExpanded(true)
+    }
+  }
   return (
     <div className="kios-animation-panel" id="kios-animation-panel" role="tabpanel" aria-labelledby="kios-animation-tab">
-      <div className="kios-animation__frame">
+      <div ref={frameRef} className={`kios-animation__frame${isExpanded ? ' is-expanded' : ''}${isLoading ? ' is-loading' : ''}`}>
+        <div className="kios-animation__notice" role="note">
+          <span className="kios-animation__notice-icon" aria-hidden="true">i</span>
+          <span>Klik gambar kios untuk melihat informasinya.</span>
+        </div>
         <div className="kios-animation__canvas" ref={mountRef} aria-label="Jalan kios pixel. Klik area kios untuk membuka kartu kios." />
+        {isLoading && (
+          <div className="kios-animation__loading" role="status" aria-live="polite">
+            <div className="kios-animation__loading-card">
+              <span className="kios-animation__loading-icon" aria-hidden="true">✦</span>
+              <strong>Menyiapkan suasana kios...</strong>
+              <div className="kios-animation__progress" role="progressbar" aria-label="Memuat animasi kios" aria-valuemin="0" aria-valuemax="100" aria-valuenow={loadProgress}>
+                <span style={{ width: `${loadProgress}%` }} />
+              </div>
+              <span className="kios-animation__loading-percent">{loadProgress}%</span>
+            </div>
+          </div>
+        )}
+        <button
+          className="kios-animation__fullscreen"
+          type="button"
+          aria-label={isLarge ? 'Kecilkan tampilan animasi' : 'Perbesar tampilan animasi'}
+          aria-pressed={isLarge}
+          title={isLarge ? 'Kecilkan' : 'Perbesar layar'}
+          onClick={toggleFullscreen}
+        >
+          <span aria-hidden="true">⛶</span>
+          <span>{isLarge ? 'Kecilkan' : 'Perbesar'}</span>
+        </button>
       </div>
     </div>
   )

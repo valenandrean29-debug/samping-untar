@@ -467,7 +467,14 @@ function KiosSection() {
             <p className="kios-carousel__hint">Klik dan tahan kartu, lalu geser ke kanan atau kiri. Di layar sentuh, cukup swipe kartunya.</p>
           </div>
         ) : (
-          <Suspense fallback={<div className="kios-animation-loading" role="status">Memuat suasana kios...</div>}>
+          <Suspense fallback={(
+            <div className="kios-animation-loading" role="status" aria-live="polite">
+              <div className="kios-animation-loading__card">
+                <span aria-hidden="true">✦</span>
+                <strong>Menyiapkan suasana kios...</strong>
+              </div>
+            </div>
+          )}>
             <KiosAnimation kiosks={kiosks} onKioskSelect={setSelectedKiosk} />
           </Suspense>
         )}
