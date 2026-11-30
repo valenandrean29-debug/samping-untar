@@ -117,7 +117,20 @@
   .kios-card__actions { gap: .55rem; }
   .kios-card__button { min-height: 3rem; padding: .5rem .4rem; font-size: clamp(.48rem, 2.5vw, .62rem); }
   .kios-view-switch { width: 100%; gap: .25rem; margin-bottom: 1.7rem; }
-  .kios-view-switch__tab { flex: 1 1 0; padding-inline: .2rem; font-size: clamp(.38rem, 2vw, .55rem); }
+  .kios-view-switch__tab {
+    display: flex;
+    min-width: 0;
+    min-height: 3.8rem;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    padding: .45rem .2rem;
+    font-size: clamp(.38rem, 2vw, .55rem);
+    line-height: 1.55;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .kios-carousel { min-height: 450px; }
   .kios-carousel { perspective: 850px; }
   .kios-carousel__slide { top: .4rem; width: min(76%, 390px); }
