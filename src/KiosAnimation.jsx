@@ -129,7 +129,13 @@ function KiosAnimation({ kiosks, onKioskSelect }) {
     const game = new Phaser.Game({ type: Phaser.AUTO, parent: mountRef.current, width: MAP_WIDTH, height: MAP_HEIGHT, backgroundColor: '#6f392d', pixelArt: true, roundPixels: true, render: { antialias: false, pixelArt: true, roundPixels: true }, scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: MAP_WIDTH, height: MAP_HEIGHT }, scene: createKiosScene(kiosks, (kiosk) => selectRef.current?.(kiosk)), input: { activePointers: 3 } })
     return () => game.destroy(true)
   }, [kiosks])
-  return <div className="kios-animation-panel" id="kios-animation-panel" role="tabpanel" aria-labelledby="kios-animation-tab"><div className="kios-animation__frame"><div className="kios-animation__canvas" ref={mountRef} aria-label="Jalan kios pixel. Klik area kios untuk membuka kartu kios." /><div className="kios-animation__badge" aria-hidden="true">✦ KANTIN UNTAR ✦</div></div><p className="kios-animation__hint">Klik kios untuk melihat informasi dan pemesanan. Mahasiswa dan kucing berjalan di area jalan tengah.</p></div>
+  return (
+    <div className="kios-animation-panel" id="kios-animation-panel" role="tabpanel" aria-labelledby="kios-animation-tab">
+      <div className="kios-animation__frame">
+        <div className="kios-animation__canvas" ref={mountRef} aria-label="Jalan kios pixel. Klik area kios untuk membuka kartu kios." />
+      </div>
+    </div>
+  )
 }
 
 export default KiosAnimation
