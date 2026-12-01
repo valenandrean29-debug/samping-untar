@@ -228,9 +228,9 @@ function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
   )
 }
 
-function KiosSection() {
+function KiosSection({ fullscreen = false, initialViewMode = 'grid' }) {
   const [selectedKiosk, setSelectedKiosk] = useState(null)
-  const [viewMode, setViewMode] = useState('grid')
+  const [viewMode, setViewMode] = useState(initialViewMode)
   const [activeKioskIndex, setActiveKioskIndex] = useState(0)
   const [dragX, setDragX] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
@@ -242,6 +242,22 @@ function KiosSection() {
   const pointerDrag = useRef(null)
   const carouselRef = useRef(null)
   const searchInputRef = useRef(null)
+
+  useEffect(() => {
+    if (!fullscreen) return undefined
+    document.body.classList.add('kios-animation-fullscreen-open')
+    return () => document.body.classList.remove('kios-animation-fullscreen-open')
+  }, [fullscreen])
+
+  const selectViewMode = (mode) => {
+    if (mode === 'animation') {
+      window.location.href = '/animasi'
+    } else if (fullscreen) {
+      window.location.href = '/#kios'
+    } else {
+      setViewMode(mode)
+    }
+  }
 
   const normalizedSearchTerm = normalizeSearchText(searchTerm)
   const suggestions = normalizedSearchTerm
@@ -345,14 +361,14 @@ function KiosSection() {
   }, [selectedKiosk])
 
   return (
-    <section className="kios-section" id="kios" aria-labelledby="kios-heading">
+    <section className={`kios-section${fullscreen ? ' kios-section--fullscreen' : ''}`} id="kios" aria-labelledby={fullscreen ? undefined : 'kios-heading'} aria-label={fullscreen ? 'Tampilan animasi kios' : undefined}>
       <div className="kios-section__inner">
-        <header className="kios-section__header">
+        {!fullscreen && <header className="kios-section__header">
           <p className="kios-section__eyebrow">Jajanan dekat kampus</p>
           <h2 className="kios-section__title" id="kios-heading">Pilih Kios Favoritmu</h2>
           <p className="kios-section__description">Lihat kios langganan anak Untar, lalu pesan langsung ke penjual.</p>
-        </header>
-        <div className="kios-search" onBlur={(event) => {
+        </header>}
+        {!fullscreen && <div className="kios-search" onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setSearchOpen(false)
         }}>
           <label className="kios-search__label" htmlFor="kios-search-input">Cari kios favoritmu</label>
@@ -409,7 +425,7 @@ function KiosSection() {
               )}
             </div>
           )}
-        </div>
+        </div>}
         <div className="kios-view-switch" role="tablist" aria-label="Pilih tampilan daftar kios" onKeyDown={(event) => {
           if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
             event.preventDefault()
@@ -417,17 +433,17 @@ function KiosSection() {
             const currentIndex = modes.indexOf(viewMode)
             const step = event.key === 'ArrowRight' ? 1 : -1
             const nextMode = modes[(currentIndex + step + modes.length) % modes.length]
-            setViewMode(nextMode)
+            selectViewMode(nextMode)
             document.getElementById(`kios-${nextMode}-tab`)?.focus()
           }
         }}>
-          <button className={`kios-view-switch__tab ${viewMode === 'grid' ? 'is-active' : ''}`} id="kios-grid-tab" type="button" role="tab" tabIndex={viewMode === 'grid' ? 0 : -1} aria-selected={viewMode === 'grid'} onClick={() => setViewMode('grid')}>
+          <button className={`kios-view-switch__tab ${viewMode === 'grid' ? 'is-active' : ''}`} id="kios-grid-tab" type="button" role="tab" tabIndex={viewMode === 'grid' ? 0 : -1} aria-selected={viewMode === 'grid'} onClick={() => selectViewMode('grid')}>
             ▦ Tampilan Grid
           </button>
-          <button className={`kios-view-switch__tab ${viewMode === 'carousel' ? 'is-active' : ''}`} id="kios-carousel-tab" type="button" role="tab" tabIndex={viewMode === 'carousel' ? 0 : -1} aria-selected={viewMode === 'carousel'} onClick={() => setViewMode('carousel')}>
+          <button className={`kios-view-switch__tab ${viewMode === 'carousel' ? 'is-active' : ''}`} id="kios-carousel-tab" type="button" role="tab" tabIndex={viewMode === 'carousel' ? 0 : -1} aria-selected={viewMode === 'carousel'} onClick={() => selectViewMode('carousel')}>
             ◈ Tampilan Carousel
           </button>
-          <button className={`kios-view-switch__tab ${viewMode === 'animation' ? 'is-active' : ''}`} id="kios-animation-tab" type="button" role="tab" tabIndex={viewMode === 'animation' ? 0 : -1} aria-selected={viewMode === 'animation'} onClick={() => setViewMode('animation')}>
+          <button className={`kios-view-switch__tab ${viewMode === 'animation' ? 'is-active' : ''}`} id="kios-animation-tab" type="button" role="tab" tabIndex={viewMode === 'animation' ? 0 : -1} aria-selected={viewMode === 'animation'} onClick={() => selectViewMode('animation')}>
             ✦ Tampilan Animasi
           </button>
         </div>

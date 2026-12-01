@@ -15,6 +15,10 @@ import KedaiAyam23OrderPage from './KedaiAyam23OrderPage'
 import KedaiNurlelaOrderPage from './KedaiNurlelaOrderPage'
 
 function App() {
+  if (window.location.pathname.replace(/\/$/, '') === '/animasi') {
+    return <KiosSection fullscreen initialViewMode="animation" />
+  }
+
   if (window.location.pathname.replace(/\/$/, '') === '/ojolali') {
     return <OjolaliOrderPage />
   }

@@ -44,6 +44,18 @@
 .kios-view-switch__tab { white-space: nowrap; }
 .kios-view-switch__tab.is-active { border-color: var(--kios-ink); background: var(--kios-red); box-shadow: 2px 2px 0 var(--kios-ink); color: #fff4df; }
 .kios-view-switch__tab:focus-visible { outline: 3px solid var(--kios-gold); outline-offset: 3px; }
+.kios-animation-fullscreen-open { overflow: hidden; }
+.kios-section--fullscreen { display: flex; width: 100%; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; flex-direction: column; padding: .5rem; background: #f4d69f; }
+.kios-section--fullscreen .kios-section__inner { display: flex; width: 100%; max-width: none; min-height: 0; flex: 1 1 auto; flex-direction: column; }
+.kios-section--fullscreen .kios-view-switch { width: fit-content; max-width: 100%; flex: 0 0 auto; margin: 0 auto .65rem; }
+.kios-section--fullscreen .kios-view-switch__tab { min-height: 2.6rem; }
+.kios-section--fullscreen .kios-animation-panel,
+.kios-section--fullscreen .kios-animation__stage { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; }
+.kios-section--fullscreen .kios-animation__toolbar { flex: 0 0 auto; margin-bottom: .5rem; }
+.kios-section--fullscreen .kios-animation__frame { min-height: 0; flex: 1 1 auto; border: 0; border-radius: 0; box-shadow: none; background-size: cover; }
+.kios-section--fullscreen .kios-animation__canvas { width: 100%; height: 100%; aspect-ratio: auto; }
+.kios-section--fullscreen .kios-animation__canvas canvas { width: 100% !important; height: 100% !important; aspect-ratio: auto; object-fit: fill; }
+.kios-section--fullscreen .kios-animation-loading { min-height: 0; flex: 1 1 auto; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
 .kios-carousel-panel { width: 100%; }
 .kios-carousel { position: relative; width: 100%; min-height: 510px; overflow: hidden; perspective: 1050px; perspective-origin: center 46%; touch-action: pan-y; cursor: grab; user-select: none; }
 .kios-carousel.is-dragging { cursor: grabbing; }
@@ -123,6 +135,10 @@
   .kios-card__actions { gap: .55rem; }
   .kios-card__button { min-height: 3rem; padding: .5rem .4rem; font-size: clamp(.48rem, 2.5vw, .62rem); }
   .kios-view-switch { width: 100%; gap: .25rem; margin-bottom: 1.7rem; }
+  .kios-section--fullscreen { padding: .35rem; }
+  .kios-section--fullscreen .kios-view-switch { width: 100%; margin-bottom: .45rem; }
+  .kios-section--fullscreen .kios-view-switch__tab { min-height: 3.3rem; padding-inline: .15rem; font-size: clamp(.38rem, 2vw, .55rem); }
+  .kios-section--fullscreen .kios-animation__toolbar { margin-bottom: .4rem; }
   .kios-view-switch__tab {
     display: flex;
     min-width: 0;
