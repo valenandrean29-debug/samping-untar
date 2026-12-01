@@ -258,10 +258,9 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
     requestAnimationFrame(() => document.getElementById('kios')?.scrollIntoView({ block: 'start' }))
   }, [])
 
-  const openKioskInCarousel = (kiosk) => {
-    const kioskIndex = kiosks.findIndex((item) => item.name === kiosk.name)
-    if (kioskIndex < 0) return
-    window.location.href = `/?view=carousel&kiosk=${kioskIndex}#kios`
+  const openKioskOrder = (kiosk) => {
+    const orderHref = getOrderHref(kiosk)
+    if (orderHref) window.location.href = orderHref
   }
 
   const selectViewMode = (mode) => {
@@ -510,7 +509,7 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
           )}>
             <KiosAnimation
               kiosks={kiosks}
-              onKioskSelect={fullscreen ? openKioskInCarousel : setSelectedKiosk}
+              onKioskSelect={fullscreen ? openKioskOrder : setSelectedKiosk}
               isModalOpen={!fullscreen && Boolean(selectedKiosk)}
             />
           </Suspense>
