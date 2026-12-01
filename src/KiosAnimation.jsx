@@ -276,13 +276,22 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
   }
 }
 
-function KiosAnimation({ kiosks, onKioskSelect }) {
+function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
   const mountRef = useRef(null)
   const selectRef = useRef(onKioskSelect)
+  const gameRef = useRef(null)
   const [isLoading, setIsLoading] = useState(true)
   const [loadProgress, setLoadProgress] = useState(0)
   const [isSmallScreen, setIsSmallScreen] = useState(() => window.matchMedia('(max-width: 900px)').matches)
   useEffect(() => { selectRef.current = onKioskSelect }, [onKioskSelect])
+  useEffect(() => {
+    const game = gameRef.current
+    if (!game) return
+    const canvas = mountRef.current?.querySelector('canvas')
+    if (canvas) canvas.style.pointerEvents = isModalOpen ? 'none' : 'auto'
+    const scene = game.scene.getScene('kios-road')
+    if (scene?.input) scene.input.enabled = !isModalOpen
+  }, [isModalOpen, isSmallScreen])
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 900px)')
     const updateLayout = () => setIsSmallScreen(mediaQuery.matches)
@@ -295,7 +304,11 @@ function KiosAnimation({ kiosks, onKioskSelect }) {
     setLoadProgress(0)
     const map = isSmallScreen ? PORTRAIT_MAP : LANDSCAPE_MAP
     const game = new Phaser.Game({ type: Phaser.AUTO, parent: mountRef.current, width: map.width, height: map.height, backgroundColor: '#6f392d', pixelArt: true, roundPixels: true, render: { antialias: false, pixelArt: true, roundPixels: true }, scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH, width: map.width, height: map.height }, scene: createKiosScene(kiosks, map, (kiosk) => selectRef.current?.(kiosk), setLoadProgress, () => { setLoadProgress(100); setIsLoading(false) }), input: { activePointers: 3 } })
-    return () => game.destroy(true)
+    gameRef.current = game
+    return () => {
+      gameRef.current = null
+      game.destroy(true)
+    }
   }, [kiosks, isSmallScreen])
   return (
     <div className={`kios-animation-panel${isSmallScreen ? ' is-portrait' : ''}`} id="kios-animation-panel" role="tabpanel" aria-labelledby="kios-animation-tab">

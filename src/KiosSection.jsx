@@ -491,7 +491,7 @@ function KiosSection({ fullscreen = false, initialViewMode = 'grid' }) {
               </div>
             </div>
           )}>
-            <KiosAnimation kiosks={kiosks} onKioskSelect={setSelectedKiosk} />
+            <KiosAnimation kiosks={kiosks} onKioskSelect={setSelectedKiosk} isModalOpen={Boolean(selectedKiosk)} />
           </Suspense>
         )}
       </div>

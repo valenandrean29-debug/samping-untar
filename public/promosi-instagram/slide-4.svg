@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <rect width="1080" height="1350" fill="#fff2d8"/><path d="M0 0h1080v28H0z" fill="#9c2031"/>
+  <text x="64" y="100" fill="#9c2031" font-family="Arial,sans-serif" font-size="24" font-weight="800" letter-spacing="3">SAMPING UNTAR · MASIH BERTUMBUH</text>
+  <text x="64" y="202" fill="#57272a" font-family="Arial,sans-serif" font-size="61" font-weight="900">Ini baru permulaan.</text>
+  <text x="66" y="260" fill="#57272a" font-family="Arial,sans-serif" font-size="31">Samping Untar terus dikembangkan buat kamu.</text>
+  <g font-family="Arial,sans-serif" fill="#57272a">
+    <rect x="64" y="325" width="952" height="132" rx="24" fill="#fffaf0" stroke="#e5c890" stroke-width="3"/><circle cx="131" cy="391" r="37" fill="#f2c264"/><path d="M119 391h24M131 379v24" stroke="#57272a" stroke-width="6" stroke-linecap="round"/><text x="199" y="385" font-size="31" font-weight="800">Fitur yang lebih maju</text><text x="199" y="423" font-size="23">Biar pesan makanan terasa makin praktis.</text>
+    <rect x="64" y="482" width="952" height="132" rx="24" fill="#fffaf0" stroke="#e5c890" stroke-width="3"/><circle cx="131" cy="548" r="37" fill="#f2c264"/><path d="M112 548h38M131 529v38" stroke="#57272a" stroke-width="6" stroke-linecap="round"/><text x="199" y="542" font-size="31" font-weight="800">Tampilan yang makin seru</text><text x="199" y="580" font-size="23">Pengalaman baru, tetap mudah digunakan.</text>
+    <rect x="64" y="639" width="952" height="132" rx="24" fill="#fffaf0" stroke="#e5c890" stroke-width="3"/><circle cx="131" cy="705" r="37" fill="#f2c264"/><path d="M112 705h38M131 686v38" stroke="#57272a" stroke-width="6" stroke-linecap="round"/><text x="199" y="699" font-size="31" font-weight="800">Lebih banyak kios lokal</text><text x="199" y="737" font-size="23">Makin banyak pilihan di sekitar Untar.</text>
+  </g>
+  <image href="../kios-samping-untar-portrait.png" x="650" y="815" width="350" height="350" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="64" y="837" width="560" height="300" rx="28" fill="#9c2031"/>
+  <text x="104" y="898" fill="#f2c264" font-family="Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="2">BUAT MAHASISWA UNTAR</text>
+  <text x="104" y="965" fill="#fff2d8" font-family="Arial,sans-serif" font-size="38" font-weight="900">Cari makan dekat</text><text x="104" y="1013" fill="#fff2d8" font-family="Arial,sans-serif" font-size="38" font-weight="900">kampus, lebih mudah.</text>
+  <text x="104" y="1082" fill="#fff2d8" font-family="Arial,sans-serif" font-size="24">Ikuti perjalanan Samping Untar!</text>
+  <rect x="64" y="1212" width="952" height="73" rx="17" fill="#f2c264"/><text x="540" y="1260" text-anchor="middle" fill="#57272a" font-family="Arial,sans-serif" font-size="27" font-weight="900">Lebih banyak kios. Lebih banyak cerita. Sampai jumpa! ✦</text>
+  <text x="1008" y="88" text-anchor="end" fill="#57272a" font-family="Arial,sans-serif" font-size="23" font-weight="700">4 / 4</text>
+</svg>
