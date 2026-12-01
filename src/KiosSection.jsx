@@ -228,10 +228,13 @@ function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
   )
 }
 
-function KiosSection({ fullscreen = false, initialViewMode = 'grid' }) {
+function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex }) {
   const [selectedKiosk, setSelectedKiosk] = useState(null)
-  const [viewMode, setViewMode] = useState(initialViewMode)
-  const [activeKioskIndex, setActiveKioskIndex] = useState(0)
+  const [viewMode, setViewMode] = useState(() => initialViewMode ?? (new URLSearchParams(window.location.search).get('view') === 'carousel' ? 'carousel' : 'grid'))
+  const [activeKioskIndex, setActiveKioskIndex] = useState(() => {
+    const requestedIndex = initialKioskIndex ?? Number(new URLSearchParams(window.location.search).get('kiosk'))
+    return Number.isInteger(requestedIndex) && requestedIndex >= 0 && requestedIndex < kiosks.length ? requestedIndex : 0
+  })
   const [dragX, setDragX] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const [carouselWidth, setCarouselWidth] = useState(1024)
@@ -249,11 +252,25 @@ function KiosSection({ fullscreen = false, initialViewMode = 'grid' }) {
     return () => document.body.classList.remove('kios-animation-fullscreen-open')
   }, [fullscreen])
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('view') !== 'carousel' || window.location.hash !== '#kios') return
+    requestAnimationFrame(() => document.getElementById('kios')?.scrollIntoView({ block: 'start' }))
+  }, [])
+
+  const openKioskInCarousel = (kiosk) => {
+    const kioskIndex = kiosks.findIndex((item) => item.name === kiosk.name)
+    if (kioskIndex < 0) return
+    window.location.href = `/?view=carousel&kiosk=${kioskIndex}#kios`
+  }
+
   const selectViewMode = (mode) => {
     if (mode === 'animation') {
       window.location.href = '/animasi'
     } else if (fullscreen) {
-      window.location.href = '/#kios'
+      window.location.href = mode === 'carousel'
+        ? `/?view=carousel&kiosk=${activeKioskIndex}#kios`
+        : '/#kios'
     } else {
       setViewMode(mode)
     }
@@ -491,7 +508,11 @@ function KiosSection({ fullscreen = false, initialViewMode = 'grid' }) {
               </div>
             </div>
           )}>
-            <KiosAnimation kiosks={kiosks} onKioskSelect={setSelectedKiosk} isModalOpen={Boolean(selectedKiosk)} />
+            <KiosAnimation
+              kiosks={kiosks}
+              onKioskSelect={fullscreen ? openKioskInCarousel : setSelectedKiosk}
+              isModalOpen={!fullscreen && Boolean(selectedKiosk)}
+            />
           </Suspense>
         )}
       </div>
