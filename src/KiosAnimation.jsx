@@ -13,7 +13,7 @@ const PORTRAIT_MAP = {
     [36, 980, 285, 280], [337, 980, 280, 285], [625, 980, 290, 285],
     [34, 1255, 285, 300], [335, 1255, 280, 300], [636, 1250, 285, 310],
   ],
-  road: { student: { top: 690, bottom: 960 }, cat: { top: 670, bottom: 985 } },
+  road: { student: { top: 735, bottom: 755 }, cyclists: [815, 875], cat: { top: 940, bottom: 955 } },
 }
 const STUDENTS = [
   '/assets/sprites/students/student-male-short-part.png',
@@ -30,13 +30,14 @@ const CAT_MEOW_FRAMES = {
   'orange-cat': { x: 641, y: 336, width: 281, height: 367 },
 }
 const ROAD_Y_RANGE = {
-  student: { top: 380, bottom: 614 },
-  cat: { top: 348, bottom: 618 },
+  student: { top: 380, bottom: 400 },
+  cyclists: [460, 520],
+  cat: { top: 580, bottom: 600 },
 }
 
 function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadComplete) {
   return class KiosRoadScene extends Phaser.Scene {
-    constructor() { super('kios-road'); this.walkers = []; this.hotspotNodes = []; this.hotspotsReady = false; this.meowContext = null }
+    constructor() { super('kios-road'); this.walkers = []; this.cyclists = []; this.hotspotNodes = []; this.hotspotsReady = false; this.meowContext = null }
 
     preload() {
       this.load.on('progress', (progress) => onLoadProgress(Math.round(progress * 100)))
@@ -46,6 +47,7 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
       this.load.spritesheet('orange-cat', '/assets/sprites/cats/orange-cat.png', { frameWidth: 40, frameHeight: 40 })
       this.load.image('black-cat-meow', '/assets/sprites/cats/black-cat-meow.png')
       this.load.image('orange-cat-meow', '/assets/sprites/cats/orange-cat-meow.png')
+      this.load.spritesheet('student-cyclists', '/assets/sprites/students/student-cyclists.png', { frameWidth: 887, frameHeight: 443 })
     }
 
     create() {
@@ -57,6 +59,7 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
       this.createHotspots()
       this.createAnimations()
       this.createWalkers()
+      this.createCyclists()
       this.scale.on('resize', this.applyMapScale, this)
       this.input.setDefaultCursor('default')
       this.time.delayedCall(100, onLoadComplete)
@@ -80,6 +83,9 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
             .setScale(scale * this.mapScaleX, scale * this.mapScaleY)
         })
       }
+      this.cyclists.forEach((cyclist) => cyclist.sprite
+        .setPosition(cyclist.x * this.mapScaleX, cyclist.y * this.mapScaleY)
+        .setScale(cyclist.baseScale * this.mapScaleX, cyclist.baseScale * this.mapScaleY))
     }
 
     createHotspots() {
@@ -108,6 +114,8 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         }))
         ;['black-cat', 'orange-cat'].forEach((key) => this.anims.create({ key: `${key}-${direction}`, frames: this.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }), frameRate: 6, repeat: -1 }))
       })
+      this.anims.create({ key: 'cyclist-male-ride', frames: this.anims.generateFrameNumbers('student-cyclists', { start: 0, end: 1 }), frameRate: 8, repeat: -1 })
+      this.anims.create({ key: 'cyclist-female-ride', frames: this.anims.generateFrameNumbers('student-cyclists', { start: 2, end: 3 }), frameRate: 8, repeat: -1 })
     }
 
     randomRoadPoint(group) {
@@ -134,6 +142,28 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         sprite.on('pointerover', () => this.input.setDefaultCursor('pointer'))
         sprite.on('pointerout', () => this.input.setDefaultCursor('default'))
         this.walkers.push(walker)
+      })
+    }
+
+    createCyclists() {
+      const lanes = map.road?.cyclists ?? ROAD_Y_RANGE.cyclists
+      const riders = [
+        { type: 'male', x: 112, direction: 1, lane: 0, speed: 86 },
+        { type: 'female', x: map.width - 112, direction: -1, lane: 1, speed: 96 },
+      ]
+      riders.forEach((rider) => {
+        const cyclist = {
+          ...rider,
+          y: lanes[rider.lane],
+          baseScale: 0.18,
+        }
+        cyclist.sprite = this.add.sprite(cyclist.x * this.mapScaleX, cyclist.y * this.mapScaleY, 'student-cyclists')
+          .setOrigin(0.5, 0.88)
+          .setScale(cyclist.baseScale * this.mapScaleX, cyclist.baseScale * this.mapScaleY)
+          .setFlipX(cyclist.direction < 0)
+          .setDepth(19 + cyclist.y / map.height * 5)
+        cyclist.sprite.play(`cyclist-${cyclist.type}-ride`)
+        this.cyclists.push(cyclist)
       })
     }
 
@@ -226,6 +256,21 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         const bob = walker.group === 'student' ? ([0, -1, 0, 1][frameIndex % 4]) : 0
         sprite.setPosition(walker.x * this.mapScaleX, (walker.y + bob) * this.mapScaleY)
         sprite.setDepth(18 + walker.y / map.height * 5)
+      })
+      this.cyclists.forEach((cyclist) => {
+        cyclist.x += cyclist.direction * cyclist.speed * step
+        if (cyclist.x >= map.width - 112) {
+          cyclist.x = map.width - 112
+          cyclist.direction = -1
+          cyclist.sprite.setFlipX(true)
+        } else if (cyclist.x <= 112) {
+          cyclist.x = 112
+          cyclist.direction = 1
+          cyclist.sprite.setFlipX(false)
+        }
+        cyclist.sprite
+          .setPosition(cyclist.x * this.mapScaleX, cyclist.y * this.mapScaleY)
+          .setDepth(19 + cyclist.y / map.height * 5)
       })
     }
   }
