@@ -6,6 +6,9 @@ import OjolaliOrderPage from './OjolaliOrderPage'
 import MieYaminOrderPage from './MieYaminOrderPage'
 import SaheraOrderPage from './SaheraOrderPage'
 import NamuraOrderPage from './NamuraOrderPage'
+import PakdeHarOrderPage from './PakdeHarOrderPage'
+import ChickenDinnerOrderPage from './ChickenDinnerOrderPage'
+import DkriukOrderPage from './DkriukOrderPage'
 import SateBangDopirOrderPage from './SateBangDopirOrderPage'
 import AyamGeybokOrderPage from './AyamGeybokOrderPage'
 import LarissaBahariOrderPage from './LarissaBahariOrderPage'
@@ -30,6 +33,15 @@ function App() {
   }
   if (window.location.pathname.replace(/\/$/, '') === '/namura') {
     return <NamuraOrderPage />
+  }
+  if (window.location.pathname.replace(/\/$/, '') === '/nasi-goreng-pakde-har') {
+    return <PakdeHarOrderPage />
+  }
+  if (window.location.pathname.replace(/\/$/, '') === '/chicken-dinner') {
+    return <ChickenDinnerOrderPage />
+  }
+  if (window.location.pathname.replace(/\/$/, '') === '/dkriuk-tanjung-gedong') {
+    return <DkriukOrderPage />
   }
   if (window.location.pathname.replace(/\/$/, '') === '/sate-bang-dopir') {
     return <SateBangDopirOrderPage />

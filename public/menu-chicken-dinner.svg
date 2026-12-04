@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1740" viewBox="0 0 1500 1740" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Chicken Dinner</title>
+  <desc id="desc">Menu Chicken Dinner tanpa harga, dengan pilihan paket ayam geprek, ayam gepuk, bebek, lauk, sambal, dan nasi.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:23px;font-weight:900;letter-spacing:1px}
+      .name{font-family:'Trebuchet MS',Arial,sans-serif;font-size:22px;font-weight:750;fill:#57272a}
+      .detail{font-family:'Trebuchet MS',Arial,sans-serif;font-size:17px;font-weight:500;fill:#725052}
+      .side{font-family:'Trebuchet MS',Arial,sans-serif;font-size:21px;font-weight:750;fill:#57272a}
+    </style>
+  </defs>
+  <rect width="1500" height="1740" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1452" height="1692" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1416" height="14" fill="url(#checker)"/>
+  <rect x="42" y="1684" width="1416" height="14" fill="url(#checker)"/>
+  <g fill="#e9a839"><rect x="696" y="86" width="24" height="24"/><rect x="744" y="86" width="24" height="24"/><rect x="720" y="62" width="24" height="24"/></g>
+  <text x="750" y="170" text-anchor="middle" class="display" font-size="21" fill="#9c2031">MENU KIOS · SAMPING UNTAR</text>
+  <text x="750" y="246" text-anchor="middle" class="display" font-size="48" fill="#57272a">CHICKEN DINNER</text>
+  <text x="750" y="292" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="21" font-weight="700" fill="#9c2031">Spesialis ayam geprek</text>
+  <rect x="62" y="332" width="1376" height="6" fill="#e9a839"/>
+
+  <!-- Paket ayam geprek -->
+  <rect x="62" y="368" width="875" height="48" fill="#57272a"/><rect x="62" y="368" width="12" height="48" fill="#e9a839"/>
+  <text x="90" y="400" class="section" fill="#fff2d8">PAKET AYAM GEPREK</text>
+
+  <g>
+    <rect x="62" y="432" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="432" width="10" height="122" fill="#9c2031"/>
+    <text x="94" y="477" class="name">Paket Ayam Geprek Moza + Sambal + Nasi</text>
+    <text x="94" y="516" class="detail">Nasi, ayam geprek, moza, dan sambal</text>
+
+    <rect x="62" y="566" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="566" width="10" height="122" fill="#e9a839"/>
+    <text x="94" y="611" class="name">Paket Ayam Geprek Mentai + Nasi</text>
+    <text x="94" y="650" class="detail">Nasi, ayam geprek, dan mentai</text>
+
+    <rect x="62" y="700" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="700" width="10" height="122" fill="#9c2031"/>
+    <text x="94" y="745" class="name">Paket Ayam Geprek Lava + Nasi</text>
+    <text x="94" y="784" class="detail">Nasi, ayam geprek, dan saus lava</text>
+
+    <rect x="62" y="834" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="834" width="10" height="122" fill="#e9a839"/>
+    <text x="94" y="879" class="name">Paket Ayam Geprek Sambal Original + Nasi</text>
+    <text x="94" y="918" class="detail">Ayam, nasi, lalapan, dan sambal original</text>
+
+    <rect x="62" y="968" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="968" width="10" height="122" fill="#9c2031"/>
+    <text x="94" y="1013" class="name">Paket Ayam Geprek Sambal Matah + Nasi</text>
+    <text x="94" y="1052" class="detail">Nasi, ayam geprek, dan sambal matah</text>
+
+    <rect x="62" y="1102" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="1102" width="10" height="122" fill="#e9a839"/>
+    <text x="94" y="1147" class="name">Paket Ayam Geprek Sambal Ijo + Nasi</text>
+    <text x="94" y="1186" class="detail">Nasi, ayam geprek, dan sambal ijo</text>
+
+    <rect x="62" y="1236" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="1236" width="10" height="122" fill="#9c2031"/>
+    <text x="94" y="1281" class="name">Paket Ayam Gepuk + Nasi + Sambal Kc. Mede</text>
+    <text x="94" y="1320" class="detail">Nasi, ayam gepuk, dan sambal kacang mede</text>
+
+    <rect x="62" y="1370" width="875" height="122" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <rect x="62" y="1370" width="10" height="122" fill="#e9a839"/>
+    <text x="94" y="1415" class="name">Paket Bebek Bumbu Ireng + Nasi</text>
+    <text x="94" y="1454" class="detail">Nasi, bebek goreng, dan bumbu ireng</text>
+  </g>
+
+  <!-- Menu lain -->
+  <rect x="963" y="368" width="475" height="48" fill="#9c2031"/><rect x="963" y="368" width="12" height="48" fill="#e9a839"/>
+  <text x="991" y="400" class="section" fill="#fff2d8">MENU LAINNYA</text>
+  <g>
+    <rect x="963" y="432" width="475" height="112" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <text x="989" y="478" class="side">Ayam Geprek + Sambal</text>
+    <rect x="963" y="556" width="475" height="112" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <text x="989" y="602" class="side">Fried Chicken Geprek</text>
+    <text x="989" y="635" class="detail">Ayam tepung</text>
+    <rect x="963" y="680" width="475" height="112" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <text x="989" y="746" class="side">Tahu Goreng</text>
+    <rect x="963" y="804" width="475" height="112" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <text x="989" y="870" class="side">Tempe Goreng</text>
+    <rect x="963" y="928" width="475" height="112" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <text x="989" y="994" class="side">Sambal Original</text>
+    <rect x="963" y="1052" width="475" height="112" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/>
+    <text x="989" y="1118" class="side">Nasi</text>
+  </g>
+
+  <!-- Pixel ayam geprek -->
+  <g>
+    <rect x="1078" y="1260" width="250" height="14" fill="#57272a"/>
+    <rect x="1058" y="1274" width="290" height="20" fill="#fffaf0" stroke="#57272a" stroke-width="8"/>
+    <rect x="1100" y="1250" width="205" height="10" fill="#e9a839"/>
+    <rect x="1110" y="1198" width="150" height="50" fill="#d9872b" stroke="#57272a" stroke-width="8"/>
+    <rect x="1128" y="1182" width="40" height="20" fill="#f4b342"/>
+    <rect x="1178" y="1168" width="54" height="26" fill="#e8a037"/>
+    <rect x="1238" y="1184" width="34" height="22" fill="#f2bd48"/>
+    <rect x="1140" y="1218" width="28" height="18" fill="#a9472f"/>
+    <rect x="1190" y="1208" width="22" height="20" fill="#b95732"/>
+    <rect x="1230" y="1222" width="22" height="16" fill="#a9472f"/>
+    <rect x="1280" y="1202" width="38" height="38" fill="#9c2031"/>
+    <rect x="1290" y="1192" width="18" height="10" fill="#e9a839"/>
+    <rect x="1078" y="1302" width="250" height="16" fill="#9c2031"/>
+    <rect x="1100" y="1318" width="205" height="12" fill="#57272a"/>
+    <g fill="#e9a839"><rect x="1020" y="1220" width="16" height="16"/><rect x="1364" y="1188" width="16" height="16"/><rect x="1368" y="1310" width="16" height="16"/></g>
+  </g>
+
+  <rect x="62" y="1550" width="1376" height="4" fill="#e9a839"/>
+  <text x="750" y="1610" text-anchor="middle" class="display" font-size="20" fill="#57272a">HARGA DAN KETERSEDIAAN DAPAT DITANYAKAN LANGSUNG</text>
+  <text x="750" y="1650" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="19" font-weight="700" fill="#9c2031">Tanyakan kepada Chicken Dinner</text>
+</svg>

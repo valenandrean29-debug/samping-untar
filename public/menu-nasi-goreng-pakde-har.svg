@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1540" viewBox="0 0 1500 1540" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Nasi Goreng Pakde Har</title>
+  <desc id="desc">Menu tanpa harga berisi pilihan nasi goreng, mie goreng, bihun goreng, dan kwetiau goreng.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#9c2031"/><rect x="16" y="16" width="16" height="16" fill="#9c2031"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:23px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:20px;font-weight:650;fill:#57272a}
+    </style>
+  </defs>
+  <rect width="1500" height="1540" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1452" height="1492" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1416" height="14" fill="url(#checker)"/>
+  <rect x="42" y="1484" width="1416" height="14" fill="url(#checker)"/>
+
+  <g fill="#e9a839"><rect x="696" y="88" width="24" height="24"/><rect x="744" y="88" width="24" height="24"/><rect x="720" y="64" width="24" height="24"/></g>
+  <text x="750" y="174" text-anchor="middle" class="display" font-size="21" fill="#9c2031">MENU KIOS · SAMPING UNTAR</text>
+  <text x="750" y="248" text-anchor="middle" class="display" font-size="50" fill="#57272a">NASI GORENG</text>
+  <text x="750" y="310" text-anchor="middle" class="display" font-size="42" fill="#9c2031">PAKDE HAR</text>
+  <text x="750" y="354" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="20" font-weight="700" fill="#57272a">Pilihan nasi goreng dan aneka olahan mi</text>
+  <rect x="62" y="382" width="1376" height="6" fill="#e9a839"/>
+
+  <!-- Nasi goreng -->
+  <rect x="62" y="414" width="438" height="48" fill="#57272a"/><rect x="62" y="414" width="12" height="48" fill="#e9a839"/>
+  <text x="90" y="446" class="section" fill="#fff2d8">NASI GORENG</text>
+  <g class="item">
+    <text x="94" y="510">Nasi Goreng Ayam</text>
+    <text x="94" y="550">Nasi Goreng Ikan Asin</text>
+    <text x="94" y="590">Nasi Goreng Sosis</text>
+    <text x="94" y="630">Nasi Goreng Bakso</text>
+    <text x="94" y="670">Nasi Goreng Gila</text>
+    <text x="94" y="710">Nasi Goreng Gila Kambing</text>
+    <text x="94" y="750">Nasi Goreng Gila Sapi</text>
+    <text x="94" y="790">Nasi Gila</text>
+    <text x="94" y="830">Nasi Goreng Mawut</text>
+    <text x="94" y="870">Nasi Goreng Kwetiau</text>
+    <text x="94" y="910">Nasi Goreng Mie</text>
+    <text x="94" y="950">Nasi Goreng Ati Ampela</text>
+    <text x="94" y="990">Nasi Goreng Vegetarian</text>
+    <text x="94" y="1030">Nasi Goreng Jawa</text>
+    <text x="94" y="1070">Nasi Goreng Spesial</text>
+    <text x="94" y="1110">Nasi Goreng Kambing</text>
+    <text x="94" y="1150">Nasi Goreng Sapi</text>
+  </g>
+  <path d="M90 522H478M90 562H478M90 602H478M90 642H478M90 682H478M90 722H478M90 762H478M90 802H478M90 842H478M90 882H478M90 922H478M90 962H478M90 1002H478M90 1042H478M90 1082H478M90 1122H478" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Mie goreng -->
+  <rect x="531" y="414" width="438" height="48" fill="#9c2031"/><rect x="531" y="414" width="12" height="48" fill="#e9a839"/>
+  <text x="559" y="446" class="section" fill="#fff2d8">MIE GORENG</text>
+  <g class="item">
+    <text x="563" y="510">Mie Goreng Ayam</text>
+    <text x="563" y="550">Mie Goreng Sosis</text>
+    <text x="563" y="590">Mie Goreng Bakso</text>
+    <text x="563" y="630">Mie Goreng Ati Ampela</text>
+    <text x="563" y="670">Mie Goreng Sapi</text>
+    <text x="563" y="710">Mie Goreng Kambing</text>
+    <text x="563" y="750">Mie Goreng Gila</text>
+    <text x="563" y="790">Mie Goreng Gila Kambing</text>
+  </g>
+  <path d="M559 522H947M559 562H947M559 602H947M559 642H947M559 682H947M559 722H947M559 762H947" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Bihun goreng -->
+  <rect x="531" y="836" width="438" height="48" fill="#57272a"/><rect x="531" y="836" width="12" height="48" fill="#e9a839"/>
+  <text x="559" y="868" class="section" fill="#fff2d8">BIHUN GORENG</text>
+  <g class="item">
+    <text x="563" y="932">Bihun Goreng Ayam</text>
+    <text x="563" y="972">Bihun Goreng Sosis</text>
+    <text x="563" y="1012">Bihun Goreng Bakso</text>
+    <text x="563" y="1052">Bihun Goreng Ati Ampela</text>
+    <text x="563" y="1092">Bihun Goreng Sapi</text>
+    <text x="563" y="1132">Bihun Goreng Kambing</text>
+    <text x="563" y="1172">Bihun Goreng Gila</text>
+    <text x="563" y="1212">Bihun Goreng Gila Kambing</text>
+  </g>
+  <path d="M559 944H947M559 984H947M559 1024H947M559 1064H947M559 1104H947M559 1144H947M559 1184H947" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Kwetiau goreng -->
+  <rect x="1000" y="414" width="438" height="48" fill="#57272a"/><rect x="1000" y="414" width="12" height="48" fill="#e9a839"/>
+  <text x="1028" y="446" class="section" fill="#fff2d8">KWETIAU GORENG</text>
+  <g class="item">
+    <text x="1032" y="510">Kwetiau Goreng Ayam</text>
+    <text x="1032" y="550">Kwetiau Goreng Sosis</text>
+    <text x="1032" y="590">Kwetiau Goreng Bakso</text>
+    <text x="1032" y="630">Kwetiau Goreng Ati Ampela</text>
+    <text x="1032" y="670">Kwetiau Goreng Sapi</text>
+    <text x="1032" y="710">Kwetiau Goreng Kambing</text>
+    <text x="1032" y="750">Kwetiau Goreng Gila</text>
+    <text x="1032" y="790">Kwetiau Goreng Gila Kambing</text>
+  </g>
+  <path d="M1028 522H1416M1028 562H1416M1028 602H1416M1028 642H1416M1028 682H1416M1028 722H1416M1028 762H1416" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Pixel nasi goreng bowl -->
+  <rect x="1100" y="920" width="250" height="16" fill="#57272a"/>
+  <rect x="1080" y="936" width="290" height="18" fill="#fffaf0" stroke="#57272a" stroke-width="8"/>
+  <rect x="1110" y="916" width="220" height="10" fill="#e9a839"/>
+  <rect x="1130" y="862" width="180" height="54" fill="#d88723" stroke="#57272a" stroke-width="8"/>
+  <rect x="1152" y="840" width="44" height="22" fill="#6e9a3d"/>
+  <rect x="1204" y="826" width="56" height="20" fill="#f2bd3c"/>
+  <rect x="1272" y="852" width="30" height="24" fill="#a7432e"/>
+  <rect x="1170" y="880" width="48" height="20" fill="#e7a331"/>
+  <rect x="1230" y="868" width="36" height="28" fill="#f6d56a"/>
+  <rect x="1284" y="888" width="25" height="14" fill="#5d8034"/>
+  <rect x="1148" y="904" width="168" height="12" fill="#57272a"/>
+  <rect x="1134" y="966" width="184" height="18" fill="#9c2031"/>
+  <rect x="1160" y="984" width="132" height="12" fill="#57272a"/>
+  <g fill="#e9a839"><rect x="1050" y="888" width="16" height="16"/><rect x="1378" y="858" width="16" height="16"/><rect x="1348" y="1010" width="16" height="16"/></g>
+  <text x="1225" y="1054" text-anchor="middle" font-family="Courier New,monospace" font-size="19" font-weight="700" fill="#9c2031">HARGA? TANYAKAN DI KIOS</text>
+
+  <rect x="62" y="1300" width="1376" height="4" fill="#e9a839"/>
+  <text x="750" y="1360" text-anchor="middle" class="display" font-size="21" fill="#57272a">HARGA DAN KETERSEDIAAN DAPAT DITANYAKAN LANGSUNG</text>
+  <text x="750" y="1400" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="20" font-weight="700" fill="#9c2031">Pesan melalui halaman pemesanan kios</text>
+  <g fill="#e9a839"><rect x="640" y="1440" width="22" height="22"/><rect x="688" y="1440" width="22" height="22"/><rect x="736" y="1440" width="22" height="22"/><rect x="784" y="1440" width="22" height="22"/><rect x="832" y="1440" width="22" height="22"/></g>
+</svg>

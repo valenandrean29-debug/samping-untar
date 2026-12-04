@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1790" viewBox="0 0 1500 1790" role="img" aria-labelledby="title desc">
+  <title id="title">Menu Dkriuk Fried Chicken</title>
+  <desc id="desc">Ilustrasi menu Dkriuk tanpa harga, berisi pilihan ayam goreng, ayam geprek, camilan, rice box, dan lauk tambahan.</desc>
+  <defs>
+    <pattern id="checker" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#c91623"/><rect x="16" y="16" width="16" height="16" fill="#c91623"/></pattern>
+    <style>
+      .display{font-family:'Courier New',monospace;font-weight:900;letter-spacing:2px}
+      .section{font-family:'Courier New',monospace;font-size:23px;font-weight:900;letter-spacing:1px}
+      .item{font-family:'Trebuchet MS',Arial,sans-serif;font-size:22px;font-weight:700;fill:#57272a}
+      .small{font-family:'Trebuchet MS',Arial,sans-serif;font-size:18px;font-weight:500;fill:#725052}
+      .side{font-family:'Trebuchet MS',Arial,sans-serif;font-size:21px;font-weight:700;fill:#57272a}
+    </style>
+  </defs>
+  <rect width="1500" height="1790" fill="#fff2d8"/>
+  <rect x="24" y="24" width="1452" height="1742" rx="8" fill="none" stroke="#57272a" stroke-width="10"/>
+  <rect x="42" y="42" width="1416" height="14" fill="url(#checker)"/>
+  <rect x="42" y="1734" width="1416" height="14" fill="url(#checker)"/>
+
+  <rect x="62" y="82" width="1376" height="255" fill="#c91623"/>
+  <path d="M62 292H1438V337H62Z" fill="#ffd728"/>
+  <text x="520" y="148" text-anchor="middle" class="display" font-size="21" fill="#fff2d8">MENU KIOS · SAMPING UNTAR</text>
+  <text x="520" y="224" text-anchor="middle" class="display" font-size="56" fill="#ffd728">DKRIUK</text>
+  <text x="520" y="266" text-anchor="middle" class="display" font-size="24" fill="#fff2d8">FRIED CHICKEN</text>
+
+  <!-- Pixel chicken box -->
+  <g>
+    <rect x="1045" y="245" width="230" height="22" fill="#57272a"/>
+    <rect x="1065" y="267" width="190" height="90" fill="#fff2d8" stroke="#57272a" stroke-width="8"/>
+    <rect x="1085" y="222" width="42" height="23" fill="#e9a839"/>
+    <rect x="1138" y="194" width="54" height="51" fill="#e9a839"/>
+    <rect x="1201" y="216" width="40" height="29" fill="#e9a839"/>
+    <rect x="1095" y="239" width="28" height="18" fill="#d9872b"/>
+    <rect x="1151" y="220" width="27" height="21" fill="#d9872b"/>
+    <rect x="1210" y="239" width="25" height="18" fill="#d9872b"/>
+    <rect x="1080" y="294" width="40" height="22" fill="#c91623"/>
+    <rect x="1130" y="294" width="40" height="22" fill="#e9a839"/>
+    <rect x="1180" y="294" width="40" height="22" fill="#c91623"/>
+    <rect x="1293" y="198" width="18" height="18" fill="#ffd728"/>
+    <rect x="1329" y="228" width="18" height="18" fill="#ffd728"/>
+  </g>
+
+  <rect x="62" y="374" width="1376" height="6" fill="#e9a839"/>
+
+  <!-- Chicken flavors -->
+  <rect x="62" y="410" width="675" height="48" fill="#57272a"/><rect x="62" y="410" width="12" height="48" fill="#e9a839"/>
+  <text x="90" y="442" class="section" fill="#fff2d8">AYAM GORENG &amp; SAUS</text>
+  <rect x="763" y="410" width="675" height="48" fill="#c91623"/><rect x="763" y="410" width="12" height="48" fill="#ffd728"/>
+  <text x="791" y="442" class="section" fill="#fff2d8">AYAM GEPREK &amp; VARIAN</text>
+
+  <g class="item">
+    <text x="94" y="512">Ayam Original</text>
+    <text x="94" y="592">Ayam Hot</text>
+    <text x="94" y="672">Ayam Keju</text>
+    <text x="94" y="752">Ayam Saus Dkribho</text>
+    <text x="94" y="832">Ayam Drakor</text>
+    <text x="94" y="912">Ayam Asam Manis Pedas</text>
+    <text x="94" y="992">Ayam Sambal Cakalang</text>
+
+    <text x="795" y="512">Ayam Sambal Bawang</text>
+    <text x="795" y="592">Ayam Geprek</text>
+    <text x="795" y="672">Ayam Blackpepper</text>
+    <text x="795" y="752">Ayam Mozarella</text>
+    <text x="795" y="832">Geprek Keju</text>
+    <text x="795" y="912">Dkribho Keju</text>
+    <text x="795" y="992">Ayam Geprek Mozarella</text>
+  </g>
+  <path d="M92 526H707M92 606H707M92 686H707M92 766H707M92 846H707M92 926H707M793 526H1408M793 606H1408M793 686H1408M793 766H1408M793 846H1408M793 926H1408" stroke="#d8c49f" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+  <!-- Sides and other menu items -->
+  <rect x="62" y="1054" width="1376" height="48" fill="#c91623"/><rect x="62" y="1054" width="12" height="48" fill="#ffd728"/>
+  <text x="90" y="1086" class="section" fill="#fff2d8">MENU TAMBAHAN</text>
+
+  <g>
+    <rect x="62" y="1124" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="88" y="1160" class="side">Kulit</text>
+    <rect x="62" y="1192" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="88" y="1228" class="side">Kentang</text>
+    <rect x="62" y="1260" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="88" y="1296" class="side">K-Pop</text>
+    <rect x="62" y="1328" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="88" y="1364" class="side">Otak-otak Crispy</text>
+    <rect x="62" y="1396" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="88" y="1432" class="side">Sosis</text>
+    <rect x="62" y="1464" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="88" y="1500" class="side">Burger</text>
+
+    <rect x="535" y="1124" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="561" y="1160" class="side">Chicken Burger</text>
+    <rect x="535" y="1192" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="561" y="1228" class="side">Sate</text>
+    <rect x="535" y="1260" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="561" y="1296" class="side">Usus Crispy</text>
+    <rect x="535" y="1328" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="561" y="1364" class="side">Garlic Hot Fries</text>
+    <rect x="535" y="1396" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="561" y="1432" class="side">Garlic Cheese Fries</text>
+
+    <rect x="1008" y="1124" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="1034" y="1160" class="side">Ayam Gulai</text>
+    <rect x="1008" y="1192" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="1034" y="1228" class="side">Rice Box Saus Dkribho</text>
+    <rect x="1008" y="1260" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="1034" y="1296" class="side">Rice Box Saus Blackpepper</text>
+    <rect x="1008" y="1328" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="1034" y="1364" class="side">Rice Box Saus Dkribho Garlic Mayo</text>
+    <rect x="1008" y="1396" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="1034" y="1432" class="side">Nasi Box</text>
+    <rect x="1008" y="1464" width="430" height="56" rx="4" fill="#fffaf0" stroke="#d8c49f" stroke-width="2"/><text x="1034" y="1500" class="side">Chicken Wings</text>
+  </g>
+
+  <!-- Pixel snack accents -->
+  <g fill="#e9a839"><rect x="1160" y="1452" width="22" height="22"/><rect x="1204" y="1452" width="22" height="22"/><rect x="1248" y="1452" width="22" height="22"/></g>
+  <g fill="#c91623"><rect x="1182" y="1474" width="22" height="22"/><rect x="1226" y="1474" width="22" height="22"/></g>
+  <text x="1220" y="1536" text-anchor="middle" class="small">Ayam crispy, sambal, dan camilan</text>
+
+  <rect x="62" y="1580" width="1376" height="4" fill="#e9a839"/>
+  <text x="750" y="1640" text-anchor="middle" class="display" font-size="21" fill="#57272a">MENU DKRIUK FRIED CHICKEN</text>
+  <text x="750" y="1680" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="19" font-weight="700" fill="#9c2031">Tanyakan ketersediaan langsung ke kios</text>
+</svg>

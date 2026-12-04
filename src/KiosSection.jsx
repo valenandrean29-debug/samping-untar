@@ -68,6 +68,17 @@ const kiosks = [
     description: 'Nasi Goreng Namura menawarkan nasi goreng sebagai menu utamanya. Foto menu dari kios ditampilkan di atas.',
   },
   {
+    name: 'Nasi Goreng Pakde Har',
+    whatsappNumber: '+62 878-1213-4731',
+    image: '/nasi-goreng-pakde-har-pixel.png',
+    foodImage: '/food-nasi-goreng-pakde-har.png',
+    foodAlt: 'Nasi goreng Pakde Har tersaji di atas piring putih',
+    alt: 'Ilustrasi pixel-art kios Nasi Goreng Pakde Har dengan tulisan nama kios dan wajan wok di area memasak',
+    description: 'Tersedia pilihan nasi goreng, mie goreng, bihun goreng, dan kwetiau goreng. Lihat daftar menu lengkap dan kirim pesanan langsung ke kios melalui WhatsApp.',
+    menuSummary: 'Nasi goreng · Mie goreng · Bihun goreng · Kwetiau goreng',
+    menuHref: '/nasi-goreng-pakde-har',
+  },
+  {
     name: 'Ayam Dedy Jaya Bang Bestie',
     whatsappNumber: '0819-3126-6681',
     image: '/ayam-dedy-jaya-bang-bestie-pixel.png',
@@ -121,7 +132,32 @@ const kiosks = [
     alt: 'Ilustrasi pixel kios Kedai Nurlela berwarna merah marun dan kuning dengan pemiliknya',
     description: 'Menu Kedai Nurlela menyediakan ayam penyet atau goreng serundeng, ayam bakar di madu, soto ayam, iga, ikan bakar atau goreng, serta nasi goreng, mie, bihun, dan kwetiau khas Sibolga. Ada aneka tambahan dan minuman. Foto menu mencantumkan free refill teh tawar.',
   },
+  {
+    name: 'Chicken Dinner',
+    whatsappNumber: '+62 821-1250-7867',
+    image: '/chicken-dinner-pixel.png',
+    foodImage: '/food-chicken-dinner.png',
+    foodAlt: 'Ayam geprek dengan sambal, nasi, dan lalapan timun di piring',
+    alt: 'Ilustrasi pixel-art kios Chicken Dinner dengan ayam geprek di konter',
+    description: 'Chicken Dinner menyajikan paket ayam geprek dengan pilihan sambal, serta ayam gepuk, bebek bumbu ireng, dan lauk tambahan.',
+    menuSummary: 'Paket ayam geprek · Ayam gepuk · Bebek · Lauk & sambal',
+    menuHref: '/chicken-dinner',
+  },
+  {
+    name: 'Dkriuk Tanjung Gedong',
+    whatsappNumber: '+62 812-2568-0134',
+    image: '/dkriuk-pixel.png',
+    foodImage: '/food-dkriuk-tanjung-gedong.png',
+    foodAlt: 'Ayam goreng crispy Dkriuk di dalam kemasan merah dan putih',
+    alt: 'Ilustrasi pixel-art kios gerobak Dkriuk merah dan kuning dengan etalase ayam goreng',
+    description: 'Dkriuk Tanjung Gedong menyajikan ayam goreng dengan pilihan rasa, ayam geprek, rice box, dan camilan.',
+    menuSummary: 'Ayam goreng · Ayam geprek · Rice box · Camilan',
+    menuHref: '/dkriuk-tanjung-gedong',
+  },
 ]
+
+const animationKiosks = kiosks
+const DIRECT_ANIMATION_ORDER_KIOSKS = new Set(['Nasi Goreng Pakde Har', 'Chicken Dinner', 'Dkriuk Tanjung Gedong'])
 
 const SUGGEST_KIOSK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScdN2MCeoCFSAfDLh-d1kMgvz98qISw34AxtEjxwfLvWgx0JA/viewform?usp=publish-editor'
 
@@ -144,6 +180,9 @@ function getOrderHref(kiosk) {
     'Mie Yamin Samping Untar': '/mie-yamin',
     'Kantin Sahera Pak Kirno': '/sahera',
     'Nasi Goreng Namura': '/namura',
+    'Nasi Goreng Pakde Har': '/nasi-goreng-pakde-har',
+    'Chicken Dinner': '/chicken-dinner',
+    'Dkriuk Tanjung Gedong': '/dkriuk-tanjung-gedong',
     'Sate Bang Dopir': '/sate-bang-dopir',
     'Ayam Geybok': '/ayam-geybok',
     'Bakso & Soto Larissa Bahari': '/larissa-bahari',
@@ -188,6 +227,18 @@ function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
             </a>
           ) : kiosk.name === 'Nasi Goreng Namura' ? (
             <a className="kios-card__button kios-card__button--primary" href="/namura">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Nasi Goreng Pakde Har' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/nasi-goreng-pakde-har">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Chicken Dinner' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/chicken-dinner">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Dkriuk Tanjung Gedong' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/dkriuk-tanjung-gedong">
               Pesan Sekarang <span aria-hidden="true">↗</span>
             </a>
           ) : kiosk.name === 'Sate Bang Dopir' ? (
@@ -261,6 +312,14 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
   const openKioskOrder = (kiosk) => {
     const orderHref = getOrderHref(kiosk)
     if (orderHref) window.location.href = orderHref
+  }
+
+  const handleAnimationKioskSelect = (kiosk) => {
+    if (fullscreen || DIRECT_ANIMATION_ORDER_KIOSKS.has(kiosk.name)) {
+      openKioskOrder(kiosk)
+      return
+    }
+    setSelectedKiosk(kiosk)
   }
 
   const selectViewMode = (mode) => {
@@ -508,8 +567,8 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
             </div>
           )}>
             <KiosAnimation
-              kiosks={kiosks}
-              onKioskSelect={fullscreen ? openKioskOrder : setSelectedKiosk}
+              kiosks={animationKiosks}
+              onKioskSelect={handleAnimationKioskSelect}
               isModalOpen={!fullscreen && Boolean(selectedKiosk)}
             />
           </Suspense>
@@ -535,9 +594,21 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
               )}
             </div>
             <p className="kios-about__description">{selectedKiosk.description}</p>
-            <a className="kios-card__button kios-card__button--primary kios-about__order" href={getOrderHref(selectedKiosk)}>
-              Pesan Sekarang <span aria-hidden="true">↗</span>
-            </a>
+            {selectedKiosk.menuHref && (
+              <div className="kios-about__menu-available">
+                <span className="kios-about__menu-label">Menu tersedia</span>
+                <p>{selectedKiosk.menuSummary}</p>
+              </div>
+            )}
+            {getOrderHref(selectedKiosk) ? (
+              <a className="kios-card__button kios-card__button--primary kios-about__order" href={getOrderHref(selectedKiosk)}>
+                {selectedKiosk.menuHref ? 'Lihat menu & pesan' : 'Pesan Sekarang'} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <button className="kios-card__button kios-card__button--primary kios-about__order" type="button" disabled>
+                Kontak pemesanan belum tersedia
+              </button>
+            )}
             {selectedKiosk.sourceUrl && (
               <a className="kios-about__source" href={selectedKiosk.sourceUrl} target="_blank" rel="noreferrer">
                 Sumber info: {selectedKiosk.source} <span aria-hidden="true">↗</span>

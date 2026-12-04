@@ -2,18 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import Phaser from 'phaser'
 import './KiosAnimation.css'
 
-const LANDSCAPE_MAP = { width: 1672, height: 938, image: '/kios-samping-untar-12.png' }
+const LANDSCAPE_MAP = { width: 1672, height: 938, image: '/kios-animation-background.png' }
 const PORTRAIT_MAP = {
   width: 941,
   height: 1672,
-  image: '/kios-samping-untar-portrait.png',
+  image: '/kios-animation-background-portrait.png',
   hotspots: [
-    [20, 92, 305, 300], [328, 76, 310, 320], [640, 90, 290, 305],
-    [24, 390, 305, 275], [338, 390, 280, 275], [620, 390, 300, 275],
-    [36, 980, 285, 280], [337, 980, 280, 285], [625, 980, 290, 285],
-    [34, 1255, 285, 300], [335, 1255, 280, 300], [636, 1250, 285, 310],
+    [34, 82, 291, 308], [337, 80, 280, 312], [641, 99, 268, 296],
+    [34, 390, 288, 275], [345, 390, 266, 275], [628, 390, 278, 275],
+    [622, 976, 285, 220], [68, 1199, 243, 202], [350, 1199, 247, 201],
+    [635, 1197, 247, 205], [68, 1400, 246, 198], [346, 1400, 255, 198],
+    [632, 1398, 258, 202], [336, 976, 254, 220], [70, 959, 224, 233],
   ],
-  road: { student: { top: 735, bottom: 755 }, cyclists: [815, 875], cat: { top: 940, bottom: 955 } },
+  road: { student: { top: 720, bottom: 750 }, cyclists: [810, 850], cat: { top: 875, bottom: 900 } },
 }
 const STUDENTS = [
   '/assets/sprites/students/student-male-short-part.png',
@@ -22,8 +23,9 @@ const STUDENTS = [
   '/assets/sprites/students/student-female-bob.png',
 ]
 const STALL_HOTSPOTS = [
-  [0, 0, 272, 318], [273, 0, 283, 318], [557, 0, 276, 318], [834, 0, 285, 318], [1120, 0, 278, 318], [1399, 0, 273, 318],
-  [0, 626, 277, 312], [278, 626, 280, 312], [559, 626, 278, 312], [838, 626, 280, 312], [1119, 626, 280, 312], [1400, 626, 272, 312],
+  [15, 52, 250, 300], [264, 48, 221, 300], [488, 72, 229, 280], [718, 72, 243, 280], [963, 62, 235, 290], [1200, 58, 213, 290], [1415, 60, 257, 290],
+  [470, 624, 196, 307], [666, 625, 185, 305], [851, 615, 211, 315], [1062, 610, 181, 320], [1243, 610, 218, 320], [1461, 610, 211, 320],
+  [239, 620, 229, 312], [18, 606, 218, 326],
 ]
 const CAT_MEOW_FRAMES = {
   'black-cat': { x: 590, y: 287, width: 351, height: 468 },

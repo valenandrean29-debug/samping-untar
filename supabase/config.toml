@@ -1,0 +1,4 @@
+[functions.upload-menu-image]
+# New publishable API keys are validated by withSupabase in the function.
+# Disable the gateway's legacy JWT-only check for this function.
+verify_jwt = false

@@ -1,8 +1,15 @@
-.donation-fab {
+.floating-actions {
   position: fixed;
   z-index: 60;
   right: clamp(.9rem, 2.4vw, 1.6rem);
   bottom: clamp(.9rem, 2.4vw, 1.6rem);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.donation-fab,
+.feedback-fab {
   display: grid;
   width: 3.8rem;
   height: 3.8rem;
@@ -15,7 +22,8 @@
   transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
 }
 
-.donation-fab__icon {
+.donation-fab__icon,
+.feedback-fab__icon {
   width: 1.75rem;
   height: 1.75rem;
   fill: none;
@@ -26,27 +34,36 @@
   shape-rendering: crispEdges;
 }
 
-.donation-fab:hover {
+.donation-fab:hover,
+.feedback-fab:hover {
   transform: translate(2px, 2px);
-  background: #ffdc8e;
   box-shadow: 2px 2px 0 #57272a;
 }
 
-.donation-fab:focus-visible {
+.donation-fab:hover { background: #ffdc8e; }
+.feedback-fab { background: #fffaf0; }
+.feedback-fab:hover { background: #ffe5bf; }
+
+.donation-fab:focus-visible,
+.feedback-fab:focus-visible {
   outline: 4px solid #9c2031;
   outline-offset: 4px;
 }
 
 @media (max-width: 480px) {
-  .donation-fab {
+  .donation-fab,
+  .feedback-fab {
     width: 3.35rem;
     height: 3.35rem;
   }
 
-  .donation-fab__icon {
+  .donation-fab__icon,
+  .feedback-fab__icon {
     width: 1.55rem;
     height: 1.55rem;
   }
+
+  .floating-actions { gap: .6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

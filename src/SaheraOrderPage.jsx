@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './OjolaliOrderPage.css'
+import MenuPhotoUpload from './MenuPhotoUpload'
 import OrderConfirmDialog from './OrderConfirmDialog'
 import OrderQuantityGroup from './OrderQuantityGroup'
 
@@ -159,6 +160,8 @@ function SaheraOrderPage() {
         </button>
         <p className="ojolali-hint">Ketuk menu untuk memperbesar. Harga atau ketersediaan bisa dikonfirmasi ke kios.</p>
       </section>
+
+      <MenuPhotoUpload kioskSlug="kantin-sahera-pak-kirno" kioskName="Kantin Sahera Pak Kirno" />
 
       <section className="ojolali-form-card" aria-labelledby="sahera-form-title">
         <p className="ojolali-eyebrow">Biar pesananmu langsung siap dikirim</p>

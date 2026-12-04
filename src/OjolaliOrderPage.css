@@ -31,10 +31,16 @@
 .ojolali-hint { margin: 1rem 0 0; color: #725052; font-family: 'VT323', monospace; font-size: 1.2rem; text-align: center; }
 .ojolali-form-card { margin-top: 2rem; }
 .ojolali-form-intro { margin: .65rem 0 1.4rem; font-family: 'VT323', monospace; font-size: 1.35rem; line-height: 1.25; }
+.pakde-form-error { margin: -.35rem 0 0; color: #9c2031; font-family: 'VT323', monospace; font-size: 1.2rem; }
 .ojolali-form-card form { display: grid; gap: 1rem; }
 .ojolali-select-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
 .mie-yamin-select-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .namura-select-grid { grid-template-columns: minmax(0, 1fr); }
+.pakde-har-page .ojolali-poster { image-rendering: auto; }
+.chicken-dinner-page .ojolali-poster { image-rendering: auto; }
+.dkriuk-order-page .ojolali-poster { image-rendering: auto; }
+.chicken-dinner-form-error { margin: -.35rem 0 0; color: #9c2031; font-family: 'VT323', monospace; font-size: 1.2rem; }
+.dkriuk-form-error { margin: -.35rem 0 0; color: #9c2031; font-family: 'VT323', monospace; font-size: 1.2rem; }
 .sate-select-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dedy-select-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .order-category { min-width: 0; margin: 0; padding: .75rem; border: 2px dashed #d2b58b; background: #fff7e7; }
