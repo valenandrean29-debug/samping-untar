@@ -2,20 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import Phaser from 'phaser'
 import './KiosAnimation.css'
 
-const LANDSCAPE_MAP = { width: 1672, height: 938, image: '/kios-animation-background.png' }
-const PORTRAIT_MAP = {
-  width: 941,
-  height: 1672,
-  image: '/kios-animation-background-portrait.png',
+const LANDSCAPE_MAP = {
+  width: 1287,
+  height: 724,
+  worldWidth: 2172,
+  worldHeight: 724,
+  panEnabled: true,
+  image: '/kios-animation-background-panoramic.png',
   hotspots: [
-    [34, 82, 291, 308], [337, 80, 280, 312], [641, 99, 268, 296],
-    [34, 390, 288, 275], [345, 390, 266, 275], [628, 390, 278, 275],
-    [622, 976, 285, 220], [68, 1199, 243, 202], [350, 1199, 247, 201],
-    [635, 1197, 247, 205], [68, 1400, 246, 198], [346, 1400, 255, 198],
-    [632, 1398, 258, 202], [336, 976, 254, 220], [70, 959, 224, 233],
+    [148, 52, 208, 220], [425, 30, 224, 240], [728, 54, 205, 220],
+    [1008, 56, 205, 218], [1286, 54, 208, 222], [1562, 56, 216, 218],
+    [1832, 54, 224, 218],
+    [596, 470, 213, 216], [852, 468, 207, 218], [1114, 468, 213, 218],
+    [1362, 450, 215, 231], [1626, 458, 222, 223], [1886, 448, 220, 234],
+    [322, 468, 225, 218], [70, 444, 210, 244],
   ],
-  road: { student: { top: 720, bottom: 750 }, cyclists: [810, 850], cat: { top: 875, bottom: 900 } },
+  road: { student: { top: 288, bottom: 318 }, riders: [352, 405], cat: { top: 420, bottom: 440 } },
 }
+const MOBILE_PANORAMA_MAP = { ...LANDSCAPE_MAP, width: 965 }
 const STUDENTS = [
   '/assets/sprites/students/student-male-short-part.png',
   '/assets/sprites/students/student-male-wavy.png',
@@ -33,13 +37,13 @@ const CAT_MEOW_FRAMES = {
 }
 const ROAD_Y_RANGE = {
   student: { top: 380, bottom: 400 },
-  cyclists: [460, 520],
+  riders: [460, 520],
   cat: { top: 580, bottom: 600 },
 }
 
 function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadComplete) {
   return class KiosRoadScene extends Phaser.Scene {
-    constructor() { super('kios-road'); this.walkers = []; this.cyclists = []; this.hotspotNodes = []; this.hotspotsReady = false; this.meowContext = null }
+    constructor() { super('kios-road'); this.walkers = []; this.riders = []; this.hotspotNodes = []; this.hotspotsReady = false; this.meowContext = null; this.dragStart = null }
 
     preload() {
       this.load.on('progress', (progress) => onLoadProgress(Math.round(progress * 100)))
@@ -49,7 +53,7 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
       this.load.spritesheet('orange-cat', '/assets/sprites/cats/orange-cat.png', { frameWidth: 40, frameHeight: 40 })
       this.load.image('black-cat-meow', '/assets/sprites/cats/black-cat-meow.png')
       this.load.image('orange-cat-meow', '/assets/sprites/cats/orange-cat-meow.png')
-      this.load.spritesheet('student-cyclists', '/assets/sprites/students/student-cyclists.png', { frameWidth: 887, frameHeight: 443 })
+      this.load.spritesheet('student-scooter-riders', '/assets/sprites/students/student-scooter-riders.png', { frameWidth: 887, frameHeight: 443 })
     }
 
     create() {
@@ -58,20 +62,55 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         this.textures.get(`${key}-meow`).add('pose', 0, frame.x, frame.y, frame.width, frame.height)
       })
       this.applyMapScale()
+      if (map.panEnabled) {
+        const worldWidth = map.worldWidth ?? map.width
+        this.cameras.main.setScroll((worldWidth * this.mapScaleX - this.scale.width) / 2, 0)
+      }
       this.createHotspots()
       this.createAnimations()
       this.createWalkers()
-      this.createCyclists()
+      this.createRiders()
       this.scale.on('resize', this.applyMapScale, this)
       this.input.setDefaultCursor('default')
+      const canvas = this.game.canvas
+      const startPan = (event) => {
+        if (!map.panEnabled || !this.input.enabled || event.button !== 0 || !event.isPrimary) return
+        this.dragStart = { pointerId: event.pointerId, clientX: event.clientX, scrollX: this.cameras.main.scrollX }
+        canvas.setPointerCapture?.(event.pointerId)
+      }
+      const movePan = (event) => {
+        if (!this.dragStart || this.dragStart.pointerId !== event.pointerId) return
+        const deltaX = (event.clientX - this.dragStart.clientX) * (this.scale.width / canvas.getBoundingClientRect().width)
+        if (Math.abs(deltaX) <= 8) return
+        this.cameras.main.setScroll(this.dragStart.scrollX - deltaX, 0)
+      }
+      const stopPan = (event) => {
+        if (!this.dragStart || (event?.pointerId != null && this.dragStart.pointerId !== event.pointerId)) return
+        this.dragStart = null
+      }
+      canvas.addEventListener('pointerdown', startPan)
+      canvas.addEventListener('pointermove', movePan)
+      canvas.addEventListener('pointerup', stopPan)
+      canvas.addEventListener('pointercancel', stopPan)
+      canvas.addEventListener('lostpointercapture', stopPan)
       this.time.delayedCall(100, onLoadComplete)
-      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.meowContext?.close())
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+        canvas.removeEventListener('pointerdown', startPan)
+        canvas.removeEventListener('pointermove', movePan)
+        canvas.removeEventListener('pointerup', stopPan)
+        canvas.removeEventListener('pointercancel', stopPan)
+        canvas.removeEventListener('lostpointercapture', stopPan)
+        this.meowContext?.close()
+      })
     }
 
     applyMapScale() {
       this.mapScaleX = this.scale.width / map.width
       this.mapScaleY = this.scale.height / map.height
-      this.background?.setPosition(0, 0).setDisplaySize(this.scale.width, this.scale.height)
+      const worldWidth = map.worldWidth ?? map.width
+      const worldHeight = map.worldHeight ?? map.height
+      this.background?.setPosition(0, 0).setDisplaySize(worldWidth * this.mapScaleX, worldHeight * this.mapScaleY)
+      this.cameras.main.setBounds(0, 0, worldWidth * this.mapScaleX, worldHeight * this.mapScaleY)
       if (this.hotspotsReady) {
         this.hotspotNodes.forEach((node) => node.destroy())
         this.hotspotNodes = []
@@ -85,9 +124,9 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
             .setScale(scale * this.mapScaleX, scale * this.mapScaleY)
         })
       }
-      this.cyclists.forEach((cyclist) => cyclist.sprite
-        .setPosition(cyclist.x * this.mapScaleX, cyclist.y * this.mapScaleY)
-        .setScale(cyclist.baseScale * this.mapScaleX, cyclist.baseScale * this.mapScaleY))
+      this.riders.forEach((rider) => rider.sprite
+        .setPosition(rider.x * this.mapScaleX, rider.y * this.mapScaleY)
+        .setScale(rider.baseScale * this.mapScaleX, rider.baseScale * this.mapScaleY))
     }
 
     createHotspots() {
@@ -98,7 +137,11 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
           .setDepth(5).setInteractive({ useHandCursor: true })
         hitArea.on('pointerover', () => this.input.setDefaultCursor('pointer'))
         hitArea.on('pointerout', () => this.input.setDefaultCursor('default'))
-        hitArea.on('pointerup', () => onKioskSelect(kiosk))
+        hitArea.on('pointerup', (pointer) => {
+          const dragDistance = Math.hypot(pointer.x - pointer.downX, pointer.y - pointer.downY)
+          if (map.panEnabled && dragDistance > 8) return
+          onKioskSelect(kiosk)
+        })
         this.hotspotNodes.push(hitArea)
       })
       this.hotspotsReady = true
@@ -116,14 +159,15 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         }))
         ;['black-cat', 'orange-cat'].forEach((key) => this.anims.create({ key: `${key}-${direction}`, frames: this.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }), frameRate: 6, repeat: -1 }))
       })
-      this.anims.create({ key: 'cyclist-male-ride', frames: this.anims.generateFrameNumbers('student-cyclists', { start: 0, end: 1 }), frameRate: 8, repeat: -1 })
-      this.anims.create({ key: 'cyclist-female-ride', frames: this.anims.generateFrameNumbers('student-cyclists', { start: 2, end: 3 }), frameRate: 8, repeat: -1 })
+      this.anims.create({ key: 'scooter-rider-male-ride', frames: this.anims.generateFrameNumbers('student-scooter-riders', { start: 0, end: 1 }), frameRate: 8, repeat: -1 })
+      this.anims.create({ key: 'scooter-rider-female-ride', frames: this.anims.generateFrameNumbers('student-scooter-riders', { start: 2, end: 3 }), frameRate: 8, repeat: -1 })
     }
 
     randomRoadPoint(group) {
       const lanes = map.road ?? ROAD_Y_RANGE
       const lane = group === 'student' ? lanes.student : lanes.cat
-      return [Phaser.Math.Between(32, map.width - 32), Phaser.Math.Between(lane.top, lane.bottom)]
+      const worldWidth = map.worldWidth ?? map.width
+      return [Phaser.Math.Between(32, worldWidth - 32), Phaser.Math.Between(lane.top, lane.bottom)]
     }
 
     createWalkers() {
@@ -147,25 +191,26 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
       })
     }
 
-    createCyclists() {
-      const lanes = map.road?.cyclists ?? ROAD_Y_RANGE.cyclists
+    createRiders() {
+      const lanes = map.road?.riders ?? ROAD_Y_RANGE.riders
+      const worldWidth = map.worldWidth ?? map.width
       const riders = [
         { type: 'male', x: 112, direction: 1, lane: 0, speed: 86 },
-        { type: 'female', x: map.width - 112, direction: -1, lane: 1, speed: 96 },
+        { type: 'female', x: worldWidth - 112, direction: -1, lane: 1, speed: 96 },
       ]
-      riders.forEach((rider) => {
-        const cyclist = {
-          ...rider,
-          y: lanes[rider.lane],
+      riders.forEach((riderSetup) => {
+        const rider = {
+          ...riderSetup,
+          y: lanes[riderSetup.lane],
           baseScale: 0.18,
         }
-        cyclist.sprite = this.add.sprite(cyclist.x * this.mapScaleX, cyclist.y * this.mapScaleY, 'student-cyclists')
+        rider.sprite = this.add.sprite(rider.x * this.mapScaleX, rider.y * this.mapScaleY, 'student-scooter-riders')
           .setOrigin(0.5, 0.88)
-          .setScale(cyclist.baseScale * this.mapScaleX, cyclist.baseScale * this.mapScaleY)
-          .setFlipX(cyclist.direction < 0)
-          .setDepth(19 + cyclist.y / map.height * 5)
-        cyclist.sprite.play(`cyclist-${cyclist.type}-ride`)
-        this.cyclists.push(cyclist)
+          .setScale(rider.baseScale * this.mapScaleX, rider.baseScale * this.mapScaleY)
+          .setFlipX(rider.direction < 0)
+          .setDepth(19 + rider.y / map.height * 5)
+        rider.sprite.play(`scooter-rider-${rider.type}-ride`)
+        this.riders.push(rider)
       })
     }
 
@@ -248,7 +293,8 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         const lanes = map.road ?? ROAD_Y_RANGE
         const lane = walker.group === 'student' ? lanes.student : lanes.cat
         const safeDistance = Math.max(distance, 0.001)
-        walker.x = Phaser.Math.Clamp(walker.x + (dx / safeDistance) * travel, 24, map.width - 24)
+        const worldWidth = map.worldWidth ?? map.width
+        walker.x = Phaser.Math.Clamp(walker.x + (dx / safeDistance) * travel, 24, worldWidth - 24)
         walker.y = Phaser.Math.Clamp(walker.y + (dy / safeDistance) * travel, lane.top, lane.bottom)
         if (walker.direction !== direction) {
           walker.direction = direction
@@ -259,20 +305,21 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         sprite.setPosition(walker.x * this.mapScaleX, (walker.y + bob) * this.mapScaleY)
         sprite.setDepth(18 + walker.y / map.height * 5)
       })
-      this.cyclists.forEach((cyclist) => {
-        cyclist.x += cyclist.direction * cyclist.speed * step
-        if (cyclist.x >= map.width - 112) {
-          cyclist.x = map.width - 112
-          cyclist.direction = -1
-          cyclist.sprite.setFlipX(true)
-        } else if (cyclist.x <= 112) {
-          cyclist.x = 112
-          cyclist.direction = 1
-          cyclist.sprite.setFlipX(false)
+      this.riders.forEach((rider) => {
+        const worldWidth = map.worldWidth ?? map.width
+        rider.x += rider.direction * rider.speed * step
+        if (rider.x >= worldWidth - 112) {
+          rider.x = worldWidth - 112
+          rider.direction = -1
+          rider.sprite.setFlipX(true)
+        } else if (rider.x <= 112) {
+          rider.x = 112
+          rider.direction = 1
+          rider.sprite.setFlipX(false)
         }
-        cyclist.sprite
-          .setPosition(cyclist.x * this.mapScaleX, cyclist.y * this.mapScaleY)
-          .setDepth(19 + cyclist.y / map.height * 5)
+        rider.sprite
+          .setPosition(rider.x * this.mapScaleX, rider.y * this.mapScaleY)
+          .setDepth(19 + rider.y / map.height * 5)
       })
     }
   }
@@ -304,7 +351,7 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
     if (!mountRef.current) return undefined
     setIsLoading(true)
     setLoadProgress(0)
-    const map = isSmallScreen ? PORTRAIT_MAP : LANDSCAPE_MAP
+    const map = isSmallScreen ? MOBILE_PANORAMA_MAP : LANDSCAPE_MAP
     const game = new Phaser.Game({ type: Phaser.AUTO, parent: mountRef.current, width: map.width, height: map.height, backgroundColor: '#6f392d', pixelArt: true, roundPixels: true, render: { antialias: false, pixelArt: true, roundPixels: true }, scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH, width: map.width, height: map.height }, scene: createKiosScene(kiosks, map, (kiosk) => selectRef.current?.(kiosk), setLoadProgress, () => { setLoadProgress(100); setIsLoading(false) }), input: { activePointers: 3 } })
     gameRef.current = game
     return () => {
@@ -313,12 +360,12 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
     }
   }, [kiosks, isSmallScreen])
   return (
-    <div className={`kios-animation-panel${isSmallScreen ? ' is-portrait' : ''}`} id="kios-animation-panel" role="tabpanel" aria-labelledby="kios-animation-tab">
+    <div className={`kios-animation-panel${isSmallScreen ? ' is-mobile' : ''}`} id="kios-animation-panel" role="tabpanel" aria-labelledby="kios-animation-tab">
       <div className="kios-animation__stage">
         <div className="kios-animation__toolbar">
           <div className="kios-animation__notice" role="note">
             <span className="kios-animation__notice-icon" aria-hidden="true">i</span>
-            <span>Klik kios untuk melihat info.</span>
+            <span>Klik kios untuk info, tarik map ke kiri atau kanan.</span>
           </div>
         </div>
         <div className={`kios-animation__frame${isLoading ? ' is-loading' : ''}`}>
