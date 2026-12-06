@@ -8,6 +8,7 @@ const LANDSCAPE_MAP = {
   worldWidth: 2172,
   worldHeight: 724,
   panEnabled: true,
+  scaleMode: 'contain',
   image: '/kios-animation-background-panoramic.png',
   hotspots: [
     [148, 52, 208, 220], [425, 30, 224, 240], [728, 54, 205, 220],
@@ -19,7 +20,30 @@ const LANDSCAPE_MAP = {
   ],
   road: { student: { top: 288, bottom: 318 }, riders: [352, 405], cat: { top: 420, bottom: 440 } },
 }
-const MOBILE_PANORAMA_MAP = { ...LANDSCAPE_MAP, width: 965 }
+const MOBILE_PORTRAIT_MAP = {
+  width: 1086,
+  height: 1448,
+  worldWidth: 1086,
+  worldHeight: 1448,
+  panEnabled: true,
+  scaleMode: 'cover',
+  zoom: 1.35,
+  verticalAnchor: 'top',
+  initialScroll: 'left',
+  image: '/kios-animation-background-mobile.png',
+  hotspots: [
+    [45, 355, 150, 220], [195, 345, 145, 230], [340, 345, 150, 230],
+    [490, 350, 150, 225], [640, 350, 155, 225], [795, 350, 145, 225],
+    [940, 345, 146, 230], [275, 1000, 140, 235], [415, 1000, 140, 240],
+    [555, 1000, 140, 240], [695, 985, 125, 245], [820, 985, 130, 245],
+    [950, 985, 136, 245], [140, 990, 135, 240], [0, 985, 140, 245],
+  ],
+  road: {
+    student: { top: 650, bottom: 710 },
+    riders: [750, 790],
+    cat: { top: 830, bottom: 880 },
+  },
+}
 const STUDENTS = [
   '/assets/sprites/students/student-male-short-part.png',
   '/assets/sprites/students/student-male-wavy.png',
@@ -64,7 +88,10 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
       this.applyMapScale()
       if (map.panEnabled) {
         const worldWidth = map.worldWidth ?? map.width
-        this.cameras.main.setScroll((worldWidth * this.mapScaleX - this.scale.width) / 2, 0)
+        const initialScrollX = map.initialScroll === 'left'
+          ? 0
+          : (worldWidth * this.mapScaleX - this.scale.width / this.cameras.main.zoom) / 2
+        this.cameras.main.setScroll(initialScrollX, this.cameras.main.scrollY)
       }
       this.createHotspots()
       this.createAnimations()
@@ -80,9 +107,11 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
       }
       const movePan = (event) => {
         if (!this.dragStart || this.dragStart.pointerId !== event.pointerId) return
-        const deltaX = (event.clientX - this.dragStart.clientX) * (this.scale.width / canvas.getBoundingClientRect().width)
+        const deltaX = (event.clientX - this.dragStart.clientX)
+          * (this.scale.width / canvas.getBoundingClientRect().width)
+          / this.cameras.main.zoom
         if (Math.abs(deltaX) <= 8) return
-        this.cameras.main.setScroll(this.dragStart.scrollX - deltaX, 0)
+        this.cameras.main.setScroll(this.dragStart.scrollX - deltaX, this.cameras.main.scrollY)
       }
       const stopPan = (event) => {
         if (!this.dragStart || (event?.pointerId != null && this.dragStart.pointerId !== event.pointerId)) return
@@ -105,12 +134,20 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
     }
 
     applyMapScale() {
-      this.mapScaleX = this.scale.width / map.width
-      this.mapScaleY = this.scale.height / map.height
+      const scaleX = this.scale.width / map.width
+      const scaleY = this.scale.height / map.height
+      const uniformScale = map.scaleMode === 'cover' ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY)
+      this.mapScaleX = uniformScale
+      this.mapScaleY = uniformScale
       const worldWidth = map.worldWidth ?? map.width
       const worldHeight = map.worldHeight ?? map.height
       this.background?.setPosition(0, 0).setDisplaySize(worldWidth * this.mapScaleX, worldHeight * this.mapScaleY)
       this.cameras.main.setBounds(0, 0, worldWidth * this.mapScaleX, worldHeight * this.mapScaleY)
+      this.cameras.main.setZoom(map.zoom ?? 1)
+      const cameraHeight = this.scale.height / this.cameras.main.zoom
+      const verticalOverflow = Math.max(0, worldHeight * uniformScale - cameraHeight)
+      const verticalScroll = map.verticalAnchor === 'top' ? 0 : verticalOverflow / 2
+      this.cameras.main.setScroll(this.cameras.main.scrollX, verticalScroll)
       if (this.hotspotsReady) {
         this.hotspotNodes.forEach((node) => node.destroy())
         this.hotspotNodes = []
@@ -331,7 +368,7 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
   const gameRef = useRef(null)
   const [isLoading, setIsLoading] = useState(true)
   const [loadProgress, setLoadProgress] = useState(0)
-  const [isSmallScreen, setIsSmallScreen] = useState(() => window.matchMedia('(max-width: 900px)').matches)
+  const [isSmallScreen, setIsSmallScreen] = useState(() => window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches)
   useEffect(() => { selectRef.current = onKioskSelect }, [onKioskSelect])
   useEffect(() => {
     const game = gameRef.current
@@ -342,7 +379,7 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
     if (scene?.input) scene.input.enabled = !isModalOpen
   }, [isModalOpen, isSmallScreen])
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(max-width: 900px)')
+    const mediaQuery = window.matchMedia('(max-width: 900px) and (orientation: portrait)')
     const updateLayout = () => setIsSmallScreen(mediaQuery.matches)
     mediaQuery.addEventListener('change', updateLayout)
     return () => mediaQuery.removeEventListener('change', updateLayout)
@@ -351,7 +388,7 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
     if (!mountRef.current) return undefined
     setIsLoading(true)
     setLoadProgress(0)
-    const map = isSmallScreen ? MOBILE_PANORAMA_MAP : LANDSCAPE_MAP
+    const map = isSmallScreen ? MOBILE_PORTRAIT_MAP : LANDSCAPE_MAP
     const game = new Phaser.Game({ type: Phaser.AUTO, parent: mountRef.current, width: map.width, height: map.height, backgroundColor: '#6f392d', pixelArt: true, roundPixels: true, render: { antialias: false, pixelArt: true, roundPixels: true }, scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH, width: map.width, height: map.height }, scene: createKiosScene(kiosks, map, (kiosk) => selectRef.current?.(kiosk), setLoadProgress, () => { setLoadProgress(100); setIsLoading(false) }), input: { activePointers: 3 } })
     gameRef.current = game
     return () => {
@@ -365,7 +402,7 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
         <div className="kios-animation__toolbar">
           <div className="kios-animation__notice" role="note">
             <span className="kios-animation__notice-icon" aria-hidden="true">i</span>
-            <span>Klik kios untuk info, tarik map ke kiri atau kanan.</span>
+            <span>{isSmallScreen ? 'Ketuk kios untuk info, geser map ke kanan atau kiri.' : 'Klik kios untuk info, tarik map ke kiri atau kanan.'}</span>
           </div>
         </div>
         <div className={`kios-animation__frame${isLoading ? ' is-loading' : ''}`}>

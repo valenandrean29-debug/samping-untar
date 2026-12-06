@@ -52,7 +52,7 @@ Setiap kartu menampilkan ilustrasi kios, nama kios, tombol **Pesan Sekarang**, d
 
 - **Grid** adalah tampilan awal dan memperlihatkan semua kartu dalam daftar.
 - **Carousel** menampilkan kartu sebagai carousel yang dapat digeser dengan mouse atau sentuhan; tombol panah kiri/kanan pada keyboard juga didukung. Indikator menunjukkan posisi kios aktif.
-- **Animasi** membuka `/animasi`, yaitu peta/jalan kios bergaya pixel yang dibuat dengan Phaser. Pengunjung dapat menggeser peta dan memilih kios. Ada indikator pemuatan aset.
+- **Animasi** membuka `/animasi`, yaitu peta/jalan kios bergaya pixel yang dibuat dengan Phaser. Desktop memakai peta panorama yang dapat digeser dan menampilkan seluruh tinggi ilustrasi; ponsel memakai ilustrasi portrait yang diperbesar dari sisi atas, memenuhi area animasi, dan dapat digeser ke kanan/kiri serta diketuk untuk memilih kios. Ada indikator pemuatan aset.
 
 ### Pencarian
 
