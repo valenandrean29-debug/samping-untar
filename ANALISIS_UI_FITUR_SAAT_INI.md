@@ -28,7 +28,7 @@ Urutan konten halaman utama:
 
 ## Direktori kios
 
-Daftar memuat 15 kios:
+Daftar memuat 17 kios:
 
 1. Ayam Geybok
 2. Ayam Bakar Ojo Lali Tomang
@@ -45,6 +45,8 @@ Daftar memuat 15 kios:
 13. Kedai Nurlela
 14. Chicken Dinner
 15. Dkriuk Tanjung Gedong
+16. Cemilan Mama Boyen
+17. Soto Tangkar Imam
 
 Setiap kartu menampilkan ilustrasi kios, nama kios, tombol **Pesan Sekarang**, dan tombol **Tentang Kios**. Bagian grid juga menampilkan kartu “Kios lainnya segera hadir” dengan tautan untuk membagikan kios lewat Google Form.
 

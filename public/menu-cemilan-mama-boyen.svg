@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1740" viewBox="0 0 1200 1740" shape-rendering="crispEdges">
+  <rect width="1200" height="1740" fill="#fff2d8"/>
+  <rect x="28" y="28" width="1144" height="1684" fill="#57272a"/><rect x="42" y="42" width="1116" height="1656" fill="#fffaf0"/>
+  <rect x="62" y="62" width="1076" height="170" fill="#9c2031"/><rect x="78" y="78" width="1044" height="138" fill="#e9a839"/>
+  <text x="600" y="137" text-anchor="middle" font-family="monospace" font-size="48" font-weight="900" fill="#57272a">CEMILAN MAMA BOYEN</text>
+  <text x="600" y="190" text-anchor="middle" font-family="monospace" font-size="27" font-weight="bold" fill="#57272a">GORENGAN · DIMSUM · TAHU · RISOL</text>
+  <g transform="translate(88 268)">
+    <rect width="1024" height="78" fill="#9c2031"/><rect x="10" y="10" width="1004" height="58" fill="#e9a839"/>
+    <text x="512" y="51" text-anchor="middle" font-family="monospace" font-size="32" font-weight="bold" fill="#57272a">SEMUA MENU · Rp3.500</text>
+  </g>
+  <g font-family="monospace" font-size="24" font-weight="bold" fill="#57272a">
+    <g><rect x="88" y="374" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="104" y="390" width="92" height="98" fill="#e9a839"/><path d="M123 420h52v42h-52zM135 405h28v15h-28z" fill="#9c2031"/><text x="216" y="450">Pempek kulit</text><text x="216" y="480" font-size="20">Rp3.500</text></g>
+    <g><rect x="620" y="374" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="636" y="390" width="92" height="98" fill="#e9a839"/><circle cx="682" cy="439" r="28" fill="#9c2031"/><circle cx="682" cy="439" r="12" fill="#e9a839"/><text x="748" y="450">Bakso goreng</text><text x="748" y="480" font-size="20">Rp3.500</text></g>
+    <g><rect x="88" y="524" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="104" y="540" width="92" height="98" fill="#e9a839"/><path d="M125 558h50v48l-25 20-25-20z" fill="#fff2d8" stroke="#9c2031" stroke-width="8"/><text x="216" y="588">Pangsit rebus</text><text x="216" y="619">chili oil</text></g>
+    <g><rect x="620" y="524" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="636" y="540" width="92" height="98" fill="#e9a839"/><path d="M657 558h50v48l-25 20-25-20z" fill="#e9a839" stroke="#9c2031" stroke-width="8"/><text x="748" y="588">Pangsit goreng</text><text x="748" y="619">chili oil</text></g>
+    <g><rect x="88" y="674" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="104" y="690" width="92" height="98" fill="#e9a839"/><path d="M128 714h48v44h-48z" fill="#fff2d8" stroke="#9c2031" stroke-width="7"/><circle cx="152" cy="736" r="9" fill="#e9a839"/><text x="216" y="738">Dimsum goreng</text><text x="216" y="769">keju lumer</text></g>
+    <g><rect x="620" y="674" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="636" y="690" width="92" height="98" fill="#e9a839"/><path d="M658 714h48v44h-48z" fill="#e9a839" stroke="#9c2031" stroke-width="7"/><path d="M670 727h24v18h-24z" fill="#fff2d8"/><text x="748" y="738">Tahu bakso</text><text x="748" y="769">keju lumer</text></g>
+    <g><rect x="88" y="824" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="104" y="840" width="92" height="98" fill="#e9a839"/><path d="M128 860h48v54h-48z" fill="#e9a839" stroke="#9c2031" stroke-width="8"/><path d="M128 882h48" stroke="#57272a" stroke-width="8"/><text x="216" y="900">Tahu jeletot</text><text x="216" y="930" font-size="20">Rp3.500</text></g>
+    <g><rect x="620" y="824" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="636" y="840" width="92" height="98" fill="#e9a839"/><path d="M660 860h48v54h-48z" fill="#fff2d8" stroke="#9c2031" stroke-width="8"/><text x="748" y="900">Tahu bakso original</text><text x="748" y="930" font-size="20">Rp3.500</text></g>
+  </g>
+  <g transform="translate(88 988)"><rect width="1024" height="78" fill="#9c2031"/><rect x="10" y="10" width="1004" height="58" fill="#e9a839"/><text x="512" y="51" text-anchor="middle" font-family="monospace" font-size="32" font-weight="bold" fill="#57272a">ANEKA RISOL · Rp7.000</text></g>
+  <g font-family="monospace" font-size="24" font-weight="bold" fill="#57272a">
+    <g><rect x="88" y="1094" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="104" y="1110" width="92" height="98" fill="#e9a839"/><path d="M128 1130h48v54h-48z" fill="#9c2031"/><path d="M133 1140h38" stroke="#fff2d8" stroke-width="9"/><text x="216" y="1150">Risol coklat</text><text x="216" y="1181">double cheese</text></g>
+    <g><rect x="620" y="1094" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="636" y="1110" width="92" height="98" fill="#8ab34c"/><path d="M660 1130h48v54h-48z" fill="#8ab34c" stroke="#57272a" stroke-width="6"/><path d="M665 1140h38" stroke="#fff2d8" stroke-width="9"/><text x="748" y="1150">Risol matcha</text><text x="748" y="1181">double cheese</text></g>
+    <g><rect x="88" y="1244" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="104" y="1260" width="92" height="98" fill="#e9a839"/><path d="M128 1280h48v54h-48z" fill="#9c2031"/><path d="M133 1290h38" stroke="#fff2d8" stroke-width="9"/><text x="216" y="1300">Risol smokebeef</text><text x="216" y="1331">mental moza</text></g>
+    <g><rect x="620" y="1244" width="492" height="130" fill="#f4dfb8" stroke="#57272a" stroke-width="8"/><rect x="636" y="1260" width="92" height="98" fill="#e9a839"/><path d="M660 1280h48v54h-48z" fill="#9c2031"/><circle cx="684" cy="1307" r="10" fill="#fff2d8"/><text x="748" y="1300">Risol pizza</text><text x="748" y="1331">bolognese</text></g>
+  </g>
+  <rect x="88" y="1428" width="1024" height="190" fill="#57272a"/><rect x="102" y="1442" width="996" height="162" fill="#fff2d8"/>
+  <text x="600" y="1503" text-anchor="middle" font-family="monospace" font-size="26" font-weight="bold" fill="#9c2031">PILIH MENU FAVORITMU</text>
+  <text x="600" y="1555" text-anchor="middle" font-family="monospace" font-size="23" font-weight="bold" fill="#57272a">Pesan melalui form · konfirmasi lewat WhatsApp</text>
+  <text x="600" y="1587" text-anchor="middle" font-family="monospace" font-size="18" fill="#57272a">Harga mengikuti daftar dari kios</text>
+</svg>

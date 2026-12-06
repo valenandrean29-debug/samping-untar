@@ -10,13 +10,18 @@ const LANDSCAPE_MAP = {
   panEnabled: true,
   scaleMode: 'contain',
   image: '/kios-animation-background-panoramic.png',
+  kioskOrder: [
+    'Ayam Geybok', 'Ayam Bakar Ojo Lali Tomang', 'Kantin Sahera Pak Kirno', 'Sate Bang Dopir',
+    'Bakso & Soto Larissa Bahari', 'Nasi Goreng Namura', 'Nasi Goreng Pakde Har', 'Cemilan Mama Boyen', 'Soto Tangkar Imam',
+    'Dkriuk Tanjung Gedong', 'Chicken Dinner', 'Ayam Dedy Jaya Bang Bestie', 'Mie Yamin Samping Untar',
+    'Crisbar Ayam Crispy Bakar', 'RM Sakato Jaya', 'Kedai Ayam 23', 'Kedai Nurlela',
+  ],
   hotspots: [
-    [148, 52, 208, 220], [425, 30, 224, 240], [728, 54, 205, 220],
-    [1008, 56, 205, 218], [1286, 54, 208, 222], [1562, 56, 216, 218],
-    [1832, 54, 224, 218],
-    [596, 470, 213, 216], [852, 468, 207, 218], [1114, 468, 213, 218],
-    [1362, 450, 215, 231], [1626, 458, 222, 223], [1886, 448, 220, 234],
-    [322, 468, 225, 218], [70, 444, 210, 244],
+    [96, 72, 184, 208], [322, 65, 194, 215], [548, 78, 190, 198], [780, 78, 182, 198],
+    [1002, 78, 190, 198], [1244, 78, 182, 198], [1462, 76, 186, 200], [1676, 76, 194, 202],
+    [1896, 76, 220, 204],
+    [86, 426, 184, 220], [340, 446, 182, 202], [598, 448, 184, 200], [852, 448, 182, 200],
+    [1114, 442, 184, 204], [1374, 432, 196, 214], [1632, 444, 196, 204], [1906, 438, 216, 210],
   ],
   road: { student: { top: 288, bottom: 318 }, riders: [352, 405], cat: { top: 420, bottom: 440 } },
 }
@@ -27,21 +32,27 @@ const MOBILE_PORTRAIT_MAP = {
   worldHeight: 1448,
   panEnabled: true,
   scaleMode: 'cover',
-  zoom: 1.35,
+  zoom: 1.15,
   verticalAnchor: 'top',
   initialScroll: 'left',
   image: '/kios-animation-background-mobile.png',
+  kioskOrder: [
+    'Ayam Geybok', 'Ayam Bakar Ojo Lali Tomang', 'Kantin Sahera Pak Kirno', 'Sate Bang Dopir',
+    'Bakso & Soto Larissa Bahari', 'Nasi Goreng Namura', 'Nasi Goreng Pakde Har', 'Cemilan Mama Boyen',
+    'Dkriuk Tanjung Gedong', 'Chicken Dinner', 'Ayam Dedy Jaya Bang Bestie', 'Mie Yamin Samping Untar',
+    'Crisbar Ayam Crispy Bakar', 'RM Sakato Jaya', 'Kedai Ayam 23', 'Kedai Nurlela', 'Soto Tangkar Imam',
+  ],
   hotspots: [
-    [45, 355, 150, 220], [195, 345, 145, 230], [340, 345, 150, 230],
-    [490, 350, 150, 225], [640, 350, 155, 225], [795, 350, 145, 225],
-    [940, 345, 146, 230], [275, 1000, 140, 235], [415, 1000, 140, 240],
-    [555, 1000, 140, 240], [695, 985, 125, 245], [820, 985, 130, 245],
-    [950, 985, 136, 245], [140, 990, 135, 240], [0, 985, 140, 245],
+    [28, 360, 142, 198], [172, 352, 122, 204], [294, 352, 126, 204], [420, 356, 122, 198],
+    [542, 350, 132, 205], [674, 350, 122, 205], [800, 352, 122, 202], [920, 352, 146, 205],
+    [16, 810, 132, 200], [150, 812, 132, 198], [284, 812, 136, 198], [420, 812, 126, 198],
+    [548, 808, 134, 204], [682, 806, 128, 206], [810, 808, 132, 204], [942, 806, 136, 206],
+    [14, 1020, 166, 190],
   ],
   road: {
     student: { top: 650, bottom: 710 },
     riders: [750, 790],
-    cat: { top: 830, bottom: 880 },
+    cat: { top: 710, bottom: 740 },
   },
 }
 const STUDENTS = [
@@ -168,7 +179,10 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
 
     createHotspots() {
       const hotspots = map.hotspots ?? STALL_HOTSPOTS
-      kiosks.slice(0, hotspots.length).forEach((kiosk, index) => {
+      const orderedKiosks = map.kioskOrder
+        ? map.kioskOrder.map((name) => kiosks.find((kiosk) => kiosk.name === name)).filter(Boolean)
+        : kiosks
+      orderedKiosks.slice(0, hotspots.length).forEach((kiosk, index) => {
         const [x, y, width, height] = hotspots[index]
         const hitArea = this.add.rectangle((x + width / 2) * this.mapScaleX, (y + height / 2) * this.mapScaleY, width * this.mapScaleX, height * this.mapScaleY, 0xffffff, 0.001)
           .setDepth(5).setInteractive({ useHandCursor: true })

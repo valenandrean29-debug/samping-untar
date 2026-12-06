@@ -169,6 +169,30 @@ const kiosks = [
     menuSummary: 'Ayam goreng · Ayam geprek · Rice box · Camilan',
     menuHref: '/dkriuk-tanjung-gedong',
   },
+  {
+    name: 'Cemilan Mama Boyen',
+    categories: ['Menu beragam'],
+    whatsappNumber: '+62 813-9802-0989',
+    image: '/cemilan-mama-boyen-pixel.png',
+    foodImage: '/food-cemilan-mama-boyen.png',
+    foodAlt: 'Risol matcha berbalut remah hijau dengan isian keju lumer',
+    alt: 'Ilustrasi pixel-art kios Cemilan Mama Boyen dengan etalase aneka gorengan',
+    description: 'Cemilan Mama Boyen menyediakan aneka gorengan, dimsum, tahu, dan risol dengan pilihan isian gurih serta manis.',
+    menuSummary: 'Aneka gorengan · Dimsum · Tahu · Risol',
+    menuHref: '/cemilan-mama-boyen',
+  },
+  {
+    name: 'Soto Tangkar Imam',
+    categories: ['Bakso & soto', 'Sate'],
+    whatsappNumber: '+62 813-9018-3346',
+    image: '/soto-tangkar-imam-pixel.png',
+    foodImage: '/food-soto-tangkar-imam.png',
+    foodAlt: 'Semangkuk soto tangkar berkuah rempah dengan nasi putih di piring',
+    alt: 'Ilustrasi pixel-art kios Soto Tangkar Imam dengan panci soto dan etalase',
+    description: 'Soto Tangkar Imam menyajikan soto tangkar khas Betawi, sate kuah, dan nasi.',
+    menuSummary: 'Soto tangkar · Sate kuah · Nasi',
+    menuHref: '/soto-tangkar-imam',
+  },
 ]
 
 const kioskCategories = [
@@ -215,6 +239,8 @@ function getOrderHref(kiosk) {
     'Crisbar Ayam Crispy Bakar': '/crisbar',
     'Kedai Ayam 23': '/kedai-ayam-23',
     'Kedai Nurlela': '/kedai-nurlela',
+    'Cemilan Mama Boyen': '/cemilan-mama-boyen',
+    'Soto Tangkar Imam': '/soto-tangkar-imam',
   }
   return formPages[kiosk.name] || getWhatsAppUrl(kiosk)
 }
@@ -284,6 +310,14 @@ function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
             </a>
           ) : kiosk.name === 'Kedai Nurlela' ? (
             <a className="kios-card__button kios-card__button--primary" href="/kedai-nurlela">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Cemilan Mama Boyen' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/cemilan-mama-boyen">
+              Pesan Sekarang <span aria-hidden="true">↗</span>
+            </a>
+          ) : kiosk.name === 'Soto Tangkar Imam' ? (
+            <a className="kios-card__button kios-card__button--primary" href="/soto-tangkar-imam">
               Pesan Sekarang <span aria-hidden="true">↗</span>
             </a>
           ) : whatsappUrl ? (

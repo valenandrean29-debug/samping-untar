@@ -12,6 +12,7 @@ const ALLOWED_KIOSKS = new Set([
   "ayam-dedy-jaya",
   "ayam-geybok",
   "chicken-dinner",
+  "cemilan-mama-boyen",
   "crisbar",
   "dkriuk-tanjung-gedong",
   "kedai-ayam-23",
@@ -23,6 +24,7 @@ const ALLOWED_KIOSKS = new Set([
   "nasi-goreng-pakde-har",
   "kantin-sahera-pak-kirno",
   "sate-bang-dopir",
+  "soto-tangkar-imam",
 ]);
 
 async function hasValidImageSignature(file: File) {

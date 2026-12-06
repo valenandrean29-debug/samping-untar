@@ -16,6 +16,8 @@ import AyamDedyJayaOrderPage from './AyamDedyJayaOrderPage'
 import CrisbarOrderPage from './CrisbarOrderPage'
 import KedaiAyam23OrderPage from './KedaiAyam23OrderPage'
 import KedaiNurlelaOrderPage from './KedaiNurlelaOrderPage'
+import CemilanMamaBoyenOrderPage from './CemilanMamaBoyenOrderPage'
+import SotoTangkarImamOrderPage from './SotoTangkarImamOrderPage'
 
 function App() {
   if (window.location.pathname.replace(/\/$/, '') === '/animasi') {
@@ -63,6 +65,12 @@ function App() {
   }
   if (window.location.pathname.replace(/\/$/, '') === '/kedai-nurlela') {
     return <KedaiNurlelaOrderPage />
+  }
+  if (window.location.pathname.replace(/\/$/, '') === '/cemilan-mama-boyen') {
+    return <CemilanMamaBoyenOrderPage />
+  }
+  if (window.location.pathname.replace(/\/$/, '') === '/soto-tangkar-imam') {
+    return <SotoTangkarImamOrderPage />
   }
 
   return (
