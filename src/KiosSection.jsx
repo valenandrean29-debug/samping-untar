@@ -7,6 +7,7 @@ const kiosks = [
   // Isi whatsappNumber tiap kios dengan nomor pemiliknya (format 08... atau +62...).
   {
     name: 'Ayam Geybok',
+    categories: ['Ayam'],
     whatsappNumber: '+62 856-7499-238',
     image: '/ayam-geybok-pixel.png',
     foodImage: '/food-ayam-geybok.png',
@@ -18,6 +19,7 @@ const kiosks = [
   },
   {
     name: 'Ayam Bakar Ojo Lali Tomang',
+    categories: ['Ayam'],
     whatsappNumber: '+62 817-4807-745',
     image: '/ayam-bakar-ojo-lali-pixel.png',
     foodImage: '/food-ayam-ojolali.png',
@@ -29,6 +31,7 @@ const kiosks = [
   },
   {
     name: 'Kantin Sahera Pak Kirno',
+    categories: ['Ayam', 'Bakso & soto', 'Menu beragam'],
     whatsappNumber: '+62 812-1846-5155',
     image: '/kantin-sahera-pak-kirno-pixel.png',
     foodImage: '/food-kantin-sahera.png',
@@ -40,6 +43,7 @@ const kiosks = [
   },
   {
     name: 'Sate Bang Dopir',
+    categories: ['Sate'],
     whatsappNumber: '083171936128',
     image: '/sate-bang-dopir-pixel.png',
     foodImage: '/food-sate-bang-dopir.png',
@@ -51,6 +55,7 @@ const kiosks = [
   },
   {
     name: 'Bakso & Soto Larissa Bahari',
+    categories: ['Bakso & soto'],
     whatsappNumber: '+62 878-9303-1472',
     image: '/bakso-soto-larissa-bahari-pixel.png',
     foodImage: '/food-bakso-soto-larissa-bahari.png',
@@ -60,6 +65,7 @@ const kiosks = [
   },
   {
     name: 'Nasi Goreng Namura',
+    categories: ['Nasi & nasi goreng'],
     whatsappNumber: '+62 895-4135-28767',
     image: '/nasi-goreng-namura-pixel.png',
     foodImage: '/food-nasi-goreng-namura.png',
@@ -69,6 +75,7 @@ const kiosks = [
   },
   {
     name: 'Nasi Goreng Pakde Har',
+    categories: ['Nasi & nasi goreng', 'Mie'],
     whatsappNumber: '+62 878-1213-4731',
     image: '/nasi-goreng-pakde-har-pixel.png',
     foodImage: '/food-nasi-goreng-pakde-har.png',
@@ -80,6 +87,7 @@ const kiosks = [
   },
   {
     name: 'Ayam Dedy Jaya Bang Bestie',
+    categories: ['Ayam'],
     whatsappNumber: '0819-3126-6681',
     image: '/ayam-dedy-jaya-bang-bestie-pixel.png',
     foodImage: '/food-ayam-dedy-jaya-bang-bestie.png',
@@ -89,6 +97,7 @@ const kiosks = [
   },
   {
     name: 'Mie Yamin Samping Untar',
+    categories: ['Mie'],
     whatsappNumber: '+62 821-1250-7867',
     image: '/mie-yamin-samping-untar-1-pixel.png',
     foodImage: '/food-mie-yamin-samping-untar.png',
@@ -98,6 +107,7 @@ const kiosks = [
   },
   {
     name: 'Crisbar Ayam Crispy Bakar',
+    categories: ['Ayam'],
     whatsappNumber: '0821-2121-4145',
     image: '/crisbar-pixel.png',
     foodImage: '/food-crisbar-ayam-crispy-bakar.png',
@@ -107,6 +117,7 @@ const kiosks = [
   },
   {
     name: 'RM Sakato Jaya',
+    categories: ['Masakan Padang'],
     whatsappNumber: '+62 856-9738-9664',
     image: '/rm-sakato-jaya-pixel.png',
     foodImage: '/food-rm-sakato-jaya.png',
@@ -116,6 +127,7 @@ const kiosks = [
   },
   {
     name: 'Kedai Ayam 23',
+    categories: ['Ayam'],
     whatsappNumber: '+62 858 1799 9170',
     image: '/kedai-ayam-23-pixel.png',
     foodImage: '/food-kedai-ayam-23.png',
@@ -125,6 +137,7 @@ const kiosks = [
   },
   {
     name: 'Kedai Nurlela',
+    categories: ['Ayam', 'Bakso & soto', 'Mie', 'Nasi & nasi goreng', 'Menu beragam'],
     whatsappNumber: '+62 895-3914-51895',
     image: '/kedai-nurlela-pixel.png',
     foodImage: '/kedai-nurlela-pixel.png',
@@ -134,6 +147,7 @@ const kiosks = [
   },
   {
     name: 'Chicken Dinner',
+    categories: ['Ayam'],
     whatsappNumber: '+62 821-1250-7867',
     image: '/chicken-dinner-pixel.png',
     foodImage: '/food-chicken-dinner.png',
@@ -145,6 +159,7 @@ const kiosks = [
   },
   {
     name: 'Dkriuk Tanjung Gedong',
+    categories: ['Ayam'],
     whatsappNumber: '+62 812-2568-0134',
     image: '/dkriuk-pixel.png',
     foodImage: '/food-dkriuk-tanjung-gedong.png',
@@ -154,6 +169,16 @@ const kiosks = [
     menuSummary: 'Ayam goreng · Ayam geprek · Rice box · Camilan',
     menuHref: '/dkriuk-tanjung-gedong',
   },
+]
+
+const kioskCategories = [
+  'Ayam',
+  'Nasi & nasi goreng',
+  'Bakso & soto',
+  'Sate',
+  'Mie',
+  'Masakan Padang',
+  'Menu beragam',
 ]
 
 const animationKiosks = kiosks
@@ -290,6 +315,7 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
   const [isDragging, setIsDragging] = useState(false)
   const [carouselWidth, setCarouselWidth] = useState(1024)
   const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('Semua kategori')
   const [searchOpen, setSearchOpen] = useState(false)
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0)
   const closeButtonRef = useRef(null)
@@ -335,14 +361,18 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
   }
 
   const normalizedSearchTerm = normalizeSearchText(searchTerm)
-  const suggestions = normalizedSearchTerm
+  const filteredKiosks = selectedCategory === 'Semua kategori'
     ? kiosks.map((kiosk, index) => ({ kiosk, index }))
+    : kiosks.map((kiosk, index) => ({ kiosk, index })).filter(({ kiosk }) => kiosk.categories.includes(selectedCategory))
+  const suggestions = normalizedSearchTerm
+    ? filteredKiosks
       .filter(({ kiosk }) => normalizeSearchText(`${kiosk.name} ${kiosk.description}`).includes(normalizedSearchTerm))
       .slice(0, 6)
     : []
 
   const chooseKioskSuggestion = (index) => {
-    setActiveKioskIndex(index)
+    const carouselIndex = filteredKiosks.findIndex((item) => item.index === index)
+    setActiveKioskIndex(Math.max(0, carouselIndex))
     setSearchTerm('')
     setSearchOpen(false)
     searchInputRef.current?.blur()
@@ -380,14 +410,16 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
     return () => observer.disconnect()
   }, [viewMode])
 
-  const carouselStepAngle = 360 / kiosks.length
+  const isCompactCarousel = filteredKiosks.length <= 2
+  const carouselStepAngle = isCompactCarousel ? 0 : 360 / filteredKiosks.length
   const carouselCardWidth = Math.min(carouselWidth * 0.76, 430)
-  const carouselRadius = carouselCardWidth / (2 * Math.tan(Math.PI / kiosks.length))
+  const carouselRadius = isCompactCarousel ? 0 : carouselCardWidth / (2 * Math.tan(Math.PI / filteredKiosks.length))
   const swipeDistance = Math.max(70, carouselWidth * 0.14)
-  const ringAngle = -activeKioskIndex * carouselStepAngle + dragX / swipeDistance * carouselStepAngle
+  const ringAngle = isCompactCarousel ? 0 : -activeKioskIndex * carouselStepAngle + dragX / swipeDistance * carouselStepAngle
+  const carouselKiosks = isCompactCarousel ? [filteredKiosks[activeKioskIndex]] : filteredKiosks
 
-  const showPreviousKiosk = () => setActiveKioskIndex((index) => (index - 1 + kiosks.length) % kiosks.length)
-  const showNextKiosk = () => setActiveKioskIndex((index) => (index + 1) % kiosks.length)
+  const showPreviousKiosk = () => setActiveKioskIndex((index) => (index - 1 + filteredKiosks.length) % filteredKiosks.length)
+  const showNextKiosk = () => setActiveKioskIndex((index) => (index + 1) % filteredKiosks.length)
   const handleCarouselKeyDown = (event) => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault()
@@ -414,7 +446,7 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
     if (Math.abs(distance) > 55) {
       const requestedSteps = Math.round(-distance / swipeDistance)
       const steps = Math.max(-4, Math.min(4, requestedSteps || (distance < 0 ? 1 : -1)))
-      setActiveKioskIndex((index) => (index + steps + kiosks.length) % kiosks.length)
+      setActiveKioskIndex((index) => (index + steps + filteredKiosks.length) % filteredKiosks.length)
     }
     pointerDrag.current = null
     setDragX(0)
@@ -501,6 +533,30 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
             </div>
           )}
         </div>}
+        {!fullscreen && viewMode !== 'animation' && (
+          <div className="kios-category-filter" role="group" aria-label="Filter kategori kios">
+            <p className="kios-category-filter__label">Kategori makanan</p>
+            <div className="kios-category-filter__options">
+              {['Semua kategori', ...kioskCategories].map((category) => (
+                <button
+                  className={`kios-category-filter__option${selectedCategory === category ? ' is-active' : ''}`}
+                  key={category}
+                  type="button"
+                  aria-pressed={selectedCategory === category}
+                  onClick={() => {
+                    setSelectedCategory(category)
+                    setActiveKioskIndex(0)
+                  }}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+            <p className="kios-category-filter__count" aria-live="polite">
+              {filteredKiosks.length} kios ditampilkan
+            </p>
+          </div>
+        )}
         <div className="kios-view-switch" role="tablist" aria-label="Pilih tampilan daftar kios" onKeyDown={(event) => {
           if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
             event.preventDefault()
@@ -524,8 +580,8 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
         </div>
         {viewMode === 'grid' ? (
           <div className="kios-grid" id="kios-grid-panel" role="tabpanel" aria-labelledby="kios-grid-tab">
-            {kiosks.map((kiosk, index) => <KiosCard key={kiosk.name} kiosk={kiosk} onAbout={setSelectedKiosk} cardId={`kios-card-${index}`} />)}
-            <article className="kios-card kios-card--coming-soon" aria-label="Kios lainnya segera hadir">
+            {filteredKiosks.map(({ kiosk, index }) => <KiosCard key={kiosk.name} kiosk={kiosk} onAbout={setSelectedKiosk} cardId={`kios-card-${index}`} />)}
+            {selectedCategory === 'Semua kategori' && <article className="kios-card kios-card--coming-soon" aria-label="Kios lainnya segera hadir">
               <div className="kios-card__image-frame kios-card__image-frame--coming-soon" aria-hidden="true">
                 <span className="coming-soon__spark coming-soon__spark--one">✦</span>
                 <span className="coming-soon__tile coming-soon__tile--one">?</span>
@@ -539,13 +595,13 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
                   Bagikan Kios <span aria-hidden="true">↗</span>
                 </a>
               </div>
-            </article>
+            </article>}
           </div>
         ) : viewMode === 'carousel' ? (
           <div className="kios-carousel-panel" id="kios-carousel-panel" role="tabpanel" aria-labelledby="kios-carousel-tab">
             <div ref={carouselRef} className={`kios-carousel ${isDragging ? 'is-dragging' : ''}`} role="region" aria-roledescription="carousel" tabIndex={0} aria-label="Carousel kios. Klik dan tahan kartu lalu geser untuk memutar." style={{ '--carousel-back': `${-carouselRadius}px`, '--carousel-card-width': `${carouselCardWidth}px`, '--ring-angle': `${ringAngle}deg` }} onKeyDown={handleCarouselKeyDown} onPointerDown={handleCarouselPointerDown} onPointerMove={handleCarouselPointerMove} onPointerUp={finishCarouselDrag} onPointerCancel={finishCarouselDrag}>
               <div className="kios-carousel__ring">
-                {kiosks.map((kiosk, index) => (
+                {carouselKiosks.map(({ kiosk }, index) => (
                   <div className={`kios-carousel__slide ${index === activeKioskIndex ? 'is-active' : ''}`} key={kiosk.name} role="group" aria-roledescription="slide" aria-label={`${kiosk.name}${index === activeKioskIndex ? ', di tengah' : ''}`} style={{ '--card-angle': `${index * carouselStepAngle}deg`, '--carousel-radius': `${carouselRadius}px` }}>
                     <KiosCard kiosk={kiosk} onAbout={setSelectedKiosk} cardClassName="kios-card--carousel" />
                   </div>
@@ -553,7 +609,7 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
               </div>
             </div>
             <div className="kios-carousel__controls">
-              <p aria-live="polite"><strong>{activeKioskIndex + 1}</strong> / {kiosks.length} · {kiosks[activeKioskIndex].name}</p>
+              <p aria-live="polite"><strong>{activeKioskIndex + 1}</strong> / {filteredKiosks.length} · {filteredKiosks[activeKioskIndex].kiosk.name}</p>
             </div>
             <p className="kios-carousel__hint">Klik dan tahan kartu, lalu geser ke kanan atau kiri. Di layar sentuh, cukup swipe kartunya.</p>
           </div>

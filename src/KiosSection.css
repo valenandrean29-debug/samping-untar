@@ -33,6 +33,15 @@
 .kios-search__suggestion-enter { margin-left: auto; color: #967a75; }
 .kios-search__empty { margin: 0; padding: .8rem; font-family: 'VT323', monospace; font-size: 1.2rem; }
 
+.kios-category-filter { width: min(100%, 54rem); margin: 0 auto 1.5rem; text-align: center; }
+.kios-category-filter__label { margin: 0 0 .55rem; color: var(--kios-red); font-family: 'VT323', monospace; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; }
+.kios-category-filter__options { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.kios-category-filter__option { min-height: 2.65rem; padding: .5rem .75rem; border: 2px solid var(--kios-ink); border-radius: .25rem; background: var(--kios-paper); box-shadow: 3px 3px 0 var(--kios-ink); color: var(--kios-ink); font-family: 'VT323', monospace; font-size: 1.25rem; cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease; }
+.kios-category-filter__option:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--kios-ink); background: #fff0d2; }
+.kios-category-filter__option.is-active { background: var(--kios-red); color: #fff4df; }
+.kios-category-filter__option:focus-visible { outline: 3px solid var(--kios-gold); outline-offset: 3px; }
+.kios-category-filter__count { margin: .65rem 0 0; color: #725052; font-family: 'VT323', monospace; font-size: 1.15rem; }
+
 .kios-animation-loading { position: relative; display: grid; width: 100%; min-height: 12rem; aspect-ratio: 16 / 9; place-items: center; overflow: hidden; border: 3px solid var(--kios-ink); border-radius: .35rem; background: #f4d69f url('/kios-samping-untar-12.png') center / cover no-repeat; box-shadow: 5px 5px 0 var(--kios-ink); }
 .kios-animation-loading::before { position: absolute; inset: 0; background: rgb(255 244 223 / 38%); content: ''; }
 .kios-animation-loading__card { position: relative; display: flex; max-width: calc(100% - 2rem); align-items: center; gap: .7rem; padding: .8rem 1rem; border: 3px solid var(--kios-ink); background: var(--kios-paper); box-shadow: 4px 4px 0 var(--kios-ink); color: var(--kios-ink); font-family: 'VT323', monospace; font-size: clamp(1.25rem, 3vw, 1.7rem); text-align: center; }
@@ -130,6 +139,9 @@
   .kios-section__description { max-width: 25rem; margin-inline: auto; font-size: 1.45rem; }
   .kios-search { margin-bottom: 1.6rem; }
   .kios-search__input { font-size: 1.2rem; }
+  .kios-category-filter { margin-bottom: 1.25rem; }
+  .kios-category-filter__options { gap: .4rem; }
+  .kios-category-filter__option { min-height: 2.45rem; padding: .4rem .55rem; font-size: 1.15rem; }
   .kios-grid { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
   .kios-card { box-shadow: 5px 5px 0 rgb(87 39 42 / 90%); }
   .kios-card--coming-soon { grid-column: auto; width: 100%; }
