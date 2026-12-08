@@ -8,6 +8,15 @@
 .kios-animation__canvas canvas { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; image-rendering: pixelated; }
 .kios-animation__canvas canvas { cursor: grab; }
 .kios-animation__canvas canvas:active { cursor: grabbing; }
+.kios-animation__mini-player { position: absolute; z-index: 3; top: .75rem; right: .75rem; display: flex; width: 270px; max-width: calc(100% - 1.5rem); min-height: 62px; align-items: center; gap: .55rem; padding: .35rem .45rem; border: 3px solid #57272a; background: rgb(255 244 223 / 94%); box-shadow: 3px 3px 0 #57272a; color: #57272a; }
+.kios-animation__mini-player-art { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 2px solid #57272a; background: repeating-linear-gradient(135deg, #f2c264 0 6px, #ffedc9 6px 12px); color: #9c2031; font-size: 1.5rem; }
+.kios-animation__mini-player-track { display: grid; min-width: 0; flex: 1 1 auto; gap: .08rem; }
+.kios-animation__mini-player-label { color: #9c2031; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: .4rem; }
+.kios-animation__mini-player-track strong { overflow: hidden; color: #57272a; font-family: 'VT323', monospace; font-size: 1.1rem; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
+.kios-animation__mini-player-track > span:last-child { overflow: hidden; color: #795c50; font-family: Arial, sans-serif; font-size: .58rem; text-overflow: ellipsis; white-space: nowrap; }
+.kios-animation__mini-player-toggle { display: grid; width: 2rem; height: 2rem; flex: 0 0 2rem; place-items: center; border: 2px solid #57272a; border-radius: 50%; background: #f2c264; color: #57272a; font-size: .8rem; cursor: pointer; }
+.kios-animation__mini-player-toggle:disabled { background: #e3d5bd; color: #8b8071; cursor: not-allowed; }
+.kios-animation__mini-player-toggle:focus-visible { outline: 3px solid #9c2031; outline-offset: 2px; }
 .kios-animation-panel.is-mobile .kios-animation__canvas,
 .kios-animation-panel.is-mobile .kios-animation__canvas canvas { aspect-ratio: 3 / 5; }
 .kios-animation__frame.is-loading .kios-animation__canvas { visibility: hidden; }
@@ -40,6 +49,9 @@
   .kios-animation__frame { border-width: 3px; box-shadow: 5px 5px 0 rgb(87 39 42 / 88%); }
   .kios-animation__toolbar { gap: .55rem; margin-bottom: .6rem; }
   .kios-animation__notice { gap: .35rem; padding: .35rem .45rem; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .kios-animation__mini-player { top: .45rem; right: .45rem; width: min(72vw, 270px); max-width: calc(100% - .9rem); min-height: 56px; }
+  .kios-animation__mini-player-art { width: 36px; height: 36px; flex-basis: 36px; }
+  .kios-animation__mini-player-track strong { font-size: 1rem; }
 }
 
 @keyframes kios-pixel-pulse {

@@ -2,6 +2,85 @@ import { useEffect, useRef, useState } from 'react'
 import Phaser from 'phaser'
 import './KiosAnimation.css'
 
+const ANIMATION_MUSIC_TRACK = {
+  title: 'Seberapa Pantas',
+  artist: 'Sheila On 7',
+  src: '/audio/seberapa-pantas.mp3',
+}
+
+let activeAnimationAudio = null
+
+function AnimationMusicPlayer() {
+  const audioRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return undefined
+    let isMounted = true
+    if (activeAnimationAudio && activeAnimationAudio !== audio) {
+      activeAnimationAudio.pause()
+      activeAnimationAudio.currentTime = 0
+    }
+    activeAnimationAudio = audio
+    audio.currentTime = 0
+    audio.play().catch(() => {
+      if (isMounted) setIsPlaying(false)
+    })
+    return () => {
+      isMounted = false
+      audio.pause()
+      audio.currentTime = 0
+      if (activeAnimationAudio === audio) activeAnimationAudio = null
+    }
+  }, [])
+
+  const togglePlayback = async () => {
+    if (!ANIMATION_MUSIC_TRACK.src || !audioRef.current) return
+    if (audioRef.current.paused) {
+      try {
+        await audioRef.current.play()
+      } catch {
+        setIsPlaying(false)
+      }
+    } else {
+      audioRef.current.pause()
+    }
+  }
+
+  return (
+    <div className="kios-animation__mini-player" aria-label="Pemutar musik animasi">
+      <span className="kios-animation__mini-player-art" aria-hidden="true">♫</span>
+      <span className="kios-animation__mini-player-track">
+        <span className="kios-animation__mini-player-label">SOUNDTRACK KIOS</span>
+        <strong>{ANIMATION_MUSIC_TRACK.title}</strong>
+        <span>{ANIMATION_MUSIC_TRACK.src ? ANIMATION_MUSIC_TRACK.artist : `${ANIMATION_MUSIC_TRACK.artist} · audio belum tersedia`}</span>
+      </span>
+      <button
+        className="kios-animation__mini-player-toggle"
+        type="button"
+        onClick={togglePlayback}
+        disabled={!ANIMATION_MUSIC_TRACK.src}
+        aria-label={isPlaying ? 'Jeda musik' : 'Putar musik'}
+        title={ANIMATION_MUSIC_TRACK.src ? (isPlaying ? 'Jeda musik' : 'Putar musik') : 'File audio belum tersedia'}
+      >
+        <span aria-hidden="true">{isPlaying ? 'Ⅱ' : '▶'}</span>
+      </button>
+      {ANIMATION_MUSIC_TRACK.src && (
+        <audio
+          ref={audioRef}
+          src={ANIMATION_MUSIC_TRACK.src}
+          loop
+          preload="auto"
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
+        />
+      )}
+    </div>
+  )
+}
+
 const LANDSCAPE_MAP = {
   width: 1287,
   height: 724,
@@ -518,6 +597,7 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
         </div>
         <div className={`kios-animation__frame${isLoading ? ' is-loading' : ''}`}>
           <div className="kios-animation__canvas" ref={mountRef} aria-label="Jalan kios pixel. Klik area kios untuk membuka kartu kios." />
+          <AnimationMusicPlayer />
           {isLoading && (
             <div className="kios-animation__loading" role="status" aria-live="polite">
               <div className="kios-animation__loading-card">
