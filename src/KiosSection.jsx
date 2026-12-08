@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './KiosSection.css'
+import KioskReviews from './KioskReviews'
+import { getKioskSlug, loadKioskReviewSummaries } from './kioskReviewsApi'
 
 const KiosAnimation = lazy(() => import('./KiosAnimation'))
 
@@ -245,7 +247,7 @@ function getOrderHref(kiosk) {
   return formPages[kiosk.name] || getWhatsAppUrl(kiosk)
 }
 
-function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
+function KiosCard({ kiosk, onAbout, onOpenReviews, onGiveRating, cardClassName = '', cardId, reviewSummary, reviewSummaryStatus }) {
   const whatsappUrl = getWhatsAppUrl(kiosk)
 
   return (
@@ -255,6 +257,15 @@ function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
       </div>
       <div className="kios-card__body">
         <h3 className="kios-card__name">{kiosk.name}</h3>
+        <div className="kios-card__rating-row">
+          <button className="kios-card__rating" type="button" onClick={() => onOpenReviews(kiosk)} aria-label={reviewSummary?.count ? `Lihat rating ${reviewSummary.average.toFixed(1)} dari 5 dan ${reviewSummary.count} ulasan` : 'Lihat ulasan kios'}>
+            <span className="kios-card__rating-stars" aria-hidden="true">{reviewSummary?.count ? `${'★'.repeat(Math.round(reviewSummary.average))}${'☆'.repeat(5 - Math.round(reviewSummary.average))}` : '☆☆☆☆☆'}</span>
+            {reviewSummary?.count
+              ? <span>{reviewSummary.average.toFixed(1)} · {reviewSummary.count} ulasan</span>
+              : <span>{reviewSummaryStatus === 'loading' ? 'Memuat rating…' : reviewSummaryStatus === 'error' ? 'Rating tidak tersedia' : 'Belum ada rating'}</span>}
+          </button>
+          <button className="kios-card__rate-button" type="button" onClick={() => onGiveRating(kiosk)}>Berikan Rating</button>
+        </div>
         <div className="kios-card__actions">
           {kiosk.name === 'Ayam Bakar Ojo Lali Tomang' ? (
             <a className="kios-card__button kios-card__button--primary" href="/ojolali">
@@ -340,6 +351,9 @@ function KiosCard({ kiosk, onAbout, cardClassName = '', cardId }) {
 
 function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex }) {
   const [selectedKiosk, setSelectedKiosk] = useState(null)
+  const [reviewDialog, setReviewDialog] = useState(null)
+  const [reviewSummaries, setReviewSummaries] = useState({})
+  const [reviewSummaryStatus, setReviewSummaryStatus] = useState('loading')
   const [viewMode, setViewMode] = useState(() => initialViewMode ?? (new URLSearchParams(window.location.search).get('view') === 'carousel' ? 'carousel' : 'grid'))
   const [activeKioskIndex, setActiveKioskIndex] = useState(() => {
     const requestedIndex = initialKioskIndex ?? Number(new URLSearchParams(window.location.search).get('kiosk'))
@@ -353,9 +367,26 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
   const [searchOpen, setSearchOpen] = useState(false)
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0)
   const closeButtonRef = useRef(null)
+  const reviewCloseButtonRef = useRef(null)
   const pointerDrag = useRef(null)
   const carouselRef = useRef(null)
   const searchInputRef = useRef(null)
+
+  useEffect(() => {
+    let cancelled = false
+    loadKioskReviewSummaries()
+      .then((summaries) => {
+        if (cancelled) return
+        setReviewSummaries(summaries)
+        setReviewSummaryStatus('loaded')
+      })
+      .catch(() => {
+        if (cancelled) return
+        setReviewSummaries({})
+        setReviewSummaryStatus('error')
+      })
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     if (!fullscreen) return undefined
@@ -488,18 +519,22 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
   }
 
   useEffect(() => {
-    if (!selectedKiosk) return undefined
+    if (!selectedKiosk && !reviewDialog) return undefined
     const previousFocus = document.activeElement
-    closeButtonRef.current?.focus()
+    if (reviewDialog) reviewCloseButtonRef.current?.focus()
+    else closeButtonRef.current?.focus()
     const handleEscape = (event) => {
-      if (event.key === 'Escape') setSelectedKiosk(null)
+      if (event.key === 'Escape') {
+        if (reviewDialog) setReviewDialog(null)
+        else setSelectedKiosk(null)
+      }
     }
     window.addEventListener('keydown', handleEscape)
     return () => {
       window.removeEventListener('keydown', handleEscape)
       previousFocus?.focus?.()
     }
-  }, [selectedKiosk])
+  }, [selectedKiosk, reviewDialog])
 
   return (
     <section className={`kios-section${fullscreen ? ' kios-section--fullscreen' : ''}`} id="kios" aria-labelledby={fullscreen ? undefined : 'kios-heading'} aria-label={fullscreen ? 'Tampilan animasi kios' : undefined}>
@@ -614,7 +649,7 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
         </div>
         {viewMode === 'grid' ? (
           <div className="kios-grid" id="kios-grid-panel" role="tabpanel" aria-labelledby="kios-grid-tab">
-            {filteredKiosks.map(({ kiosk, index }) => <KiosCard key={kiosk.name} kiosk={kiosk} onAbout={setSelectedKiosk} cardId={`kios-card-${index}`} />)}
+            {filteredKiosks.map(({ kiosk, index }) => <KiosCard key={kiosk.name} kiosk={kiosk} onAbout={setSelectedKiosk} onOpenReviews={(selected) => setReviewDialog({ kiosk: selected, mode: 'reviews' })} onGiveRating={(selected) => setReviewDialog({ kiosk: selected, mode: 'form' })} cardId={`kios-card-${index}`} reviewSummary={reviewSummaries[getKioskSlug(kiosk)]} reviewSummaryStatus={reviewSummaryStatus} />)}
             {selectedCategory === 'Semua kategori' && <article className="kios-card kios-card--coming-soon" aria-label="Kios lainnya segera hadir">
               <div className="kios-card__image-frame kios-card__image-frame--coming-soon" aria-hidden="true">
                 <span className="coming-soon__spark coming-soon__spark--one">✦</span>
@@ -637,7 +672,7 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
               <div className="kios-carousel__ring">
                 {carouselKiosks.map(({ kiosk }, index) => (
                   <div className={`kios-carousel__slide ${index === activeKioskIndex ? 'is-active' : ''}`} key={kiosk.name} role="group" aria-roledescription="slide" aria-label={`${kiosk.name}${index === activeKioskIndex ? ', di tengah' : ''}`} style={{ '--card-angle': `${index * carouselStepAngle}deg`, '--carousel-radius': `${carouselRadius}px` }}>
-                    <KiosCard kiosk={kiosk} onAbout={setSelectedKiosk} cardClassName="kios-card--carousel" />
+                    <KiosCard kiosk={kiosk} onAbout={setSelectedKiosk} onOpenReviews={(selected) => setReviewDialog({ kiosk: selected, mode: 'reviews' })} onGiveRating={(selected) => setReviewDialog({ kiosk: selected, mode: 'form' })} cardClassName="kios-card--carousel" reviewSummary={reviewSummaries[getKioskSlug(kiosk)]} reviewSummaryStatus={reviewSummaryStatus} />
                   </div>
                 ))}
               </div>
@@ -705,6 +740,18 @@ function KiosSection({ fullscreen = false, initialViewMode, initialKioskIndex })
               </a>
             )}
             <p className="kios-about__note">Menu dan ketersediaan dapat berubah. Konfirmasi langsung ke kios sebelum memesan.</p>
+          </section>
+        </div>
+      )}
+      {reviewDialog && (
+        <div className="kios-about-backdrop" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setReviewDialog(null)
+        }}>
+          <section className="kios-about kios-about--review-dialog" role="dialog" aria-modal="true" aria-labelledby={`review-title-${getKioskSlug(reviewDialog.kiosk)}`}>
+            <button ref={reviewCloseButtonRef} className="kios-about__close" type="button" aria-label="Tutup rating kios" onClick={() => setReviewDialog(null)}>×</button>
+            <p className="kios-about__eyebrow">Rating pengunjung</p>
+            <h2 className="kios-about__title">{reviewDialog.kiosk.name}</h2>
+            <KioskReviews key={`${getKioskSlug(reviewDialog.kiosk)}-${reviewDialog.mode}`} kiosk={reviewDialog.kiosk} initialMode={reviewDialog.mode} onOpenForm={() => setReviewDialog({ ...reviewDialog, mode: 'form' })} />
           </section>
         </div>
       )}

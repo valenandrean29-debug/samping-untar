@@ -87,6 +87,13 @@
 .kios-card:hover .kios-card__image { transform: scale(1.025); }
 .kios-card__body { padding: clamp(.9rem, 2vw, 1.25rem); }
 .kios-card__name { min-height: 2.8em; margin: 0 0 1rem; color: var(--kios-ink); font-family: 'Press Start 2P', 'Courier New', monospace; font-size: clamp(.72rem, 1.5vw, .95rem); line-height: 1.75; }
+.kios-card__rating-row { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: .45rem; margin: -.45rem 0 .8rem; }
+.kios-card__rating { display: inline-flex; min-width: 0; min-height: 2rem; align-items: center; gap: .4rem; padding: 0; border: 0; background: transparent; color: var(--kios-ink); font-family: 'VT323', monospace; font-size: 1.2rem; text-align: left; cursor: pointer; }
+.kios-card__rating:hover span:last-child { text-decoration: underline; text-underline-offset: .15em; }
+.kios-card__rating:focus-visible, .kios-card__rate-button:focus-visible { outline: 3px solid var(--kios-gold); outline-offset: 2px; }
+.kios-card__rating-stars { flex: 0 0 auto; color: #bd7912; letter-spacing: .04em; }
+.kios-card__rate-button { flex: 0 0 auto; padding: .35rem .48rem; border: 2px solid var(--kios-ink); border-radius: .2rem; background: #ffedc9; box-shadow: 2px 2px 0 #b97a27; color: var(--kios-ink); font-family: 'VT323', monospace; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.kios-card__rate-button:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #b97a27; background: #ffe2a4; }
 .kios-card__actions { display: flex; flex-direction: row; gap: .65rem; }
 .kios-card__button { display: inline-flex; min-width: 0; min-height: 3.1rem; flex: 1 1 0; align-items: center; justify-content: center; gap: .35rem; padding: .55rem .65rem; border: 2px solid var(--kios-ink); border-radius: .3rem; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: clamp(.52rem, 1vw, .66rem); line-height: 1.55; text-align: center; cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease; }
 .kios-card__button--primary { background: var(--kios-red); box-shadow: 3px 3px 0 var(--kios-ink); color: #fff4df; }
@@ -127,6 +134,33 @@
 .kios-about__menu-label { color: var(--kios-red); font-family: 'Press Start 2P', 'Courier New', monospace; font-size: .55rem; line-height: 1.6; text-transform: uppercase; }
 .kios-about__menu-available p { margin: .45rem 0 .6rem; font-family: 'VT323', monospace; font-size: 1.25rem; line-height: 1.2; }
 .kios-about__menu-available a { color: var(--kios-red); font-family: 'VT323', monospace; font-size: 1.2rem; text-underline-offset: .2em; }
+
+.kiosk-reviews { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 3px dashed #d2b58b; }
+.kiosk-reviews__eyebrow { margin: 0 0 .3rem; color: var(--kios-red); font-family: 'VT323', monospace; font-size: 1.25rem; letter-spacing: .06em; text-transform: uppercase; }
+.kiosk-reviews__title { margin: 0 0 .9rem; color: var(--kios-ink); font-family: 'Press Start 2P', 'Courier New', monospace; font-size: .75rem; line-height: 1.7; }
+.kiosk-reviews__state { padding: .7rem; border: 2px dashed #d2b58b; background: #fff7e7; font-family: 'VT323', monospace; font-size: 1.2rem; }
+.kiosk-reviews__list { display: grid; gap: .75rem; }
+.kiosk-review { padding: .8rem; border: 2px solid #d2b58b; background: #fff7e7; }
+.kiosk-review__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; font-family: 'VT323', monospace; font-size: 1.15rem; }
+.kiosk-review__meta time { margin-left: auto; color: #725052; }
+.kiosk-review__stars { color: #bd7912; letter-spacing: .06em; }
+.kiosk-review__text { margin: .55rem 0 0; font-family: 'VT323', monospace; font-size: 1.25rem; line-height: 1.2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.kiosk-review__photos { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; }
+.kiosk-review__photos a { display: block; width: 5.5rem; height: 5.5rem; overflow: hidden; border: 2px solid var(--kios-ink); background: #f5dfb8; }
+.kiosk-review__photos img { width: 100%; height: 100%; object-fit: cover; }
+.kiosk-review-form { display: grid; gap: .8rem; margin-top: 1rem; padding: 1rem; border: 3px solid var(--kios-ink); background: #fff2d8; box-shadow: 4px 4px 0 rgb(87 39 42 / 25%); }
+.kiosk-review-form__title { margin: 0; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: .63rem; line-height: 1.7; }
+.kiosk-review-form__rating { display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; border: 0; }
+.kiosk-review-form__rating legend { margin-right: .45rem; font-family: 'VT323', monospace; font-size: 1.2rem; }
+.kiosk-review-form__rating button { padding: .1rem; border: 0; background: transparent; color: #bd7912; font-size: 1.8rem; cursor: pointer; }
+.kiosk-review-form__field { display: grid; gap: .35rem; font-family: 'VT323', monospace; font-size: 1.15rem; }
+.kiosk-review-form__field input, .kiosk-review-form__field textarea { width: 100%; padding: .55rem; border: 2px solid var(--kios-ink); border-radius: .15rem; background: #fffaf0; color: var(--kios-ink); font: inherit; }
+.kiosk-review-form__field textarea { resize: vertical; }
+.kiosk-review-form__field input:focus-visible, .kiosk-review-form__field textarea:focus-visible, .kiosk-review-form__rating button:focus-visible { outline: 3px solid var(--kios-gold); outline-offset: 2px; }
+.kiosk-review-form__anonymous { display: flex; align-items: center; gap: .5rem; font-family: 'VT323', monospace; font-size: 1.15rem; }
+.kiosk-review-form__files, .kiosk-review-form__message { margin: 0; font-family: 'VT323', monospace; font-size: 1.1rem; overflow-wrap: anywhere; }
+.kiosk-review-form__submit { width: 100%; }
+.kios-about--review-dialog { width: min(100%, 42rem); }
 
 @media (min-width: 1100px) {
   .kios-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

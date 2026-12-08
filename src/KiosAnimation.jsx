@@ -78,7 +78,7 @@ const ROAD_Y_RANGE = {
 
 function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadComplete) {
   return class KiosRoadScene extends Phaser.Scene {
-    constructor() { super('kios-road'); this.walkers = []; this.riders = []; this.hotspotNodes = []; this.hotspotsReady = false; this.meowContext = null; this.dragStart = null }
+    constructor() { super('kios-road'); this.walkers = []; this.riders = []; this.hotspotNodes = []; this.hotspotsReady = false; this.meowContext = null; this.dragStart = null; this.approachInProgress = false }
 
     preload() {
       this.load.on('progress', (progress) => onLoadProgress(Math.round(progress * 100)))
@@ -191,11 +191,67 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         hitArea.on('pointerup', (pointer) => {
           const dragDistance = Math.hypot(pointer.x - pointer.downX, pointer.y - pointer.downY)
           if (map.panEnabled && dragDistance > 8) return
-          onKioskSelect(kiosk)
+          this.sendStudentToKiosk(kiosk, x, y, width, height, onKioskSelect)
         })
         this.hotspotNodes.push(hitArea)
       })
       this.hotspotsReady = true
+    }
+
+    sendStudentToKiosk(kiosk, x, y, width, height, onKioskSelect) {
+      if (this.approachInProgress) return
+
+      const students = this.walkers.filter((walker) => walker.group === 'student' && !walker.isApproaching && !walker.isWaiting)
+      if (students.length === 0) {
+        onKioskSelect(kiosk)
+        return
+      }
+
+      const kioskCenterX = x + width / 2
+      const kioskCenterY = y + height / 2
+      const kioskIsInTopRow = kioskCenterY < (map.worldHeight ?? map.height) / 2
+      const approachY = kioskIsInTopRow ? y + height + 20 : y - 20
+      const worldHeight = map.worldHeight ?? map.height
+      const safeTargetY = Phaser.Math.Clamp(approachY, 24, worldHeight - 24)
+      const camera = this.cameras.main
+      const visibleLeft = camera.scrollX / this.mapScaleX
+      const visibleRight = (camera.scrollX + this.scale.width / camera.zoom) / this.mapScaleX
+      const visibleStudents = students.filter((walker) => walker.x >= visibleLeft && walker.x <= visibleRight)
+      const candidates = visibleStudents.length ? visibleStudents : students
+      const student = candidates.reduce((closest, walker) => {
+        const currentDistance = Phaser.Math.Distance.Between(walker.x, walker.y, kioskCenterX, safeTargetY)
+        const closestDistance = Phaser.Math.Distance.Between(closest.x, closest.y, kioskCenterX, safeTargetY)
+        return currentDistance < closestDistance ? walker : closest
+      })
+
+      this.approachInProgress = true
+      this.pendingApproachWalker = student
+      student.isApproaching = true
+      student.approachKiosk = kiosk
+      student.approachCallback = onKioskSelect
+      student.target = [kioskCenterX, safeTargetY]
+      student.speed = Math.max(student.baseSpeed, 150)
+    }
+
+    resumeAfterKioskDialog() {
+      const walker = this.pendingApproachWalker
+      if (!walker) {
+        this.approachInProgress = false
+        return
+      }
+      if (!walker.sprite.active) {
+        this.pendingApproachWalker = null
+        this.approachInProgress = false
+        return
+      }
+
+      walker.isWaiting = false
+      walker.approachKiosk = null
+      walker.approachCallback = null
+      walker.speed = walker.baseSpeed
+      walker.target = this.randomRoadPoint('student')
+      this.pendingApproachWalker = null
+      this.approachInProgress = false
     }
 
     createAnimations() {
@@ -227,7 +283,8 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         const studentIndex = i % STUDENTS.length
         const sprite = this.add.sprite(x * this.mapScaleX, y * this.mapScaleY, `student-${studentIndex}`).setOrigin(0.5, 0.88).setScale(2 * this.mapScaleX, 2 * this.mapScaleY).setDepth(20 + y / map.height)
         sprite.play(`student-${studentIndex}-down`)
-        this.walkers.push({ sprite, group: 'student', index: studentIndex, direction: 'down', x, y, target: this.randomRoadPoint('student'), speed: 55 + (i % 3) * 8, baseScale: 2 })
+        const speed = 55 + (i % 3) * 8
+        this.walkers.push({ sprite, group: 'student', index: studentIndex, direction: 'down', x, y, target: this.randomRoadPoint('student'), speed, baseSpeed: speed, baseScale: 2 })
       }
       ;['black-cat', 'orange-cat'].forEach((key, i) => {
         const [x, y] = this.randomRoadPoint('cat')
@@ -325,11 +382,28 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
       const step = Math.min(delta / 1000, 0.05)
       this.walkers.forEach((walker) => {
         const { sprite } = walker
-        if (walker.isMeowing) return
+        if (walker.isMeowing || walker.isWaiting) return
         let dx = walker.target[0] - walker.x
         let dy = walker.target[1] - walker.y
         let distance = Math.hypot(dx, dy)
-        if (distance < 16) {
+        if (distance < (walker.isApproaching ? 8 : 16)) {
+          if (walker.isApproaching) {
+            walker.x = walker.target[0]
+            walker.y = walker.target[1]
+            walker.isApproaching = false
+            walker.isWaiting = true
+            sprite.setPosition(walker.x * this.mapScaleX, walker.y * this.mapScaleY)
+            sprite.setDepth(18 + walker.y / map.height * 5)
+            this.time.delayedCall(360, () => {
+              if (!sprite.active) return
+              const selectedKiosk = walker.approachKiosk
+              const selectKiosk = walker.approachCallback
+              // Keep the student at the kiosk while the next page is loading.
+              // If a details dialog opens instead, resume after that dialog closes.
+              selectKiosk?.(selectedKiosk)
+            })
+            return
+          }
           walker.target = this.randomRoadPoint(walker.group)
           dx = walker.target[0] - walker.x
           dy = walker.target[1] - walker.y
@@ -346,7 +420,12 @@ function createKiosScene(kiosks, map, onKioskSelect, onLoadProgress, onLoadCompl
         const safeDistance = Math.max(distance, 0.001)
         const worldWidth = map.worldWidth ?? map.width
         walker.x = Phaser.Math.Clamp(walker.x + (dx / safeDistance) * travel, 24, worldWidth - 24)
-        walker.y = Phaser.Math.Clamp(walker.y + (dy / safeDistance) * travel, lane.top, lane.bottom)
+        const worldHeight = map.worldHeight ?? map.height
+        walker.y = Phaser.Math.Clamp(
+          walker.y + (dy / safeDistance) * travel,
+          walker.isApproaching ? 24 : lane.top,
+          walker.isApproaching ? worldHeight - 24 : lane.bottom,
+        )
         if (walker.direction !== direction) {
           walker.direction = direction
           sprite.play(`${walker.group}-${direction}`)
@@ -380,23 +459,41 @@ function KiosAnimation({ kiosks, onKioskSelect, isModalOpen = false }) {
   const mountRef = useRef(null)
   const selectRef = useRef(onKioskSelect)
   const gameRef = useRef(null)
+  const modalOpenRef = useRef(isModalOpen)
   const [isLoading, setIsLoading] = useState(true)
   const [loadProgress, setLoadProgress] = useState(0)
   const [isSmallScreen, setIsSmallScreen] = useState(() => window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches)
   useEffect(() => { selectRef.current = onKioskSelect }, [onKioskSelect])
   useEffect(() => {
     const game = gameRef.current
+    const wasModalOpen = modalOpenRef.current
+    modalOpenRef.current = isModalOpen
     if (!game) return
     const canvas = mountRef.current?.querySelector('canvas')
     if (canvas) canvas.style.pointerEvents = isModalOpen ? 'none' : 'auto'
     const scene = game.scene.getScene('kios-road')
     if (scene?.input) scene.input.enabled = !isModalOpen
+    if (wasModalOpen && !isModalOpen) scene?.resumeAfterKioskDialog?.()
   }, [isModalOpen, isSmallScreen])
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 900px) and (orientation: portrait)')
     const updateLayout = () => setIsSmallScreen(mediaQuery.matches)
     mediaQuery.addEventListener('change', updateLayout)
     return () => mediaQuery.removeEventListener('change', updateLayout)
+  }, [])
+  useEffect(() => {
+    const restoreAnimation = (event) => {
+      if (!event.persisted) return
+      const game = gameRef.current
+      const scene = game?.scene.getScene('kios-road')
+      scene?.resumeAfterKioskDialog?.()
+      if (scene?.input) scene.input.enabled = !modalOpenRef.current
+      const canvas = mountRef.current?.querySelector('canvas')
+      if (canvas) canvas.style.pointerEvents = modalOpenRef.current ? 'none' : 'auto'
+    }
+
+    window.addEventListener('pageshow', restoreAnimation)
+    return () => window.removeEventListener('pageshow', restoreAnimation)
   }, [])
   useEffect(() => {
     if (!mountRef.current) return undefined
