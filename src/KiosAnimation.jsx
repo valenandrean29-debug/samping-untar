@@ -3,9 +3,9 @@ import Phaser from 'phaser'
 import './KiosAnimation.css'
 
 const ANIMATION_MUSIC_TRACK = {
-  title: 'Seberapa Pantas',
-  artist: 'Sheila On 7',
-  src: '/audio/seberapa-pantas.mp3',
+  title: 'Shape of My Heart',
+  artist: 'Backstreet Boys',
+  src: '/audio/shape-of-my-heart.mp3',
 }
 
 let activeAnimationAudio = null
